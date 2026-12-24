@@ -29,3 +29,4 @@
 #say{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:10px 20px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:92vw}#say.on{opacity:1}
 @media(max-width:860px){.edit{grid-template-columns:minmax(0,1fr)}.pages{position:static;max-height:46vh}.qe{grid-template-columns:30px minmax(0,1fr)}.qe>select,.qe>input[type=text]{grid-column:2}.qe .os{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.link input{flex:1 1 260px;width:auto!important;min-height:44px}

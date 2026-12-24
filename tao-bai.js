@@ -21,6 +21,29 @@
     pdfjs.GlobalWorkerOptions.workerSrc = V + 'pdfjs/pdf.worker.min.mjs';
     return pdfjs.getDocument({ data, standardFontDataUrl: V + 'pdfjs/standard_fonts/', wasmUrl: V + 'pdfjs/wasm/' }).promise;
   }
+  /* ---------- link Google Docs, Google Drive ---------- */
+  /* Trình duyệt không được tải thẳng file từ Google, nên phải nhờ script google/doc-link.gs. Để trống thì ô dán link không hiện. */
+  const DOC_LINK = window.IVY_DOC_LINK || '';
+  const SHARE = 'Web chưa đọc được file từ link này. Thầy cô mở file, bấm Chia sẻ, đổi Quyền truy cập chung thành “Bất kỳ ai có đường liên kết”, rồi thử lại. Nếu vẫn chưa được, thầy cô tải file về dạng PDF rồi chọn từ máy.';
+  /* trả về {id, doc, key}: doc = true là Google Docs, false là file trên Drive, null là chưa rõ */
+  function driveLink(text) {
+    const raw = text.trim(); let u;
+    try { u = new URL(/^https?:/i.test(raw) ? raw : 'https://' + raw); } catch { throw new Error('Đây chưa phải là một link. Thầy cô sao chép lại link của file nhé.'); }
+    if (!/^(?:docs|drive|drive\.usercontent)\.google\.com$/.test(u.hostname)) throw new Error('Web chỉ đọc được link Google Docs hoặc file PDF trên Google Drive.');
+    if (/\/folders\//.test(u.pathname)) throw new Error('Đây là link thư mục. Thầy cô mở thư mục, chọn một file rồi sao chép link của file đó.');
+    if (/\/(?:spreadsheets|presentation|forms)\//.test(u.pathname)) throw new Error('Web chưa đọc được Google Sheets, Slides và Forms. Thầy cô dùng link Google Docs hoặc PDF.');
+    if (/\/d\/e\//.test(u.pathname)) throw new Error('Đây là link xuất bản lên web. Thầy cô bấm Chia sẻ trong Google Docs rồi sao chép link ở đó.');
+    const id = (u.pathname.match(/\/d\/([\w-]{15,})/) || [])[1] || u.searchParams.get('id');
+    if (!id || !/^[\w-]{15,}$/.test(id)) throw new Error('Link này bị thiếu mã file. Thầy cô sao chép lại link của file nhé.');
+    return { id, doc: /\/document\//.test(u.pathname) ? true : /\/file\//.test(u.pathname) ? false : null, key: u.searchParams.get('resourcekey') || '' };
+  }
+  async function fromDrive({ id, doc, key }, step) {
+    step('Đang lấy file từ Google', 2);
+    let r; try { r = await (await fetch(`${DOC_LINK}?id=${id}${doc ? '&doc=1' : ''}${key ? '&key=' + encodeURIComponent(key) : ''}`)).json(); }
+    catch { throw new Error('Chưa kết nối được với Google. Thầy cô thử lại, hoặc tải file về dạng PDF rồi chọn từ máy.'); }
+    if (r.ok && r.data) return Uint8Array.from(atob(r.data), c => c.charCodeAt(0));
+    throw new Error({ word: 'Đây là file Word trên Drive. Thầy cô mở file bằng Google Docs, chọn Tệp, Lưu dưới dạng Google Tài liệu, rồi dán link mới.', big: 'File này nặng hơn 30 MB nên không đọc qua link được. Thầy cô tách riêng các trang cần dùng, hoặc tải file về rồi chọn từ máy.' }[r.error] || SHARE);
+  }
   function textLines(tc, vp, page) {
     const out = []; let cur = null;
     for (const it of tc.items) {
@@ -49,7 +72,7 @@
     const step = (t, p) => { tb.innerHTML = `<h1>Đang đọc ${esc(file.name)}</h1><div class="prg" role="status"><b>${esc(t)}</b><div><i style="width:${p}%"></i></div><p class="muted">File được đọc ngay trên máy này. Trang scan mất lâu hơn trang có chữ.</p></div>`; };
     try {
       step('Đang mở file', 3);
-      const doc = await loadPdf(new Uint8Array(await file.arrayBuffer()));
+      const doc = await loadPdf(file.drive ? await fromDrive(file.drive, step) : new Uint8Array(await file.arrayBuffer()));
       const n = Math.min(doc.numPages, MAX_PAGES), lines = []; let scanned = 0; pages = [];
       for (let i = 1; i <= n; i++) {
         const base = (i - 1) / n * 95 + 4; step(`Trang ${i}/${n}`, base);
@@ -69,14 +92,14 @@
       const r = P.parse(lines);
       if (!r.ex.parts.length) throw new Error('Không thấy chữ nào đọc được trong file này. Nếu là ảnh chụp mờ, thầy cô thử bản scan rõ hơn.');
       ex = r.ex; warn = r.warn; id = 'b' + Date.now().toString(36);
-      if (!ex.title) ex.title = file.name.replace(/\.pdf$/i, '');
+      if (!ex.title) ex.title = file.drive ? 'Bài tập từ Google Drive' : file.name.replace(/\.pdf$/i, '');
       if (scanned) warn.unshift(`${scanned} trang là ảnh scan, chữ có thể bị nhận nhầm. Thầy cô so lại với bản gốc.`);
       if (doc.numPages > n) warn.unshift(`File có ${doc.numPages} trang, web chỉ đọc ${n} trang đầu.`);
       if (!P.numbers(ex).length) warn.unshift('Chưa nhận ra câu hỏi nào. Web tìm các dòng dạng “Questions 1–5”. Thầy cô có thể thêm nhóm câu hỏi ở cuối trang.');
       doc.loadingTask.destroy(); flush(); editor(); scrollTo(0, 0);
     } catch (e) {
       console.error(e); if (ocrWorker) { ocrWorker.terminate(); ocrWorker = null; }
-      home(e.name === 'PasswordException' ? 'File này có mật khẩu. Thầy cô bỏ mật khẩu rồi tải lại.' : e.name === 'InvalidPDFException' ? 'File này không phải PDF hoặc đã bị hỏng.' : e.message);
+      home(e.name === 'PasswordException' ? 'File này có mật khẩu. Thầy cô bỏ mật khẩu rồi tải lại.' : e.name === 'InvalidPDFException' ? 'File này không phải PDF hoặc đã bị hỏng.' : e.message, file.link);
     } finally { busy = false; }
   }
   async function hasImage(page) { const O = pdfjs.OPS, ops = new Set((await page.getOperatorList()).fnArray); return [O.paintImageXObject, O.paintInlineImageXObject, O.paintImageMaskXObject].some(o => ops.has(o)); }
@@ -89,17 +112,19 @@
   function hasInk(c) { const o = document.createElement('canvas'); o.width = o.height = 120; const g = o.getContext('2d'); g.drawImage(c, 0, 0, 120, 120); const d = g.getImageData(0, 0, 120, 120).data; let lo = 255, hi = 0; for (let i = 0; i < d.length; i += 4) { lo = Math.min(lo, d[i + 1]); hi = Math.max(hi, d[i + 1]); } return hi - lo > 40; }
 
   /* ---------- trang đầu ---------- */
-  function home(err) {
+  function home(err, link = '') {
     ex = null; pages = [];
     const list = Object.entries(all()).sort((a, b) => b[1].at - a[1].at);
-    tb.innerHTML = `<h1>Tạo bài tập từ PDF</h1><p class="muted" style="max-width:70ch;margin:6px 0 0">Tải file đề Reading hoặc Listening. Web tự tách bài đọc, câu hỏi và đáp án nếu file có. Thầy cô xem lại rồi gửi cho học viên.</p>
+    tb.innerHTML = `<h1>Tạo bài tập từ PDF</h1><p class="muted" style="max-width:70ch;margin:6px 0 0">Tải file đề Reading hoặc Listening${DOC_LINK ? ', hoặc dán link Google Drive' : ''}. Web tự tách bài đọc, câu hỏi và đáp án nếu file có. Thầy cô xem lại rồi gửi cho học viên.</p>
       ${err ? `<p class="err" role="alert">${esc(err)}</p>` : ''}
       <label class="drop" id="drop"><strong>Kéo file PDF vào đây</strong><span class="muted">hoặc chọn từ máy, tối đa ${MAX_PAGES} trang</span><br><span class="b p">Chọn file PDF</span><input type="file" id="file" accept="application/pdf,.pdf"></label>
+      ${DOC_LINK ? `<form class="card" id="lf"><label for="link" style="margin-top:0">Hoặc dán link Google Docs, PDF trên Google Drive</label><div class="row link"><input type="text" id="link" inputmode="url" autocomplete="off" placeholder="https://docs.google.com/document/d/…" value="${esc(link)}"><button class="b p">Đọc file từ link</button></div><p class="hint">File cần được chia sẻ ở chế độ “Bất kỳ ai có đường liên kết”.</p></form>` : ''}
       <label class="chk"><input type="checkbox" id="force"> Đọc mọi trang như ảnh scan (dùng khi chữ đọc ra bị lỗi)</label>
       <h2 style="margin-top:26px">Bài đã tạo trên máy này</h2>
       ${list.length ? `<ul class="saved">${list.map(([k, v]) => `<li><span><b>${esc(v.ex.title || 'Chưa đặt tên')}</b><small>${P.numbers(v.ex).length} câu · ${new Date(v.at).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' })}</small></span><button type="button" class="b" data-open="${k}">Mở</button><button type="button" class="mini" data-del="${k}">Xóa</button></li>`).join('')}</ul>` : '<p class="muted">Chưa có bài nào.</p>'}`;
     const go = f => { if (!f) return; if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') return home('Web chỉ đọc được file PDF. File Word thì thầy cô lưu thành PDF trước.'); scan(f, $('#force').checked); };
     $('#file').onchange = e => go(e.target.files[0]);
+    if (DOC_LINK) $('#lf').onsubmit = e => { e.preventDefault(); const v = $('#link').value; if (!v.trim()) return $('#link').focus(); let drive; try { drive = driveLink(v); } catch (x) { return home(x.message, v); } scan({ name: 'file từ Google Drive', drive, link: v }, $('#force').checked); };
     const d = $('#drop'); d.ondragover = e => { e.preventDefault(); d.classList.add('on'); }; d.ondragleave = () => d.classList.remove('on'); d.ondrop = e => { e.preventDefault(); d.classList.remove('on'); go(e.dataTransfer.files[0]); };
     tb.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { id = b.dataset.open; ex = all()[id].ex; warn = []; pages = []; editor(); });
     tb.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (b.dataset.sure) { const a = all(); delete a[b.dataset.del]; put(a); home(); } else { b.dataset.sure = 1; b.textContent = 'Bấm lần nữa để xóa'; } });
