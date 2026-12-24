@@ -37,7 +37,8 @@
   async function ocr(canvas, scale, page) {
     if (!ocrWorker) {
       if (!window.Tesseract) await loadScript(V + 'tesseract/tesseract.min.js');
-      ocrWorker = await Tesseract.createWorker('eng', 1, { workerPath: V + 'tesseract/worker.min.js', corePath: V + 'tesseract/tesseract-core-simd-lstm.wasm.js', langPath: V + 'tesseract', logger: m => onOcr(m) });
+      /* thiếu file nhận diện chữ thì báo lỗi, không đứng chờ mãi */
+      ocrWorker = await new Promise((ok, no) => Tesseract.createWorker('eng', 1, { errorHandler: () => no(new Error('Không tải được phần nhận diện chữ. Thầy cô kiểm tra mạng rồi thử lại.')), workerPath: V + 'tesseract/worker.min.js', corePath: V + 'tesseract/tesseract-core-simd-lstm.wasm.js', langPath: V + 'tesseract', logger: m => onOcr(m) }).then(ok, no));
     }
     const { data } = await ocrWorker.recognize(canvas, {}, { blocks: true, text: false });
     return (data.blocks || []).flatMap(b => b.paragraphs.flatMap(p => p.lines))
