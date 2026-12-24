@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAST TRACK IVY</title>
+<meta name="claude:search" content="Web học từ vựng và luyện đọc IELTS FAST TRACK IVY theo tuần: thẻ từ, trò chơi nối cặp, câu hỏi luyện tập, bài đọc True False Not Given. Giao diện đỏ trắng, tiếng Việt.">
+<meta name="description" content="FAST TRACK IVY: lộ trình và từ vựng IELTS theo tuần cho học viên IVY.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23BB0000%22/><text x=%2250%22 y=%2266%22 font-size=%2244%22 font-family=%22Arial%22 font-weight=%22800%22 fill=%22white%22 text-anchor=%22middle%22>IVY</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="FAST TRACK IVY, về trang chủ"><span class="box">IVY</span><span class="name">FAST TRACK</span></a>
+    <p class="slogan">Follow leaders, lead the future!</p>
+    <div class="strip">
+      <span class="level"><b id="lv">1</b> Level <i><em id="lvbar"></em></i></span>
+      <span>🔥 Streak <b id="streak">0</b> ngày</span>
+      <span>Điểm <b id="xp">0</b></span>
+      <span>Đã thuộc <b id="known">0</b>/<span id="total">0</span></span>
+      <span class="btns">
+        <button id="bUser" type="button">👤 Vào học</button>
+        <a href="#review" class="hb">📅 Ôn tập <b id="due"></b></a>
+        <button id="bReport" type="button" class="solid">📤 Nộp kết quả</button>
+      </span>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="app" tabindex="-1"><p class="muted">Đang tải bài học…</p></main>
+<footer class="wrap">FAST TRACK IVY · Tiến độ được lưu trên máy em đang dùng</footer>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

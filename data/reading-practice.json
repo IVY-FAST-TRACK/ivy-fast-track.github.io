@@ -1,0 +1,36 @@
+[
+ {
+  "id": "tuan1",
+  "week": 1,
+  "title": "The painted cave of Lascaux",
+  "type": "True / False / Not Given",
+  "note": "Bài đọc do IVY biên soạn theo chủ đề Art and Human, không phải bài trong sách Cambridge.",
+  "passage": [
+   { "k": "A", "s": ["In September 1940, an eighteen-year-old named Marcel Ravidat and three companions stumbled across a hidden cave near the village of Montignac in south-western France.", "By the light of a simple lamp, they saw that the walls were covered with paintings of horses, bulls and deer.", "The cave is now known as Lascaux, and it is one of the most famous archaeological discoveries of the twentieth century."] },
+   { "k": "B", "s": ["Archaeologists believe that most of the pictures are around 17,000 years old.", "The cave contains about 600 painted animals, coloured with natural minerals in red, yellow and black.", "Human figures, however, are extremely rare: only one appears among all these animals.", "There is also little sign that people ever inhabited the painted chambers, which suggests that they were used for something other than daily life."] },
+   { "k": "C", "s": ["What that purpose was remains the subject of scholarly debate.", "Some researchers have argued that the paintings were meant to bring success in hunting, while others think that they played a part in religious ceremonies.", "So far, no single explanation has been accepted by everyone."] },
+   { "k": "D", "s": ["Lascaux was opened to the public in 1948, and by 1955 it was receiving around 1,200 visitors a day.", "The paintings had withstood thousands of years in darkness, but the warmth, moisture and carbon dioxide from visitors' breath soon began to harm them.", "The cave was closed to the public in 1963.", "Twenty years later, a careful copy of its most important sections opened nearby, so that people could enjoy the art without damaging the original."] }
+  ],
+  "gloss": {
+   "companions": "bạn đồng hành",
+   "stumbled across": "tình cờ phát hiện",
+   "archaeological discoveries": "phát hiện khảo cổ học",
+   "Archaeologists": "nhà khảo cổ học",
+   "inhabited": "cư trú",
+   "scholarly": "mang tính học thuật",
+   "debate": "cuộc tranh luận",
+   "religious": "thuộc tôn giáo",
+   "withstood": "chịu đựng, chống chịu (withstand)",
+   "original": "nguyên bản, bản gốc"
+  },
+  "questions": [
+   { "q": "The cave was found by a team of professional archaeologists.", "a": "FALSE", "e": "A1", "why": "Người tìm ra là Marcel Ravidat, 18 tuổi, cùng ba người bạn, và họ tình cờ phát hiện chứ không phải đội khảo cổ." },
+   { "q": "Ravidat and his companions received money for their discovery.", "a": "NOT GIVEN", "e": "A", "why": "Đoạn A chỉ kể họ tìm thấy hang như thế nào, không nói gì về tiền thưởng." },
+   { "q": "Pictures of people are much less common in the cave than pictures of animals.", "a": "TRUE", "e": "B3", "why": "Có khoảng 600 con vật nhưng chỉ có một hình người. “Extremely rare” tương đương “much less common”." },
+   { "q": "The artists used brushes made from animal hair.", "a": "NOT GIVEN", "e": "B", "why": "Đoạn B có nói về màu vẽ (khoáng chất tự nhiên), nhưng không nhắc đến dụng cụ vẽ." },
+   { "q": "Experts now agree on the reason why the paintings were made.", "a": "FALSE", "e": "C3", "why": "“No single explanation has been accepted by everyone” trái ngược với “experts now agree”." },
+   { "q": "The breath of visitors contributed to the damage to the paintings.", "a": "TRUE", "e": "D2", "why": "Hơi ấm, độ ẩm và khí CO₂ từ hơi thở của khách bắt đầu làm hại tranh." },
+   { "q": "The copy of the cave receives more visitors per day than the original did.", "a": "NOT GIVEN", "e": "D", "why": "Bài chỉ cho số khách của hang gốc (1,200 người một ngày), không có số khách của bản sao để so sánh." }
+  ]
+ }
+]

@@ -1,0 +1,257 @@
+{
+ "weeks": [
+  {
+   "n": 1,
+   "title": "Art and Human",
+   "icon": "🎨",
+   "topics": [
+    "art"
+   ],
+   "reading": "T/F/NG",
+   "listening": "Form / Table completion",
+   "speaking": "Part 1: Techniques, Template (Description, Preference, Like/Dislike)",
+   "task1": "Dynamic Graph (Future)",
+   "task2": "Opinion essay: Agree / Disagree",
+   "questions": [
+    "The role of education is to prepare children for the modern world. Schools should cut art and music out of the curriculum so that children can focus on useful subjects such as information technology. To what extent do you agree?",
+    "In today's world of advanced science and technology, we still greatly value our artists such as musicians, painters and writers. What can the arts tell us about life that science and technology cannot?",
+    "For a long time, art has been considered an essential part of all cultures in the world. However, nowadays people's values have changed, and we tend to consider science, technology and business more important than arts. Why is this the case? What can be done to draw people's attention to art?",
+    "Government investment in the arts, such as music and theater, is a waste of money. Governments should invest this money in public services instead. To what extent do you agree with this statement?"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Education, Science",
+   "icon": "🔬",
+   "topics": [
+    "edu"
+   ],
+   "reading": "Multiple choice",
+   "listening": "Multiple choice",
+   "speaking": "Part 1: Techniques, Template (các dạng còn lại)",
+   "task1": "Dynamic Graph (ôn tập)",
+   "task2": "Discussion essay",
+   "questions": [
+    "Some people think that children should start school at a very early age, but others believe that they should not go to school until they are older. Discuss both these views and give your opinion.",
+    "Some people think that young children benefit from going to nursery school before starting primary school. Others think that it is better for young children to stay all day with their families. Discuss these two views and give your opinions.",
+    "Some people think that it is better for schoolchildren to study a large number of subjects and develop a range of knowledge. Others argue that they should study a smaller number of subjects and focus on details. Discuss both views and give your opinion.",
+    "Many people argue that in order to improve educational quality, high school students should be encouraged to make comments or even criticism of their teachers. Others think it will lead to loss of respect and discipline in the classroom. Discuss both views and give your own opinion."
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Entertainment / Psychology",
+   "icon": "🎭",
+   "topics": [
+    "ent"
+   ],
+   "reading": "Note completion",
+   "listening": "Multiple choice 2",
+   "speaking": "Part 2: khung template, gộp đề PERSON",
+   "task1": "Comparative Charts, Static Chart",
+   "task2": "Opinion essay: Agree / Disagree",
+   "questions": [
+    "The availability of entertainment such as video games on handheld devices are harmful to individuals and to the society they live in. To what extent do you agree and disagree?",
+    "Watching a live performance such as a play, concert, or sporting event is more enjoyable than watching the same event on television. To what extent do you agree or disagree with this statement?",
+    "There is no need to go out to see live performances because it is better to see them on the TV or computer. To what extent do you agree or disagree?"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Environment, Wildlife",
+   "icon": "🌿",
+   "topics": [
+    "env"
+   ],
+   "reading": "T/F/NG, Completion",
+   "listening": "Matching",
+   "speaking": "Part 2: khung template, gộp đề EVENT",
+   "task1": "Natural Process",
+   "task2": "Cause – Solution / Problem – Effect",
+   "questions": [
+    "Environmental problems affected humans. Some efforts have been found at the global level but few solutions. Why are there so few solutions? How to solve these problems?",
+    "Many species of animals and plants are in danger of extinction. What are the causes of this problem, and what measures can be taken to solve it?",
+    "Many animal species are becoming extinct due to human activities on land and in the sea. What are the reasons and solutions?"
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Work / Job",
+   "icon": "💼",
+   "topics": [
+    "work"
+   ],
+   "reading": "Matching information, MCQ",
+   "listening": "Pick from a list / MCQ nhiều đáp án",
+   "speaking": "Part 3: Technique – Listing",
+   "task1": "Comparative Charts, Static Chart (ôn tập)",
+   "task2": "Discussion",
+   "questions": [
+    "Some people think a job not only provides income but also social life. Others think it is better to develop social life with people you do not work with. Discuss both view and give your own opinion.",
+    "Nowadays, more people move away from their friends and families for work. Do the advantages outweigh the disadvantages?",
+    "It is a good idea for people to continue working in their old age, if it is possible for them to do so. Do you agree or disagree?"
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Technology",
+   "icon": "🤖",
+   "topics": [
+    "tech"
+   ],
+   "reading": "Matching information, MCQ",
+   "listening": "Flow-chart / Diagram completion",
+   "speaking": "Part 3: Technique – Concession",
+   "task1": "Man-made Process",
+   "task2": "Advantage / Disadvantage",
+   "questions": [
+    "Some universities offer online courses as an alternative to classes delivered on campus. Is it a positive or negative development?",
+    "Some people think modern communication technology is having some negative effects on social relationships. To what extent do you agree or disagree?"
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Travel and Transport",
+   "icon": "✈️",
+   "topics": [],
+   "reading": "Matching information, Matching names",
+   "listening": "Map / Plan / Diagram labelling",
+   "speaking": "Part 3: Technique – Dividing into groups",
+   "task1": "Map",
+   "task2": "Two-part question",
+   "questions": [
+    "In some cities, people are choosing cars instead of bicycles, while in other cities riding bikes are replacing cars. Why is this the case? Which development do you think is better?",
+    "Cycling is a healthier and more environmentally friendly form of transport. Nevertheless, cycling is getting less popular. What are the reasons for this trend? What can be done to make cycling more popular?"
+   ]
+  },
+  {
+   "n": 8,
+   "title": "History",
+   "icon": "🏛️",
+   "topics": [],
+   "reading": "Matching information, Matching names",
+   "listening": "Matching",
+   "speaking": "Part 2: khung template, gộp đề PLACE",
+   "task1": "",
+   "task2": "Discussion / Opinion",
+   "questions": [
+    "Some people think history has nothing or little to tell us, but others think that studying the past history can help us better understand the present. Discuss both views and give your opinion.",
+    "It is a waste of time for high-school students today to study literature (e.g. novels and poetry) that was written many years ago. To what extent do you agree with this statement?"
+   ]
+  },
+  {
+   "n": 9,
+   "title": "City",
+   "icon": "🏙️",
+   "topics": [
+    "city"
+   ],
+   "reading": "Matching headings, Matching names",
+   "listening": "Map / Plan / Diagram labelling",
+   "speaking": "Part 3: Technique – Comparative questions",
+   "task1": "Mixed charts",
+   "task2": "Opinion / Advantage – Disadvantage",
+   "questions": [
+    "Many people believe that the best way to produce a happier society is to ensure that there are only small differences in earning between the richest and the poorest members. To what extent do you agree or disagree?",
+    "In many cities, planners tend to arrange shops, schools, offices and homes in specific areas and separate them from each other. Do you think the advantages of this policy outweigh the disadvantages?",
+    "The population in cities is growing rapidly. What are the effects of this? What solutions can you give to maintain a good quality of life in urban areas?"
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Health care, Sport",
+   "icon": "🩺",
+   "topics": [
+    "health"
+   ],
+   "reading": "Matching headings, Matching names",
+   "listening": "",
+   "speaking": "Part 2: khung template, gộp đề THING + ACTIVITY",
+   "task1": "",
+   "task2": "Discussion / Opinion",
+   "questions": [
+    "Scientists agree that many people eat too much junk food, and it is damaging their health. Some people think that this problem can be solved by educating people, while others believe that education will not work. Discuss both views and give your own opinion.",
+    "Nowadays the eating habits of people around the world are changing, causing them many health problems including obesity. Why do people tend to eat so badly? What can be done to improve their eating habits?",
+    "Some people think that governments should focus on reducing environmental pollution and housing problems to help people to prevent illness and disease. To what extent do you agree or disagree?"
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Family",
+   "icon": "👨‍👩‍👧",
+   "topics": [
+    "family"
+   ],
+   "reading": "MCQ, Matching headings, Y/N/NG",
+   "listening": "Note / Form completion (Section 4)",
+   "speaking": "",
+   "task1": "Map",
+   "task2": "Opinion",
+   "questions": [
+    "The values that we learn from our parents and family have a greater influence on our future success than knowledge and skills we learn at school. To what extent do you agree or disagree?"
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Gender",
+   "icon": "⚖️",
+   "topics": [],
+   "reading": "MCQ, Matching headings, Y/N/NG",
+   "listening": "Note / Form completion (Section 4)",
+   "speaking": "Part 1 + Part 2 (Person) + Part 3",
+   "task1": "",
+   "task2": "",
+   "questions": []
+  },
+  {
+   "n": 13,
+   "title": "Crime",
+   "icon": "🔎",
+   "topics": [],
+   "reading": "Matching sentence endings, MCQ",
+   "listening": "Luyện đề",
+   "speaking": "Part 1 + Part 2 (Things) + Part 3",
+   "task1": "",
+   "task2": "Cause – Solution",
+   "questions": [
+    "Some ex-prisoners commit crimes after being released from prison. What do you think is the cause? How can it be solved?"
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Luyện đề 1",
+   "icon": "🎯",
+   "topics": [],
+   "reading": "Matching sentence endings, MCQ",
+   "listening": "Luyện đề",
+   "speaking": "Part 1 + Part 2 (Places) + Part 3",
+   "task1": "",
+   "task2": "",
+   "questions": []
+  },
+  {
+   "n": 15,
+   "title": "Luyện đề 2",
+   "icon": "🎯",
+   "topics": [],
+   "reading": "Luyện đề",
+   "listening": "Luyện đề",
+   "speaking": "Part 1 + Part 2 (Events) + Part 3",
+   "task1": "",
+   "task2": "",
+   "questions": []
+  },
+  {
+   "n": 16,
+   "title": "Luyện đề 3",
+   "icon": "🎯",
+   "topics": [],
+   "reading": "Luyện đề",
+   "listening": "Luyện đề",
+   "speaking": "Part 1 + Part 2 (Activities) + Part 3",
+   "task1": "",
+   "task2": "",
+   "questions": []
+  }
+ ]
+}

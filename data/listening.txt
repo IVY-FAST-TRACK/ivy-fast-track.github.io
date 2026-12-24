@@ -1,0 +1,1058 @@
+@C19T1-S1|Hinchingbrooke Country Park|L|edu|Pre|Form completion|https://wordwall.net/resource/120782691/w1-edu-sci-c19t1-s1-hinchingbrooke-country-park
+ranger||nhân viên bảo vệ/quản lý công viên
+habitat||môi trường sống
+wetland||vùng đất ngập nước
+grassland||đồng cỏ
+woodland||khu rừng
+oak plantation||khu trồng cây sồi
+mixed species||nhiều loài khác nhau / hỗn hợp các loài
+gravel pit||hố khai thác sỏi
+pond||ao
+stream||suối
+wildlife||động vật hoang dã
+adapt||thích nghi
+compass||la bàn
+navigate||định hướng, điều hướng
+leisure||thời gian/hoạt động giải trí
+tourism||du lịch
+self-confidence||sự tự tin
+invoice||hóa đơn
+educational||thuộc về giáo dục
+rhythm||nhịp điệu
+tempo||nhịp độ, tốc độ
+@C19T2-S1|Guitar Group|L|edu|Pre|Form completion, Table completion|https://wordwall.net/resource/120782788/w1-edusci-c19t2-s1-guitar-group
+coordinator||người điều phối
+retired||đã nghỉ hưu
+chord||hợp âm
+beginner||người mới bắt đầu
+hopeless||vô vọng, không có hy vọng
+tap dancing||múa tap
+roundabout||bùng binh
+instrument||nhạc cụ
+tune||chỉnh âm, lên dây
+plectrum||miếng gảy đàn
+strumming||việc gảy đàn
+thumb||ngón cái
+clap||vỗ tay
+recording||bản ghi âm
+finger picking||kỹ thuật gảy đàn bằng ngón tay
+song with words and chords||bài hát có lời và hợp âm
+practise||luyện tập
+concentrate||tập trung
+@C19T3-S3|Science Experiment for Year 12 Students|L|edu|While|MCQ, Flowchart|https://wordwall.net/resource/120782854/w1-c19t3-s3-science-experiment-for-year-12-students
+experiment||thí nghiệm|science experiment
+Year 12||học sinh lớp 12|Year 12 students
+laboratory||phòng thí nghiệm|school laboratory
+equipment||thiết bị|laboratory equipment
+procedure||quy trình|experimental procedure
+sample||mẫu|take a sample
+solution||dung dịch|chemical solution
+concentration||nồng độ|solution concentration
+temperature||nhiệt độ|control temperature
+measure||đo|measure accurately
+record||ghi chép|record the results
+observation||quan sát|make an observation
+variable||biến số|independent variable
+constant||hằng số/giữ cố định|keep constant
+reaction||phản ứng|chemical reaction
+safety||an toàn|follow safety procedures
+hazard||mối nguy|laboratory hazard
+precaution||biện pháp phòng ngừa|take precautions
+result||kết quả|experimental result
+analysis||phân tích|data analysis
+@C17T1-S3|Work experience for veterinary science students|L|edu|Post|Matching|https://wordwall.net/resource/120782934/w1-c17t2-s3-work-experience-for-veterinary-science-students
+placement|n|kỳ thực tập/bố trí công việc
+livestock|n|gia súc
+straightforward|adj|đơn giản, dễ thực hiện
+breed|n/v|giống vật nuôi; nuôi, nhân giống
+consumption|n|sự tiêu thụ
+operation|n|hoạt động, vận hành
+reckon|v|cho rằng
+module|n|học phần
+terminology|n|thuật ngữ
+contaminate|v|làm ô nhiễm
+comparison|n|sự so sánh
+disease|n|bệnh
+affect|v|ảnh hưởng
+eradicate|v|loại trừ, tiêu diệt hoàn toàn
+dissertation|n|luận văn
+wildlife|n|động vật hoang dã
+medication|n|thuốc men
+routine|n|thói quen, quy trình thường lệ
+overpriced|adj|quá đắt
+@C17T2-S4|The impact of digital technology on the Icelandic language|L|edu|Post|Note completion|https://wordwall.net/resource/120783000/w2-c17t2-s4-the-impact-of-digital-technology-on-the-icelandic
+approximately|adv|khoảng, xấp xỉ
+illustrate|v|minh họa
+effect|n|tác động, ảnh hưởng
+tend to|v|có xu hướng
+continually|adv|liên tục
+concepts|n|các khái niệm
+computer-based|adj|dựa trên máy tính
+web browser|n|trình duyệt web
+appropriate|adj|phù hợp
+podcast|n|podcast (chương trình âm thanh)
+mentally|adv|về mặt tinh thần
+browse|v|duyệt/xem
+digital|adj|kỹ thuật số
+predominantly|adv|chủ yếu
+bilingual|adj|song ngữ
+promote|v|thúc đẩy, khuyến khích
+extent|n|mức độ, phạm vi
+influence|n|ảnh hưởng
+virtual|adj|ảo
+discussion|n|cuộc thảo luận
+concerning|adj|đáng lo ngại
+native speaker|n|người bản ngữ
+conduct|v|tiến hành
+entirely|adv|hoàn toàn
+identify|v|xác định
+drawback|n|hạn chế
+complex|adj|phức tạp
+tech giants|n|các tập đoàn công nghệ lớn
+fluent|adj|thông thạo
+express|v|bày tỏ
+@C17T3-S3|Holly's Work Placement Tutorial|L|edu|While|MCQ, Matching|https://wordwall.net/resource/120783128/w2-c17t3-s3-hollys-work-placement-tutorial
+work placement|n|kỳ thực tập/vị trí thực tế
+indoor environment|n|môi trường trong nhà
+raise safety concerns|v|làm dấy lên lo ngại về an toàn
+ensure safety|v|đảm bảo an toàn
+safety concern|n|mối lo ngại về an toàn
+overcome an obstacle|v|vượt qua trở ngại
+take responsibility|v|chịu trách nhiệm
+set a boundary|v|thiết lập ranh giới
+safety equipment|n|thiết bị an toàn
+inspect equipment|v|kiểm tra thiết bị
+take priority|v|được ưu tiên
+spectators|n|khán giả
+interfere with|v|can thiệp/cản trở
+alter a plan|v|thay đổi kế hoạch
+experience delays|v|gặp phải sự trì hoãn
+flexible approach|n|cách tiếp cận linh hoạt
+persuade someone to|v|thuyết phục ai làm gì
+anticipate problems|v|lường trước vấn đề
+multitask effectively|v|xử lý nhiều việc hiệu quả
+leadership skills|n|kỹ năng lãnh đạo
+@C19T2-S4|Tardigrades|L|edu|Post|Note completion|https://wordwall.net/resource/120783243/w2-c19t2-s4-tardigrades
+researcher||nhà nghiên cứu|lead researcher
+hypothesis||giả thuyết|test a hypothesis
+experiment||thí nghiệm|conduct an experiment
+variable||biến số|control a variable
+sample||mẫu|representative sample
+data||dữ liệu|collect data
+evidence||bằng chứng|empirical evidence
+methodology||phương pháp luận|research methodology
+findings||phát hiện|research findings
+measurement||phép đo|accurate measurement
+reliable||đáng tin cậy|reliable results
+valid||có giá trị|valid conclusion
+bias||thiên lệch|research bias
+correlation||mối tương quan|strong correlation
+outcome||kết quả|experimental outcome
+analyse||phân tích|analyse the data
+interpret||diễn giải|interpret findings
+replicate||lặp lại|replicate the experiment
+significant||đáng kể|statistically significant
+conclusion||kết luận|draw a conclusion
+@C17T3-S4|Bird Migration Theory|L|edu|Post|Note completion|https://wordwall.net/resource/120783317/w2-c17t3-s4-bird-migration-theory
+bird migration|n|sự di cư của chim
+hibernate|v|ngủ đông
+abundant food supply|n|nguồn thức ăn dồi dào
+transmutation|n|sự biến đổi/chuyển hóa
+hidden danger|n|mối nguy hiểm tiềm ẩn
+logical explanation|n|lời giải thích hợp lý
+underlying assumption|n|giả định nền tảng
+different interpretation|n|cách diễn giải khác
+well-regarded theory|n|lý thuyết được đánh giá cao
+popularise a theory|v|phổ biến một lý thuyết
+make a claim|v|đưa ra một tuyên bố/nhận định
+scientific evidence|n|bằng chứng khoa học
+provide evidence|v|cung cấp bằng chứng
+bird ringing|n|việc đeo vòng đánh dấu chim
+final destination|n|điểm đến cuối cùng
+be incapable of|adj|không có khả năng
+vast majority|n|đại đa số
+ocean depths|n|độ sâu đại dương
+make a full recovery|v|hồi phục hoàn toàn
+migration destination|n|điểm đến di cư
+@C20T2-S3|Human geography|L|city|Post|Matching, MCQ|https://wordwall.net/resource/120783393/w3-city-infrastructure-social-issues-c20t2-sec-3-human
+human geography|n|địa lý nhân văn
+population density|n|mật độ dân số
+migration|n|sự di cư
+urbanisation|n|sự đô thị hóa
+poverty|n|sự nghèo khổ
+manipulated|adj|bị điều khiển, thao túng
+narrow down|v|thu hẹp, giới hạn
+straightforward|adj|đơn giản, dễ hiểu
+cholera|n|bệnh tả
+physician|n|bác sĩ
+street plan|n|sơ đồ đường phố
+water supplies|n|nguồn cung cấp nước
+epidemic|n|dịch bệnh
+physical environment|n|môi trường vật lý
+theft|n|sự trộm cắp
+get something out of something|v|thu được điều gì từ việc gì đó
+deliberately|adv|một cách cố ý
+linked to|v|liên kết với, có liên quan tới
+serious issue|n|vấn đề nghiêm trọng
+homeless|adj|vô gia cư
+outskirt|n|vùng ngoại ô
+shopping centre|n|trung tâm mua sắm
+massive|adj|khổng lồ, rất lớn
+disused industrial sites|n|khu công nghiệp bỏ hoang
+significant|adj|quan trọng, đáng kể
+budget for|v|dự trù ngân sách cho
+renewable energy|n|năng lượng tái tạo
+pedestrianise|v|biến thành khu đi bộ
+ecotown|n|thành phố sinh thái
+sustainability|n|tính bền vững
+unrealistic|adj|không thực tế
+clear away|v|dọn sạch
+green city|n|thành phố xanh
+set out|v|bắt đầu thực hiện điều gì đã định trước
+conform to|v|tuân theo, phù hợp với
+vague|adj|mơ hồ
+conference centre|n|trung tâm hội nghị
+sports centre|n|trung tâm thể thao
+retail centre|n|trung tâm bán lẻ
+sustainable energy use|n|việc sử dụng năng lượng bền vững
+@C20T3-S2|Community project|L|city|Post|-|https://wordwall.net/resource/120783461/week-3-city-infrastructure-social-issues-c20t3-sec-2
+archaeologist|n|nhà khảo cổ học
+town council|n|hội đồng thị trấn
+charity|n|tổ chức từ thiện
+metal detector|n|máy dò kim loại
+uncover|v|phát hiện, khai quật
+ruined building|n|tòa nhà bị tàn phá
+remains|n|di tích, tàn tích
+brooch|n|trâm, ghim trang sức
+animal bone|n|xương động vật
+field system|n|hệ thống đồng ruộng
+guided tour|n|chuyến tham quan có hướng dẫn
+town museum|n|bảo tàng thị trấn
+foundation|n|nền móng
+diver|n|thợ lặn
+rubbish pit|n|hố rác
+post hole|n|hố cắm cột
+excavation|n|cuộc khai quật
+fish pond|n|ao nuôi cá
+information board|n|bảng thông tin
+up and down|adv|khắp nơi trong khu vực
+bury|v|chôn
+walker|n|người đi bộ
+rainstorm|n|trận mưa lớn
+wash away|v|cuốn trôi
+be onto something|v|sắp phát hiện điều gì quan trọng
+hut|n|túp lều
+lead off|v|dẫn ra khỏi nơi nào đó
+palace|n|cung điện
+@C19T2-S2|Working as a Lifeboat Volunteer|L|city|Post|MCQ, MCQ (2 options)|https://wordwall.net/resource/120783526/w3-c19t2-s2-working-as-a-lifeboat-volunteer
+lifeboat||xuồng cứu hộ|lifeboat station
+volunteer||tình nguyện viên|lifeboat volunteer
+crew||thủy thủ đoàn|lifeboat crew
+rescue||cứu hộ|rescue operation
+emergency||tình huống khẩn cấp|emergency response
+coastguard||lực lượng bảo vệ bờ biển|coastguard service
+training||đào tạo|specialist training
+qualification||chứng chỉ|required qualification
+equipment||thiết bị|safety equipment
+launch||hạ xuồng|launch a lifeboat
+casualty||nạn nhân|assist a casualty
+vessel||tàu thuyền|distressed vessel
+navigation||kỹ năng định vị|navigation skills
+weather||thời tiết|adverse weather
+shift||ca trực|night shift
+commitment||cam kết thời gian|time commitment
+fundraising||gây quỹ|fundraising activities
+donation||khoản quyên góp|charitable donation
+community||cộng đồng|serve the community
+risk||rủi ro|assess the risk
+@C17T2-S1|Voluntary work in Southoe village|L|city|Pre|Note completion, Table completion|https://wordwall.net/resource/120888227/w3-c17t2-s1-voluntary-work-in-southoe-village
+up to date|adj|được cập nhật
+purpose-built|adj|được xây dựng chuyên dụng
+elderly|adj|cao tuổi
+residents|n|cư dân
+arrange|v|sắp xếp
+struggle|v|chật vật, gặp khó khăn
+appointment|n|cuộc hẹn
+volunteers|n|tình nguyện viên
+unusual|adj|bất thường
+request|n|yêu cầu
+in advance|adv|trước, trước thời hạn
+bottleneck|n|điểm nghẽn
+retire|v|nghỉ hưu
+particular|adj|cụ thể, riêng biệt
+individual|adj/n|cá nhân, riêng lẻ
+records|n|hồ sơ, ghi chép
+donate|v|quyên góp
+transport|v|vận chuyển
+collect|v|thu thập, quyên góp
+borrow|v|mượn
+weeding|n|việc làm cỏ
+decorate|v|trang trí
+lift|n|chuyến đi nhờ
+book|v|đặt trước
+ambitious|adj|đầy tham vọng
+up my street|idiom|đúng sở trường của ai
+@C17T2-S2|Oniton Hall|L|city|Post|MCQ, Matching|https://wordwall.net/resource/120879092/w3-c17t2-s2-oniton-hall
+@C19T1-S2|Stanthorpe Twinning Association|L|city|While|MCQ, Map labelling|https://wordwall.net/resource/120879361/w3-c19t1-s2-stanthorpe-twinning-association
+twinning||kết nghĩa thành phố|town twinning
+municipality||chính quyền đô thị|partner municipality
+anniversary||kỷ niệm|celebrate an anniversary
+fundraising||gây quỹ|fundraising event
+community||cộng đồng|local community
+venue||địa điểm tổ chức|event venue
+exhibition||triển lãm|local exhibition
+heritage||di sản|cultural heritage
+landmark||địa danh|local landmark
+pedestrianised||dành cho người đi bộ|pedestrianised street
+intersection||giao lộ|major intersection
+junction||ngã/giao điểm|road junction
+opposite||đối diện|directly opposite
+adjacent||liền kề|adjacent building
+navigate||điều hướng|navigate the town centre
+route||tuyến đường|suggest a route
+fund||tài trợ/gây quỹ|raise funds
+volunteer||tình nguyện viên|local volunteer
+cultural exchange||trao đổi văn hóa|cultural exchange programme
+sponsorship||tài trợ|corporate sponsorship
+@C17T1-S2|Boat trip round Tasmania|L|city|Post|MCQ, MCQ (2 options)|https://wordwall.net/resource/120879523/w4-c17t1-s2-boat-trip-round-tasmania
+transport|n|phương tiện giao thông
+otherwise|adv|nếu không thì
+exterior|n|phần bên ngoài, ngoại thất
+promote|v|quảng bá, thúc đẩy
+unique|adj|độc đáo
+contain|v|chứa đựng
+shipwreck|n|xác tàu đắm
+sailor|n|thủy thủ
+convict|n|tù nhân/người bị kết án
+circumstance|n|hoàn cảnh, tình huống
+inquisitive|adj|ham tìm hiểu
+creature|n|sinh vật
+predator|n|động vật săn mồi
+channel|n|kênh nước
+cave|n|hang động
+formation|n|sự hình thành; cấu trúc
+approach|v|tiếp cận
+kayak|n|thuyền kayak
+narrow|adj|hẹp
+@C17T4-S1|Easy Life Cleaning Services|L|city|Pre|Note completion|https://wordwall.net/resource/120879624/w4-c17t4-s1-easy-life-cleaning-services
+thorough cleaning|n|vệ sinh kỹ lưỡng
+clean a surface|v|làm sạch bề mặt
+polish|v|đánh bóng
+carpet cleaning|n|vệ sinh thảm
+request a service|v|yêu cầu dịch vụ
+pressure washer|n|máy xịt nước cao áp
+put someone in touch with|v|kết nối ai với
+reliable service|n|dịch vụ đáng tin cậy
+service available on request|n|dịch vụ có sẵn theo yêu cầu
+be allergic to|adj|dị ứng với
+severe allergy|n|chứng dị ứng nghiêm trọng
+bear in mind|v|ghi nhớ, lưu ý
+undergo|v|trải qua
+criminal background|n|lý lịch liên quan đến tội phạm
+provide a reference|v|cung cấp thư giới thiệu
+suitable for|adj|phù hợp với
+closely monitor|v|giám sát chặt chẽ
+conduct a review|v|tiến hành đánh giá
+pick up early signs|v|phát hiện dấu hiệu sớm
+thorough investigation|n|cuộc điều tra kỹ lưỡng
+@C19T3-S1|Local Food Shops|L|city|Pre|Note completion, Table completion|https://wordwall.net/resource/120880546/w4-c19t3-s1-local-food-shops
+harbour||cảng|near the harbour
+fish market||chợ cá|local fish market
+prawn||tôm|fresh prawns
+samphire||cây samphire|fresh samphire
+seaweed||rong biển|type of seaweed
+organic||hữu cơ|organic shop
+spice||gia vị|cooking spices
+coconut||dừa|fresh coconut
+melon||dưa|ripe melon
+dessert||món tráng miệng|make a dessert
+bakery||tiệm bánh|local bakery
+loaf||ổ bánh mì|brown loaf
+tart||bánh tart|strawberry tart
+ingredient||nguyên liệu|curry ingredients
+ripe||chín|fully ripe
+variety||đa dạng|wide variety
+homemade||nhà làm|homemade bread
+supermarket||siêu thị|local supermarket
+minibus||xe buýt nhỏ|take a minibus
+settle in||ổn định cuộc sống|settle into a new flat
+@C19T4-S1|First Day at Work|L|city,work|Pre|Note completion, Table completion|https://wordwall.net/resource/120880644/w4-c19t4-s1-first-day-at-work
+supervisor||người giám sát|workplace supervisor
+appointment||(sự) bổ nhiệm|letter of appointment
+badge||thẻ nhân viên|staff badge
+staff room||phòng nhân viên
+locker||tủ khóa|use a locker
+uniform||đồng phục|work uniform
+bakery section||khu vực bánh
+sell-by date||hạn bán|check sell-by dates
+price label||nhãn giá|change price labels
+sushi||món sushi|sushi takeaway counter
+stock||hàng tồn/kho|re-stock boxes
+preparation area||khu chuẩn bị|clean the preparation area
+weighing scale||cân|use weighing scales
+cold room||phòng lạnh|collect fish from the cold room
+thermal gloves||găng tay giữ nhiệt|wear thermal gloves
+frostbite||bỏng lạnh|risk of frostbite
+dishwasher||máy rửa bát|put knives in the dishwasher
+shift||ca làm|start a shift
+HR office||phòng nhân sự|visit the HR office
+responsibility||trách nhiệm|workplace responsibilities
+@C20T1-S3|The increase in loneliness|L|family|Post|MCQ (1–2 options)|https://wordwall.net/resource/120880757/w5-family-dynamics-relationship-personality-c20t1-sec3-the
+loneliness|n|sự cô đơn
+eye-opener|n|điều làm sáng tỏ
+modern lifestyle|n|lối sống hiện đại
+isolated|adj|bị cô lập
+high flat|n|căn hộ tầng cao
+extended family|n|đại gia đình
+plausible|adj|hợp lý, đáng tin
+health risk|n|rủi ro sức khỏe
+move around|v|di chuyển
+obesity|n|béo phì
+dementia|n|chứng mất trí
+cardiovascular disease|n|bệnh tim mạch
+subjective|adj|chủ quan
+immune system|n|hệ miễn dịch
+evolutionary theory|n|thuyết tiến hóa
+diagnosis|n|sự chẩn đoán
+clinical form|n|dạng lâm sàng
+depression|n|trầm cảm
+strike up a conversation|v|bắt chuyện
+solitude|n|sự tĩnh lặng, cô đơn
+nuclear family|n|gia đình hạt nhân
+urban design|n|thiết kế đô thị
+lifespan|n|tuổi thọ
+mobile workforce|n|lực lượng lao động linh động
+solid evidence|n|bằng chứng chắc chắn
+misleading|adj|gây hiểu lầm
+widely accepted|adj|được chấp nhận rộng rãi
+medical cure|n|phương pháp chữa bệnh
+take seriously|v|xem trọng, coi là nghiêm trọng
+overstated|adj|bị phóng đại
+express frustration|v|bày tỏ sự thất vọng
+a sense of belonging|n|cảm giác thuộc về
+self-confidence|n|sự tự tin
+mental health|n|sức khỏe tinh thần
+@C20T2-S1|Caring for elderly people|L|family|Pre|Note completion|https://wordwall.net/resource/120880898/w5family-dynamics-relationship-personality-c20t2-sec1-caring
+give up|v|từ bỏ
+lose touch with someone|v|mất liên lạc với ai đó
+relieved|adj|nhẹ nhõm
+cheerful|adj|vui vẻ
+carer|n|người chăm sóc
+care for|v|chăm sóc
+local council|n|hội đồng địa phương
+practical|adj|thiết thực, thực tế
+assessment|n|sự đánh giá
+go about|v|làm, tiến hành
+come round|v|ghé qua
+help with|v|giúp với việc gì
+have problems with|v|gặp khó khăn với
+in real trouble|phr|gặp rắc rối thực sự
+have a fall|v|bị ngã
+eligible|adj|đủ điều kiện
+financial support|n|hỗ trợ tài chính
+claim the petrol|v|đòi lại tiền xăng
+insurance|n|bảo hiểm
+under stress|phr|bị căng thẳng
+minimise|v|giảm thiểu
+get in touch|v|liên lạc
+go for|v|chọn, quyết định làm gì
+deal with|v|xử lý, đối phó với
+@C20T2-S2|Role of the volunteer|L|family|Post|Matching, MCQ|https://wordwall.net/resource/120880959/w5-family-dynamics-relationship-personality-c20t2-sec2-role
+volunteer scheme|n|chương trình tình nguyện
+town council|n|hội đồng thị trấn
+sense of community|n|cảm giác cộng đồng
+tourist|n|du khách
+venue|n|địa điểm tổ chức
+coach|n|xe khách / huấn luyện viên
+monthly magazine|n|tạp chí hàng tháng
+retired|adj|đã nghỉ hưu
+put on a show|v|tổ chức buổi biểu diễn
+flexible|adj|linh hoạt
+at short notice|adv|thông báo gấp, thời gian gấp
+annual|adj|hàng năm
+canal|n|kênh đào
+historic|adj|có tính lịch sử
+resident|n|cư dân
+carry out|v|thực hiện
+grateful for|adj|biết ơn về
+head for|v|đi đến
+association|n|hiệp hội, tổ chức
+well-known|adj|nổi tiếng
+advertising department|n|phòng quảng cáo
+major|adj|chính, quan trọng
+for free|adv|miễn phí
+take place|v|diễn ra
+get on well with|v|hòa hợp với ai đó
+sign up|v|đăng ký
+community group|n|nhóm cộng đồng
+interpersonal skills|n|kỹ năng giao tiếp
+personal interest in|n|sự quan tâm cá nhân tới
+@C17T1-S1|Conservation Group|L|family|Pre|Note completion|https://wordwall.net/resource/120881051/w6-c17t1-s1-conservation-group
+litter|n|rác thải
+mixture|n|hỗn hợp
+responsible|adj|có trách nhiệm
+ban|v|cấm
+biodiversity|n|đa dạng sinh học
+habitat|n|môi trường sống
+install|v|lắp đặt
+identify|v|xác định, nhận dạng
+species|n|loài
+reserve|n|khu bảo tồn
+waterproof|adj|chống nước
+participant|n|người tham gia
+ambitious|adj|đầy tham vọng
+session|n|buổi, phiên
+charge|n|khoản phí
+conservation|n|sự bảo tồn
+environmental|adj|thuộc môi trường
+preserve|v|bảo tồn, gìn giữ
+protect|v|bảo vệ
+conservationist|n|nhà hoạt động bảo tồn
+@C17T3-S2|Childcare Service|L|family|Post|MCQ, Matching|https://wordwall.net/resource/120881218/w5-c17t3-s2-childcare-service
+extended childcare|n|dịch vụ chăm sóc trẻ kéo dài
+childcare service|n|dịch vụ chăm sóc trẻ
+invaluable experience|n|kinh nghiệm vô giá
+be fully insured|v|được bảo hiểm đầy đủ
+regularly attend|v|tham gia thường xuyên
+registration session|n|buổi đăng ký
+register for a session|v|đăng ký một buổi
+good value for money|n|đáng tiền
+substantial amount|n|một lượng đáng kể
+food allergy|n|dị ứng thực phẩm
+proper care|n|sự chăm sóc đúng cách
+suitable for children|adj|phù hợp với trẻ em
+alternative arrangement|n|phương án sắp xếp thay thế
+entertain children|v|làm trẻ vui/giải trí cho trẻ
+term-time|n|thời gian trong năm học
+parental responsibility|n|trách nhiệm của cha mẹ
+musical instrument|n|nhạc cụ
+be keen on|v|rất thích
+give in to|v|nhượng bộ trước
+restrict access|v|hạn chế quyền tiếp cận
+@C19T4-S2|Running Tips and Success Stories for Beginners|L|family|Post|MCQ, Matching|https://wordwall.net/resource/120881630/w5-c19t4-s2-running-tips-and-success-stories-for-beginners
+rucksack||ba lô|carry a rucksack
+running||chạy bộ|take up running
+training||chương trình luyện tập|training programme
+beginner||người mới|beginner runner
+stamina||sức bền|build stamina
+endurance||khả năng chịu đựng|improve endurance
+pace||tốc độ|maintain a steady pace
+interval||quãng nghỉ; chạy biến tốc|interval training
+recovery||hồi phục|allow recovery time
+injury||chấn thương|prevent running injuries
+frostbite||bỏng lạnh|avoid frostbite
+asthma||hen suyễn|exercise-induced asthma
+spectator||khán giả|race spectator
+hardback||sách bìa cứng|hardback book
+attic||gác mái|store in the attic
+motivation||động lực|maintain motivation
+routine||thói quen|establish a routine
+hydration||bù nước|maintain hydration
+warm-up||khởi động|do a warm-up
+cool-down||thả lỏng|do a cool-down
+@C20T1-S1|Restaurant recommendation|L|health|-|Form completion|https://wordwall.net/resource/120881725/w7health-sports-diet-c20t1-sec1-restaurant-recommendation
+portion|n|khẩu phần
+special occasion|n|dịp đặc biệt
+spectacular view|n|cảnh đẹp ngoạn mục
+reputation|n|danh tiếng
+impressed|adj|ấn tượng
+dishes to share|n|các món ăn để chia
+lively atmosphere|n|bầu không khí sôi động
+deposit|n|tiền đặt cọc
+selection|n|lựa chọn
+limited|adj|giới hạn
+incredible|adj|không thể tin được, tuyệt vời
+cookery book|n|sách dạy nấu ăn
+judge|n|giám khảo
+best in town|adj|ngon nhất trong vùng
+have a great time|v|có thời gian vui vẻ
+close down|v|đóng cửa (vĩnh viễn)
+book a table|v|đặt bàn
+press|n|báo chí
+have a look at|v|xem qua, nhìn vào
+@C20T2-S4|Developing food trends|L|health|-|Note completion|https://wordwall.net/resource/120881812/w7-healthcare-sports-diet-c20t2-sec4-developing-food-trends
+food fashion|n|mốt thực phẩm
+influencer|n|người có ảnh hưởng
+brand ambassador|n|đại sứ thương hiệu
+vegan produce|n|sản phẩm thuần chay
+readily available|adj|có sẵn dễ dàng
+trending|adj|đang thịnh hành
+raise one's profile|v|nâng cao hình ảnh, danh tiếng
+stimulate|v|kích thích
+staple|n|thực phẩm chính
+superfood|n|siêu thực phẩm
+nutrient|n|chất dinh dưỡng
+provocation|n|sự khiêu khích, hành động kích động
+aggravated|adj|nghiêm trọng hơn, bị làm trầm trọng thêm
+cool|adj|sành điệu, ngầu
+carbon footprint|n|lượng khí thải carbon
+seasonal|adj|theo mùa
+delicacy|n|món ngon, đặc sản
+Michelin-starred|adj|được gắn sao Michelin
+reputation|n|danh tiếng
+ethical concerns|n|các mối quan ngại đạo đức
+surge in demand|n|sự tăng mạnh nhu cầu
+unaffordable|adj|không thể chi trả nổi
+soil fertility|n|độ màu mỡ của đất
+desertification|n|sa mạc hóa
+the birth of|n|sự ra đời của
+obsessed with|adj|bị ám ảnh với
+command a fee|v|yêu cầu một mức phí
+hugely fashionable|adj|rất thịnh hành
+beneficial for|adj|có lợi cho
+get one's message across|v|truyền đạt thông điệp
+in favour of|phr|ủng hộ
+decide against|v|quyết định không làm gì
+have an advantage over|v|có lợi thế hơn ai/điều gì
+advertising budget|n|ngân sách quảng cáo
+alternative product|n|sản phẩm thay thế
+cod|n|cá tuyết
+marketing agency|n|công ty tiếp thị
+associate something with something|v|liên hệ cái gì với cái gì
+classic example|n|ví dụ điển hình
+native to|adj|có nguồn gốc từ nơi nào đó
+influential|adj|có sức ảnh hưởng
+grower|n|người trồng trọt
+receive publicity|v|nhận được sự chú ý của công chúng
+upset|v|làm buồn, làm tổn thương
+appeal to someone|v|thu hút ai đó
+overuse of resources|n|việc lạm dụng tài nguyên
+@C20T3-S4|Inclusive design|L|health|-|-|https://wordwall.net/resource/120881884/week-7healthcare-sports-diet-c20t3-sec4-inclusive-design
+inclusive|adj|bao hàm, dành cho mọi người
+accessible|adj|dễ tiếp cận
+adaptation|n|sự thích nghi, điều chỉnh
+universal|adj|phổ cập, chung
+cognitive difficulty|n|khó khăn về nhận thức
+adjustable|adj|có thể điều chỉnh
+dexterity|n|sự khéo léo tay
+mobility issue|n|vấn đề về di chuyển
+vision|n|thị lực
+decline|v|suy giảm
+motor skills|n|kỹ năng vận động
+voice access|n|truy cập bằng giọng nói
+independence|n|sự độc lập
+crash-tested|adj|được kiểm nghiệm va chạm
+dummy|n|hình nộm thử nghiệm
+personal protective equipment|n|thiết bị bảo hộ cá nhân (PPE)
+comply with|v|tuân thủ
+ill-fitting|adj|không vừa, không phù hợp
+hamper|v|cản trở
+emergency services|n|dịch vụ khẩn cấp
+metabolic rate|n|tỷ lệ trao đổi chất
+consequence|n|hậu quả
+present a challenge|v|đưa ra thách thức
+back problems|n|vấn đề về lưng
+neck problems|n|vấn đề về cổ
+activate|v|kích hoạt
+sensor|n|cảm biến
+hygienic|adj|vệ sinh
+non-inclusive|adj|không bao hàm
+consideration|n|sự cân nhắc, lưu tâm
+have an impact on|v|có ảnh hưởng đến
+disabled|adj|khuyết tật
+average-sized|adj|kích cỡ trung bình
+safety implication|n|hàm ý an toàn
+accommodate|v|đáp ứng, chứa
+well-maintained|adj|được bảo trì tốt
+put someone at risk|v|đặt ai vào tình huống nguy hiểm
+cater for|v|phục vụ cho
+make commands|v|ra lệnh
+loss of independence|n|mất đi sự độc lập
+problematic|adj|gây rắc rối
+@C17T3-S1|Advice on surfing holidays|L|health|-|Note completion|https://wordwall.net/resource/120881970/w7-c17t3-s1-advice-on-surfing-holidays
+demanding activity|n|hoạt động đòi hỏi nhiều thể lực/kỹ năng
+physical ability|n|khả năng thể chất
+keep fit|v|giữ dáng, duy trì thể lực
+tire easily|v|dễ mệt
+campsite|n|khu cắm trại
+cliff path|n|đường mòn ven vách đá
+well-known destination|n|địa điểm nổi tiếng
+tire someone out|v|làm ai kiệt sức
+last for|v|kéo dài trong khoảng thời gian
+go kayaking|v|đi chèo kayak
+scenic bay|n|vịnh có phong cảnh đẹp
+practically|adv|gần như, hầu như
+appeal to tourists|v|hấp dẫn du khách
+approximately|adv|xấp xỉ
+average temperature|n|nhiệt độ trung bình
+wear a wetsuit|v|mặc đồ lặn
+surfboard|n|ván lướt sóng
+provide warmth|v|cung cấp/giữ hơi ấm
+physical fitness|n|thể lực
+surfing equipment|n|thiết bị/dụng cụ lướt sóng
+@C17T4-S3|Sporting activities at school|L|health|-|MCQ (2 options), Matching|https://wordwall.net/resource/120882052/w7-c17t4-s3-sporting-activities-at-school
+challenging|adj|đầy thử thách
+professional athlete|n|vận động viên chuyên nghiệp
+achieve a goal|v|đạt được mục tiêu
+academic performance|n|thành tích học tập
+push someone to the limit|v|đẩy ai đến giới hạn
+experience pressure|v|trải qua/chịu áp lực
+in disbelief|adv|trong sự không tin nổi
+a sense of relief|n|cảm giác nhẹ nhõm
+under stress|phr|trong tình trạng căng thẳng
+express gratitude|v|bày tỏ lòng biết ơn
+homesickness|n|nỗi nhớ nhà
+compete for|v|cạnh tranh để giành
+sporting equipment|n|thiết bị/dụng cụ thể thao
+mass-produce|v|sản xuất hàng loạt
+innovative design|n|thiết kế đổi mới
+protective pads|n|miếng bảo hộ
+excessive sweating|n|đổ mồ hôi quá mức
+air vent|n|lỗ thông khí
+prevent injury|v|phòng tránh chấn thương
+manufacture equipment|v|sản xuất thiết bị
+@C19T1-S3|Innovative Food Projects and Future Trends|L|health|-|MCQ (2 options), Matching|https://wordwall.net/resource/120882143/w7-c19t1-s3-innovative-food-projects-and-future-trends
+packaging||bao bì|food packaging
+consumer||người tiêu dùng|consumer behaviour
+sustainable||bền vững|sustainable packaging
+waste||rác thải|food waste
+recycle||tái chế|recycle packaging
+biodegradable||phân hủy sinh học|biodegradable material
+ingredient||thành phần|key ingredient
+nutritional||thuộc dinh dưỡng|nutritional value
+deficiency||sự thiếu hụt|nutritional deficiency
+preserve||bảo quản|preserve food
+shelf life||hạn sử dụng|extend shelf life
+portion||khẩu phần|portion size
+trend||xu hướng|food consumption trend
+campaign||chiến dịch|public awareness campaign
+awareness||nhận thức|raise awareness
+survey||khảo sát|consumer survey
+prototype||mẫu thử|develop a prototype
+innovation||đổi mới|food innovation
+evaluate||đánh giá|evaluate a product
+feasible||khả thi|commercially feasible
+@C17T4-S4|Maple syrup|L|health|-|Note completion|https://wordwall.net/resource/120882213/w8-c17t4-s4-maple-syrup
+extract sap|v|chiết/lấy nhựa cây
+refined sugar|n|đường tinh luyện
+artificial preservative|n|chất bảo quản nhân tạo
+natural ingredients|n|nguyên liệu tự nhiên
+alternative source|n|nguồn thay thế
+indigenous species|n|loài bản địa
+moist soil|n|đất ẩm
+fertilize the soil|v|bón phân cho đất
+selection criterion|n|tiêu chí lựa chọn
+partial exposure|n|sự tiếp xúc một phần
+climatic conditions|n|điều kiện khí hậu
+indigenous population|n|dân cư bản địa
+tree trunk|n|thân cây
+airtight container|n|vật chứa kín khí
+strip the bark|v|bóc vỏ cây
+scorching heat|n|cái nóng gay gắt
+renewable resources|n|tài nguyên tái tạo
+diameter of the trunk|n|đường kính thân cây
+policy formation|n|quá trình hình thành chính sách
+evaporate moisture|v|làm bay hơi độ ẩm
+@C20T1-S2|Heather's pottery class|L|ent|Post|MCQ|https://wordwall.net/resource/120882316/w9-entertainment-art-music-social-media-c20t1-sec2-heathers
+pottery|n|đồ gốm, nghề làm gốm
+art form|n|hình thức nghệ thuật
+stand the test of time|v|tồn tại lâu dài
+archaeologist|n|nhà khảo cổ học
+impressions|n|dấu ấn, vết hằn
+scratches|n|vết trầy, vết xước
+reveal|v|tiết lộ, cho thấy
+outlive|v|sống lâu hơn, tồn tại lâu hơn
+arthritis|n|viêm khớp
+basic technique|n|kỹ thuật cơ bản
+jewellery|n|trang sức
+apron|n|tạp dề
+workshop|n|buổi hội thảo, xưởng
+kiln|n|lò nung
+fire|v|nung
+domestic oven|n|lò nướng gia dụng
+fire pit|n|hố đốt lửa
+toxic compound|n|hợp chất độc hại
+revolutionised|v|cách mạng hóa
+sculpting tool|n|dụng cụ điêu khắc
+essential item|n|vật dụng thiết yếu
+worth buying|adj|đáng mua
+available for use|adj|có sẵn để sử dụng
+ancient|adj|cổ đại
+calming effect|n|tác dụng làm dịu
+physical benefit|n|lợi ích về thể chất
+@C20T3-S3|Finn & Maya's project – Theatre|L|ent|Post|-|https://wordwall.net/resource/120883416/week-9-entertainment-art-music-social-media-c20t3-sec3-finn
+theatre programme|n|chương trình sân khấu
+playbill|n|tờ quảng cáo vở diễn
+module convener|n|người phụ trách học phần
+specialise in|v|chuyên về
+advertising space|n|không gian quảng cáo
+cast|n|dàn diễn viên
+big name|n|tên tuổi lớn
+refund|n|hoàn tiền
+riot|n|cuộc bạo loạn
+illiterate|adj|mù chữ
+parade|n|cuộc diễu hành
+decorative|adj|trang trí
+plot|n|cốt truyện
+dramatic change|n|sự thay đổi lớn
+impose restrictions|v|áp đặt các hạn chế
+digitised|adj|được số hóa
+comprise|v|bao gồm
+surviving document|n|tài liệu còn tồn tại
+look into|v|điều tra, tìm hiểu
+put someone off|v|làm ai mất hứng
+on one's behalf|phr|thay mặt ai đó
+leading actor|n|diễn viên chính
+accuse someone of something|v|buộc tội ai đó điều gì
+break one's agreement with|v|phá vỡ thỏa thuận với ai
+ordinary|adj|bình thường
+resemble|v|giống
+theatregoer|n|người đi xem kịch
+undergo|v|trải qua
+controversial|adj|gây tranh cãi
+historically significant|adj|có ý nghĩa lịch sử
+effective at|adj|hiệu quả trong việc gì
+insight into|n|cái nhìn sâu sắc vào
+artwork|n|tác phẩm nghệ thuật
+@C17T1-S4|Labyrinths|L|ent|Pre|Note completion|https://wordwall.net/resource/120886723/w9-c17t1-s4-labyrinths
+maze|n|mê cung
+network|n|mạng lưới, hệ thống
+pattern|n|mô hình, dạng thức
+logic|n|tính logic
+involve|v|bao gồm, liên quan đến
+confusion|n|sự bối rối
+state|n|trạng thái
+encourage|v|khuyến khích
+meditation|n|thiền
+prayer|n|lời cầu nguyện
+carve|v|chạm/khắc
+spiral|n|hình xoắn ốc
+depict|v|mô tả, khắc họa
+cosmology|n|vũ trụ học
+tomb|n|lăng mộ
+circular|adj|hình tròn
+fertility|n|khả năng sinh sản; sự màu mỡ
+mindfulness|n|sự chánh niệm
+balance|n|sự cân bằng
+crisis|n|khủng hoảng
+relaxation|n|sự thư giãn
+Alzheimer's|n|bệnh Alzheimer
+appeal|v|hấp dẫn, thu hút
+@C17T2-S3|Romeo and Juliet|L|ent|Post|MCQ, Matching|https://wordwall.net/resource/120886812/w9-c17t2-s3-romeo-and-juliet
+plot|n|cốt truyện
+imagery|n|hình ảnh/hình tượng
+relevant|adj|liên quan, phù hợp
+analysis|n|sự phân tích
+emotional|adj|giàu cảm xúc
+impact|n|tác động
+reaction|n|phản ứng
+handle|v|xử lý
+visually|adv|về mặt thị giác
+stunning|adj|tuyệt đẹp, gây ấn tượng mạnh
+memorable|adj|đáng nhớ
+lighting|n|ánh sáng
+dimly|adv|mờ, lờ mờ
+costumes|n|trang phục
+contemporary|adj|đương đại
+assume|v|giả định
+conventional|adj|truyền thống, theo lối thông thường
+deliver the lines|v|diễn/đọc lời thoại
+key points|n|những điểm chính
+disagreement|n|sự bất đồng
+tension|n|sự căng thẳng
+conflict|n|xung đột
+translation|n|bản dịch/sự dịch
+challenging|adj|đầy thử thách
+frustrating|adj|gây nản lòng
+intensify|v|làm gia tăng
+demanding|adj|đòi hỏi cao
+moving|adj|cảm động
+depth|n|chiều sâu
+interpret|v|diễn giải
+@C19T3-S2|Festival Workshops|L|ent|Post|Matching, MCQ|https://wordwall.net/resource/120886912/w9-c19t3-s2-festival-workshops
+workshop||xưởng/hoạt động thực hành|festival workshop
+superhero||siêu anh hùng|superhero theme
+participant||người tham gia|workshop participant
+creative||sáng tạo|creative activity
+performance||màn trình diễn|live performance
+audience||khán giả|audience participation
+rehearse||tập dượt|rehearse a performance
+costume||trang phục|design a costume
+script||kịch bản|write a script
+improvise||ứng biến|improvise on stage
+venue||địa điểm|festival venue
+schedule||lịch trình|festival schedule
+registration||đăng ký|online registration
+materials||vật liệu|workshop materials
+craft||đồ thủ công|craft activity
+confidence||sự tự tin|build confidence
+teamwork||làm việc nhóm|develop teamwork
+communicate||giao tiếp|communicate ideas
+inclusive||bao trùm|inclusive activity
+accessible||dễ tiếp cận|accessible to all ages
+@C19T4-S3|Book Preservation and Treasured Memories|L|ent|Post|MCQ, Matching|https://wordwall.net/resource/120886983/w10-c19t4-s-3book-preservation-and-treasured-memories
+placement||kỳ thực tập|work placement
+internship||thực tập|international internship
+supervisor||người hướng dẫn|placement supervisor
+accommodation||chỗ ở|student accommodation
+allowance||trợ cấp|living allowance
+commute||đi lại|daily commute
+workload||khối lượng công việc|manageable workload
+colleague||đồng nghiệp|workplace colleague
+deadline||hạn chót|meet a deadline
+responsibility||trách nhiệm|take responsibility
+feedback||phản hồi|receive feedback
+orientation||định hướng ban đầu|workplace orientation
+culture||văn hóa|workplace culture
+custom||phong tục|local customs
+adapt||thích nghi|adapt to a new culture
+language barrier||rào cản ngôn ngữ|overcome a language barrier
+experience||kinh nghiệm|gain work experience
+network||mạng lưới|build a professional network
+opportunity||cơ hội|career opportunity
+independent||độc lập
+@C20T1-S4|Reclaiming urban rivers|L|env|Post|Note completion|https://wordwall.net/resource/120887056/w11-environment-wildlife-c20t1-sec4-reclaiming-urban-rivers
+relaxing|adj|thư giãn
+escape from|v|thoát khỏi
+clean something up|v|dọn dẹp thứ gì đó
+original purpose|n|mục đích ban đầu
+off the road|adj|ngoài đường
+double-park|v|đỗ xe hàng đôi
+immense capacity|n|sức chứa lớn
+parcel|n|bưu kiện
+destination|n|điểm đến
+unblock|v|thông (tắc nghẽn)
+established|adj|đã được thiết lập
+bustle|n|sự nhộn nhịp
+sewage|n|nước thải
+discharge|v|xả
+inhabitant|n|cư dân
+filthy|adj|dơ bẩn
+disorientation|n|sự mất phương hướng
+prime site for|n|vị trí lý tưởng cho
+warehouse|n|nhà kho
+astronomical price|n|giá rất cao
+revitalise|v|làm sống lại, hồi sinh
+deck chair|n|ghế bố
+reclaim|v|tái chiếm, lấy lại
+ferry|n|phà
+stuck in traffic|adj|bị kẹt xe
+delivery|n|việc giao hàng
+freight barge|n|xà lan chở hàng
+cargo bike|n|xe đạp chở hàng
+drone|n|máy bay không người lái
+major city|n|thành phố lớn
+dweller|n|cư dân
+recreation|n|sự giải trí
+rising population|n|dân số ngày càng tăng
+convert to|v|chuyển đổi thành
+shopping habit|n|thói quen mua sắm
+@C19T3-S4|Microplastics|L|env|Pre|Note completion|https://wordwall.net/resource/120887118/w11-c19t3-s4-microplastics
+research||nghiên cứu khoa học|scientific research
+theory||lý thuyết|scientific theory
+evidence||bằng chứng|supporting evidence
+discovery||phát hiện|scientific discovery
+phenomenon||hiện tượng|natural phenomenon
+process||quá trình|biological process
+species||loài|animal species
+adaptation||sự thích nghi|evolutionary adaptation
+environment||môi trường|natural environment
+population||quần thể|animal population
+decline||suy giảm|population decline
+conservation||bảo tồn|conservation effort
+monitor||theo dõi|monitor populations
+estimate||ước tính|estimate population size
+distribution||phân bố|species distribution
+impact||tác động|environmental impact
+factor||yếu tố|key factor
+significant||đáng kể|significant change
+contribute||góp phần|contribute to change
+conclude||kết luận
+@C19T4-S4|Tree Planting|L|env|Pre|Note completion|https://wordwall.net/resource/120887203/w11-c19t4-s4-tree-planting
+reforestation||trồng lại rừng|large-scale reforestation
+deforest||phá rừng|deforest land
+climate crisis||khủng hoảng khí hậu|tackle the climate crisis
+biodiversity||đa dạng sinh học|protect biodiversity
+mangrove||rừng ngập mặn|mangrove forest
+ecosystem||hệ sinh thái|coastal ecosystem
+invasive||xâm lấn|invasive species
+population||quần thể|wildlife population
+restore||phục hồi (động từ)|restore degraded land
+recovery||sự phục hồi|speed up ecological recovery
+flooding||lũ lụt|protect against flooding
+coastal||ven biển|coastal protection
+fishing||đánh bắt cá|make a living from fishing
+cattle||gia súc|cattle rearing
+drone||máy bay không người lái|use drones to monitor land
+mapping||lập bản đồ|accurate land mapping
+planting||trồng cây|tree planting programme
+native||bản địa|native species
+carbon||khí carbon|carbon storage
+sustainable||bền vững|sustainable restoration
+@C19T1-S4|Céide Fields|L|env|Post|Note completion|https://wordwall.net/resource/120887262/w12-c19t1-s4-c%C3%A9ide-fields
+Neolithic||thuộc thời đồ đá mới|Neolithic settlement
+archaeologist||nhà khảo cổ|field archaeologist
+bog||đầm lầy than bùn|peat bog
+peat||than bùn|peat formation
+preserve||bảo tồn|preserve organic material
+oxygen||khí oxy|lack of oxygen
+acidity||độ axit|soil acidity
+rectangular||hình chữ nhật|rectangular houses
+settlement||khu định cư|prehistoric settlement
+field||cánh đồng|stone field boundary
+boundary||ranh giới|field boundary
+grazing||chăn thả|cattle grazing
+soil quality||chất lượng đất|declining soil quality
+land use||sử dụng đất|changes in land use
+evidence||bằng chứng|archaeological evidence
+excavation||khai quật|archaeological excavation
+artefact||hiện vật|preserved artefact
+structure||cấu trúc|stone structure
+climate||khí hậu|changing climate
+rainfall||lượng mưa|increased rainfall
+@C19T2-S3|Challenges in Footwear Recycling|L|env|While|MCQ, Matching|https://wordwall.net/resource/120887301/w12-c19t2-s3-challenges-in-footwear-recycling
+footwear||giày dép|worn footwear
+recycle||tái chế|recycle footwear
+rubber||cao su|recycled rubber
+sole||đế giày|rubber sole
+synthetic||tổng hợp|synthetic material
+textile||vải/dệt may|textile waste
+component||bộ phận|shoe component
+separate||tách vật liệu|separate materials
+process||quy trình|recycling process
+facility||cơ sở|recycling facility
+collection||chương trình thu gom|collection scheme
+consumer||người tiêu dùng|consumer participation
+landfill||bãi chôn lấp|send waste to landfill
+waste stream||dòng chất thải
+environmental||thuộc môi trường|environmental impact
+sustainable||bền vững|sustainable production
+manufacture||sản xuất|manufacture new products
+recover||thu hồi|recover valuable materials
+contamination||nhiễm bẩn|avoid contamination
+efficiency||hiệu quả|improve recycling efficiency
+@C20T3-S1|Advice on family visit|L|work|-|Note completion|https://wordwall.net/resource/120887502/economy-business-c20t3-sec1-advice-on-family-visit
+furniture rental|n|dịch vụ cho thuê đồ nội thất
+brochure|n|tờ rơi quảng cáo
+monthly price|n|giá theo tháng
+special offer|n|ưu đãi đặc biệt
+extra cost|n|chi phí bổ sung
+mid company|n|công ty tầm trung
+charge|v|tính phí
+cleaning service|n|dịch vụ dọn dẹp
+electronic equipment|n|thiết bị điện tử
+take out insurance|v|mua bảo hiểm
+request exchanges|v|yêu cầu đổi sản phẩm
+mid-range price|n|mức giá tầm trung
+up-to-date|adj|hiện đại, cập nhật
+@C17T4-S2|Staff Turnover|L|work|-|MCQ, Matching|https://wordwall.net/resource/120887569/economy-business-c17t4-s2-staff-turnover
+staff turnover|n|tình trạng nhân viên nghỉ/thay đổi liên tục
+major factor|n|yếu tố quan trọng
+lasting impact|n|ảnh hưởng lâu dài
+heavy workload|n|khối lượng công việc lớn
+boost employee morale|v|nâng cao tinh thần nhân viên
+inability to|n|không có khả năng làm gì
+recruit new staff|v|tuyển nhân viên mới
+cover for someone|v|làm thay cho ai
+immediate concern|n|mối quan tâm trước mắt
+severely damaged|adj|bị hư hại nghiêm trọng
+neglect one's duties|v|sao nhãng nhiệm vụ
+preferential treatment|n|sự đối xử ưu ái/thiên vị
+step in|v|can thiệp, đứng ra giúp
+employee retention|n|việc giữ chân nhân viên
+tangible benefits|n|lợi ích hữu hình
+invest in staff|v|đầu tư vào nhân viên
+working conditions|n|điều kiện làm việc
+financial incentive|n|động lực/khuyến khích tài chính
+constructive feedback|n|phản hồi mang tính xây dựng
+contribute to|v|góp phần vào
