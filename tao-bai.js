@@ -68,41 +68,63 @@
     return (data.blocks || []).flatMap(b => b.paragraphs.flatMap(p => p.lines))
       .map(l => ({ c: l.confidence, t: ocrText(l), x0: l.bbox.x0 / scale, x1: l.bbox.x1 / scale, y0: l.bbox.y0 / scale, y1: l.bbox.y1 / scale, page })).filter(l => l.c > 25 || /\.{6}/.test(l.t));
   }
+  const buoc = name => (t, p) => { tb.innerHTML = `<h1>Đang đọc ${esc(name)}</h1><div class="prg" role="status"><b>${esc(t)}</b><div><i style="width:${p}%"></i></div><p class="muted">File được đọc ngay trên máy này. Trang scan mất lâu hơn trang có chữ.</p></div>`; };
+  const loiFile = e => e.name === 'PasswordException' ? 'File này có mật khẩu. Thầy cô bỏ mật khẩu rồi tải lại.' : e.name === 'InvalidPDFException' ? 'File này không phải PDF hoặc đã bị hỏng.' : e.message;
+  const tatOcr = () => { if (ocrWorker) { ocrWorker.terminate(); ocrWorker = null; } };
+  const nhanDien = (step, ten, base, phan) => { onOcr = m => { if (m.status === 'recognizing text') step(`${ten}: đang nhận diện chữ trong ảnh`, base + m.progress * phan); else if (/load/.test(m.status)) step('Đang tải bộ nhận diện chữ, chỉ lần đầu mới lâu', base); }; };
+  /* đọc hết các trang PDF, trả về các dòng chữ và ảnh từng trang */
+  async function readPdf(data, force, step) {
+    const doc = await loadPdf(data), n = Math.min(doc.numPages, MAX_PAGES), lines = [], imgs = []; let scanned = 0;
+    for (let i = 1; i <= n; i++) {
+      const base = (i - 1) / n * 95 + 4; step(`Trang ${i}/${n}`, base);
+      const page = await doc.getPage(i), vp = page.getViewport({ scale: 1 });
+      const tl = textLines(await page.getTextContent(), vp, i);
+      const chars = tl.reduce((s, l) => s + l.t.trim().length, 0);
+      const need = force || chars < 10 || (chars < 200 && await hasImage(page));
+      const draw = async w => { const scale = Math.min(w / vp.width, 4), v = page.getViewport({ scale }), c = document.createElement('canvas'); c.width = v.width; c.height = v.height; await page.render({ canvas: c, canvasContext: c.getContext('2d'), viewport: v }).promise; return { c, scale }; };
+      const { c, scale } = await draw(need ? 2000 : 1000);
+      if (need) { if (hasInk(c)) { scanned++; nhanDien(step, `Trang ${i}/${n}`, base, 95 / n); lines.push(...await ocr(c, scale, i)); } } else lines.push(...tl);
+      imgs.push(shrink(c)); page.cleanup();
+    }
+    const total = doc.numPages; doc.loadingTask.destroy();
+    return { lines, imgs, scanned, total, n };
+  }
   async function scan(file, force) {
-    if (busy) return; busy = true;
-    const step = (t, p) => { tb.innerHTML = `<h1>Đang đọc ${esc(file.name)}</h1><div class="prg" role="status"><b>${esc(t)}</b><div><i style="width:${p}%"></i></div><p class="muted">File được đọc ngay trên máy này. Trang scan mất lâu hơn trang có chữ.</p></div>`; };
+    if (busy) return; busy = true; const step = buoc(file.name);
     try {
       step('Đang mở file', 3);
-      const doc = await loadPdf(file.drive ? await fromDrive(file.drive, step) : new Uint8Array(await file.arrayBuffer()));
-      const n = Math.min(doc.numPages, MAX_PAGES), lines = []; let scanned = 0; pages = [];
-      for (let i = 1; i <= n; i++) {
-        const base = (i - 1) / n * 95 + 4; step(`Trang ${i}/${n}`, base);
-        const page = await doc.getPage(i), vp = page.getViewport({ scale: 1 });
-        const tl = textLines(await page.getTextContent(), vp, i);
-        const chars = tl.reduce((s, l) => s + l.t.trim().length, 0);
-        const need = force || chars < 10 || (chars < 200 && await hasImage(page));
-        const draw = async w => { const scale = Math.min(w / vp.width, 4), v = page.getViewport({ scale }), c = document.createElement('canvas'); c.width = v.width; c.height = v.height; await page.render({ canvas: c, canvasContext: c.getContext('2d'), viewport: v }).promise; return { c, scale }; };
-        const { c, scale } = await draw(need ? 2000 : 1000);
-        if (need) {
-          const ink = hasInk(c);
-          if (ink) { scanned++; onOcr = m => { if (m.status === 'recognizing text') step(`Trang ${i}/${n}: đang nhận diện chữ trong ảnh`, base + m.progress * 95 / n); else if (/load/.test(m.status)) step('Đang tải bộ nhận diện chữ, chỉ lần đầu mới lâu', base); }; lines.push(...await ocr(c, scale, i)); }
-        } else lines.push(...tl);
-        pages.push(shrink(c)); page.cleanup();
-      }
-      if (ocrWorker) { ocrWorker.terminate(); ocrWorker = null; }
-      const r = P.parse(lines);
+      const f = await readPdf(file.drive ? await fromDrive(file.drive, step) : new Uint8Array(await file.arrayBuffer()), force, step);
+      const r = P.parse(f.lines);
       if (!r.ex.parts.length) throw new Error('Không thấy chữ nào đọc được trong file này. Nếu là ảnh chụp mờ, thầy cô thử bản scan rõ hơn.');
-      ex = r.ex; warn = r.warn; id = 'b' + Date.now().toString(36);
+      ex = r.ex; warn = r.warn; pages = f.imgs; keyMsg = null; id = 'b' + Date.now().toString(36);
       if (!ex.title) ex.title = file.drive ? 'Bài tập từ Google Drive' : file.name.replace(/\.pdf$/i, '');
-      if (scanned) warn.unshift(`${scanned} trang là ảnh scan, chữ có thể bị nhận nhầm. Thầy cô so lại với bản gốc.`);
-      if (doc.numPages > n) warn.unshift(`File có ${doc.numPages} trang, web chỉ đọc ${n} trang đầu.`);
+      if (f.scanned) warn.unshift(`${f.scanned} trang là ảnh scan, chữ có thể bị nhận nhầm. Thầy cô so lại với bản gốc.`);
+      if (f.total > f.n) warn.unshift(`File có ${f.total} trang, web chỉ đọc ${f.n} trang đầu.`);
       if (!P.numbers(ex).length) warn.unshift('Chưa nhận ra câu hỏi nào. Web tìm các dòng dạng “Questions 1–5”. Thầy cô có thể thêm nhóm câu hỏi ở cuối trang.');
-      doc.loadingTask.destroy(); flush(); editor(); scrollTo(0, 0);
-    } catch (e) {
-      console.error(e); if (ocrWorker) { ocrWorker.terminate(); ocrWorker = null; }
-      home(e.name === 'PasswordException' ? 'File này có mật khẩu. Thầy cô bỏ mật khẩu rồi tải lại.' : e.name === 'InvalidPDFException' ? 'File này không phải PDF hoặc đã bị hỏng.' : e.message, file.link);
-    } finally { busy = false; }
+      flush(); editor(); scrollTo(0, 0);
+    } catch (e) { console.error(e); home(loiFile(e), file.link); }
+    finally { tatOcr(); busy = false; }
   }
+
+  /* ---------- lấy đáp án từ trang đáp án của sách (PDF hoặc ảnh chụp) ---------- */
+  let keyMsg = null; // {text, ds}: thông báo và các đề để chọn, hiện trong khung Đáp án
+  async function scanKey(files) {
+    if (busy || !files.length) return; busy = true; const step = buoc('trang đáp án'), texts = [];
+    try {
+      for (const f of files) {
+        if (/\.pdf$/i.test(f.name) || f.type === 'application/pdf') { const r = await readPdf(new Uint8Array(await f.arrayBuffer()), false, step); texts.push(...r.lines.map(l => l.t)); continue; }
+        let im; try { im = await createImageBitmap(f); } catch { throw new Error('Không mở được ảnh này. Thầy cô dùng ảnh JPG, PNG hoặc file PDF.'); }
+        const k = Math.min(1, 2600 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * k; c.height = im.height * k;
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); nhanDien(step, 'Ảnh đáp án', 5, 90); texts.push(...(await ocr(c, 1, 1)).map(l => l.t));
+      }
+      const ds = P.matchKey(ex, texts);
+      if (!ds.length) keyMsg = { text: 'Chưa thấy đáp án nào khớp với số câu của bài này. Thầy cô kiểm tra lại đúng trang đáp án, hoặc dán đáp án ở dưới.' };
+      else if (ds.length === 1) dien(ds[0]); else keyMsg = { text: 'File có nhiều phần đáp án khớp số câu. Thầy cô chọn đúng đề:', ds };
+    } catch (e) { console.error(e); keyMsg = { text: loiFile(e) }; }
+    finally { tatOcr(); busy = false; }
+    editor(); $('#keybox').scrollIntoView({ block: 'center' });
+  }
+  function dien(s) { const n = P.applyKey(ex, s.key); save(); keyMsg = { text: `Đã điền ${n}/${P.numbers(ex).length} câu${s.label ? ' từ ' + s.label : ''}. Thầy cô so lại với sách trước khi giao.` }; }
   async function hasImage(page) { const O = pdfjs.OPS, ops = new Set((await page.getOperatorList()).fnArray); return [O.paintImageXObject, O.paintInlineImageXObject, O.paintImageMaskXObject].some(o => ops.has(o)); }
   /* hàng chấm "......" thấp hơn hẳn chữ, máy hay đọc nhầm thành chữ cái */
   function ocrText(l) {
@@ -133,7 +155,7 @@
     $('#file').onchange = e => go(e.target.files[0]);
     $('#lf').onsubmit = e => { e.preventDefault(); const v = $('#link').value; if (!v.trim()) return $('#link').focus(); let drive; try { drive = driveLink(v); } catch (x) { return home(x.message, v); } if (!DOC_LINK) return viaDownload(drive); scan({ name: 'file từ Google Drive', drive, link: v }, $('#force').checked); };
     const d = $('#drop'); d.ondragover = e => { e.preventDefault(); d.classList.add('on'); }; d.ondragleave = () => d.classList.remove('on'); d.ondrop = e => { e.preventDefault(); d.classList.remove('on'); go(e.dataTransfer.files[0]); };
-    tb.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { id = b.dataset.open; ex = all()[id].ex; warn = []; pages = []; editor(); });
+    tb.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { id = b.dataset.open; ex = all()[id].ex; warn = []; pages = []; keyMsg = null; editor(); });
     tb.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (b.dataset.sure) { const a = all(); delete a[b.dataset.del]; put(a); home(); } else { b.dataset.sure = 1; b.textContent = 'Bấm lần nữa để xóa'; } });
   }
 
@@ -161,8 +183,12 @@
     tb.innerHTML = `<div class="bar2"><span id="stat"></span><button type="button" class="b" id="back">Về danh sách</button><button type="button" class="b" id="try">Làm thử</button><button type="button" class="b p" id="share">Gửi cho học viên</button></div>
       ${warn.length ? `<div class="warn"><b>Cần xem lại</b><ul>${warn.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>` : ''}
       <div class="edit ${pages.length ? '' : 'solo'}">${pages.length ? `<div class="pages" tabindex="0" aria-label="File gốc">${pages.map((s, i) => `<img src="${s}" alt="Trang ${i + 1} của file gốc">`).join('')}</div>` : ''}<div>
-      <section class="card"><label for="title" style="margin-top:0">Tên bài</label><input type="text" id="title" data-p="title" value="${esc(ex.title)}">
-        <label for="key">Dán đáp án</label><p class="hint">Mỗi dòng một câu, ví dụ: 14 iii. Web tự điền vào từng câu bên dưới.</p><textarea id="key" rows="3" placeholder="14 iii&#10;15 v&#10;21 A"></textarea><div class="row" style="margin-top:8px"><button type="button" class="b" id="usekey">Điền đáp án</button></div></section>
+      <section class="card"><label for="title" style="margin-top:0">Tên bài</label><input type="text" id="title" data-p="title" value="${esc(ex.title)}"></section>
+      <section class="card" id="keybox"><h2>Đáp án</h2>
+        ${keyMsg ? `<div class="kmsg" role="status"><p>${esc(keyMsg.text)}</p>${keyMsg.ds ? keyMsg.ds.map((s, i) => { const ns = P.numbers(ex).filter(n => s.key[n]).slice(0, 4); return `<button type="button" class="b kc" data-kc="${i}"><b>${esc(s.label || 'Phần ' + (i + 1))}</b> ${ns.map(n => `${n} ${esc(s.key[n].slice(0, 24))}`).join(', ')}…</button>`; }).join('') : ''}</div>` : ''}
+        <p class="hint">Chọn file PDF hoặc ảnh chụp trang đáp án cuối sách. Web tự tìm các câu của bài này và điền vào.</p>
+        <div class="row"><button type="button" class="b p" id="kpick">Lấy từ trang đáp án</button><a class="b" id="zim" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent('site:zim.vn ' + (ex.parts.map(p => p.title).find(Boolean) || ex.title))}">Tra bài này trên ZIM</a></div><input type="file" id="kfile" accept="application/pdf,.pdf,image/*" multiple hidden>
+        <label for="key">Hoặc dán đáp án</label><p class="hint">Mỗi dòng một câu, ví dụ: 14 iii.</p><textarea id="key" rows="3" placeholder="14 iii&#10;15 v&#10;21 A"></textarea><div class="row" style="margin-top:8px"><button type="button" class="b" id="usekey">Điền đáp án</button></div></section>
       ${ex.parts.map((p, pi) => `${ex.parts.length > 1 ? `<h2 style="margin:22px 0 10px">Phần ${pi + 1}</h2>` : ''}<section class="card"><h2>Bài đọc</h2><label>Tiêu đề</label><input type="text" data-p="parts.${pi}.title" value="${esc(p.title)}" aria-label="Tiêu đề bài đọc"><label>Nội dung, các đoạn cách nhau một dòng trống</label><textarea class="big" data-p="parts.${pi}.text" rows="10" aria-label="Nội dung bài đọc">${esc(p.text)}</textarea></section>
         ${p.groups.map((g, gi) => groupCard(g, pi, gi)).join('')}<button type="button" class="b" data-addg="${pi}" style="margin-bottom:18px">Thêm nhóm câu hỏi</button>`).join('')}</div></div>`;
     stat(); scrollTo(0, y); if ($('.pages')) $('.pages').scrollTop = py;
@@ -182,6 +208,8 @@
     tb.querySelectorAll('[data-addq]').forEach(b => b.onclick = () => { const g = G(b.dataset.addq); g.questions.push(blank(g, (g.questions.at(-1)?.n || 0) + 1)); re(); });
     tb.querySelectorAll('[data-delq]').forEach(b => b.onclick = () => { const g = G(b.dataset.delq), q = g.questions.pop(); if (g.kind === 'gap') g.text = g.text.replace(`{${q.n}}`, ''); re(); });
     tb.querySelectorAll('[data-addg]').forEach(b => b.onclick = () => { const n = Math.max(0, ...P.numbers(ex)) + 1; ex.parts[b.dataset.addg].groups.push({ kind: 'mcq', instr: '', options: [], roman: false, questions: [{ n, q: '', a: '', options: ['', '', '', ''] }] }); re(); });
+    $('#kpick').onclick = () => $('#kfile').click(); $('#kfile').onchange = e => scanKey([...e.target.files]);
+    tb.querySelectorAll('[data-kc]').forEach(b => b.onclick = () => { dien(keyMsg.ds[b.dataset.kc]); editor(); });
     $('#usekey').onclick = () => { const n = P.applyKey(ex, P.parseKey($('#key').value, P.numbers(ex))); if (n) re(); say(n ? `Đã điền đáp án cho ${n} câu` : 'Chưa đọc được đáp án nào, thầy cô xem lại cách viết'); };
     $('#back').onclick = () => { flush(); home(); }; $('#try').onclick = preview; $('#share').onclick = share;
   }

@@ -30,3 +30,4 @@
 @media(max-width:860px){.edit{grid-template-columns:minmax(0,1fr)}.pages{position:static;max-height:46vh}.qe{grid-template-columns:30px minmax(0,1fr)}.qe>select,.qe>input[type=text]{grid-column:2}.qe .os{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .link input{flex:1 1 260px;width:auto!important;min-height:44px}
+.kmsg{background:var(--tint);border-radius:12px;padding:12px 16px;margin-bottom:10px}.kmsg p{margin:0}.kmsg .kc{display:block;width:100%;text-align:left;border-radius:12px;margin-top:8px;font-weight:400}
