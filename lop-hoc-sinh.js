@@ -49,7 +49,7 @@ const LopHS = (() => {
   function tuanCua(x) {
     if (WEEKS.some(w => w.n === +x.tuan)) return +x.tuan; const id = x.bai.slice(2);
     if (x.bai[0] === 'l') return WEEKS.find(w => Lop.maTuan(w).includes(id))?.n || 0;
-    const n = [...day.READINGS, ...day.TASKS, ...day.LISTENINGS, ...day.WRITINGS].find(r => r.id === id)?.week; return x.bai[0] !== 'b' && WEEKS.some(w => w.n === n) ? n : 0;
+    const n = { r: day.READINGS, k: day.TASKS, n: day.LISTENINGS, t: day.WRITINGS }[x.bai[0]]?.find(r => r.id === id)?.week; return WEEKS.some(w => w.n === n) ? n : 0;
   }
   const xong = x => x.kq && (x.bai[0] === 'l' ? x.kq.cao >= 100 : x.kq.lan > 0), tre = x => !xong(x) && x.han && x.han < Lop.homNay();
   function dsBai() { // chưa làm đứng trước, gần hạn đứng trước
@@ -76,7 +76,8 @@ const LopHS = (() => {
     if (!Lop.bat || gv || !chi) return;
     const k = khoa(id), loai = k[0], x = k.slice(2); if (!chi.has(k)) return;
     let d; if (loai === 'l') { const l = LESSONS.find(l => l.id === x); d = l ? pct(l) : 0; } else if (loai === 't') { const u = WRITINGS.find(u => u.id === x); d = u ? wtPct(u) : 0; } else d = (S.a[id] || {}).practice || 0;
-    Lop.nop(k, d, '', loai !== 'l');
+    /* Writing Task 1 chỉ tính là đã làm khi xong hết bài tập và đã nộp bài viết */
+    const u = loai === 't' && WRITINGS.find(u => u.id === x); Lop.nop(k, d, '', loai === 't' ? !!u && wtXong(u) : loai !== 'l');
   }
   return { chan, diem, mo: () => Lop.toi() ? Lop.taiKhoan($('#dlg'), () => { tai = null; chi = null; user = null; gv = false; document.body.classList.remove('lagv'); location.hash = '#home'; route(); }) : route() };
 })();

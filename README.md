@@ -12,6 +12,7 @@ Mở file cần sửa, bấm biểu tượng bút chì, sửa rồi bấm **Comm
 | Từ vựng Listening | `data/listening.txt` |
 | Lộ trình từng tuần, đề Writing | `data/curriculum.json` |
 | Bài đọc True / False / Not Given | `data/reading-practice.json` |
+| Bài học Writing Task 1 | `data/writing-practice.json` |
 
 Mỗi từ là một dòng: `từ tiếng Anh|loại từ|nghĩa tiếng Việt|câu ví dụ (không bắt buộc)`
 

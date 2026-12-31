@@ -309,7 +309,7 @@ function login(then) {
 function report() {
   if (!user) return login(report);
   const ls = LESSONS.filter(l => S.a[l.id]), weak = allWords().filter(w => S.w[w.key]?.b === 0).slice(0, 15);
-  const txt = [`KẾT QUẢ FAST TRACK IVY`, `Học viên: ${user.name} · Lớp: ${user.cls}`, `Ngày: ${new Date().toLocaleDateString('vi-VN')}`, `Level ${level()} · ${S.xp} điểm · Streak ${$('#streak').textContent} ngày`, `Đã thuộc: ${$('#known').textContent}/${allWords().length} từ`, '', 'Bài đã học:', ...(ls.length ? ls.map(l => { const a = S.a[l.id]; return `- ${l.id} ${l.title}: Learn ${a.learn || 0}%, Game ${a.game || 0}%, Practice ${a.practice || 0}%`; }) : ['- Chưa có']), ...READINGS.filter(r => S.a['doc-' + r.id]).map(r => `- Bài đọc ${r.title}: ${S.a['doc-' + r.id].practice}%`), ...(weak.length ? ['', 'Từ cần ôn thêm: ' + weak.map(w => w.en).join(', ')] : [])].join('\n');
+  const txt = [`KẾT QUẢ FAST TRACK IVY`, `Học viên: ${user.name} · Lớp: ${user.cls}`, `Ngày: ${new Date().toLocaleDateString('vi-VN')}`, `Level ${level()} · ${S.xp} điểm · Streak ${$('#streak').textContent} ngày`, `Đã thuộc: ${$('#known').textContent}/${allWords().length} từ`, '', 'Bài đã học:', ...(ls.length ? ls.map(l => { const a = S.a[l.id]; return `- ${l.id} ${l.title}: Learn ${a.learn || 0}%, Game ${a.game || 0}%, Practice ${a.practice || 0}%`; }) : ['- Chưa có']), ...READINGS.filter(r => S.a['doc-' + r.id]).map(r => `- Bài đọc ${r.title}: ${S.a['doc-' + r.id].practice}%`), ...writingReport(), ...(weak.length ? ['', 'Từ cần ôn thêm: ' + weak.map(w => w.en).join(', ')] : [])].join('\n');
   dlg.innerHTML = `<h2>Nộp kết quả</h2><p class="muted" style="margin:6px 0 0">Sao chép rồi gửi cho giáo viên qua Zalo.</p><textarea readonly aria-label="Nội dung kết quả">${esc(txt)}</textarea><div class="row"><button class="b" id="rx">Đóng</button><button class="b p" id="rc">Sao chép</button></div>`;
   dlg.showModal(); $('#rx').onclick = () => dlg.close();
   $('#rc').onclick = async () => { const ta = dlg.querySelector('textarea'); try { await navigator.clipboard.writeText(txt); } catch { ta.select(); document.execCommand('copy'); } $('#rc').textContent = 'Đã sao chép ✓'; };
@@ -318,12 +318,13 @@ $('#bUser').onclick = () => Lop.bat ? LopHS.mo() : login(); $('#bReport').onclic
 
 /* ---------- điều hướng ---------- */
 function route() {
-  stop(); window.speechSynthesis?.cancel();
+  stop(); wtStop(); window.speechSynthesis?.cancel();
   const h = location.hash.slice(1), [a, b, c] = h.split('-');
   if (LopHS.chan(h)) return head();
   if (a === 'w') weekPage(WEEKS.find(w => w.n == b));
   else if (a === 'l') lessonPage(LESSONS.find(l => l.id === h.split('-').slice(3).join('-')), b, c);
   else if (a === 'r') readingPage(READINGS.find(r => r.id === b));
+  else if (a === 't') writingPage(WRITINGS.find(u => u.id === b), c, h.split('-')[3]);
   else if (a === 'review') reviewPage(); else home();
   head();
 }
@@ -335,6 +336,6 @@ addEventListener('hashchange', () => { route(); const base = location.hash.repla
   try {
     const get = async f => { const r = await fetch('data/' + f, { cache: 'no-cache' }); if (!r.ok) throw Error(f); return r; };
     const [cur, r, l, ipa, rp] = await Promise.all([get('curriculum.json').then(x => x.json()), get('reading.txt').then(x => x.text()), get('listening.txt').then(x => x.text()), get('ipa.json').then(x => x.json()), get('reading-practice.json').then(x => x.json())]);
-    WEEKS = cur.weeks; LESSONS = [...parse(r), ...parse(l)]; IPA = ipa; READINGS = rp; route();
+    WEEKS = cur.weeks; LESSONS = [...parse(r), ...parse(l)]; IPA = ipa; READINGS = rp; WRITINGS = await get('writing-practice.json').then(x => x.json()); route();
   } catch (e) { console.error(e); app.innerHTML = '<p class="empty">Chưa tải được bài học. Em kiểm tra mạng rồi tải lại trang nhé.</p>'; }
 })();

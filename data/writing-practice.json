@@ -1,0 +1,379 @@
+[
+ {
+  "id": "tuan1",
+  "week": 2,
+  "unit": 1,
+  "title": "Dynamic Graph (Future)",
+  "type": "Biểu đồ động có số liệu dự báo",
+  "note": "Số liệu và bài mẫu do IVY biên soạn để luyện tập, không phải số liệu thống kê thật.",
+  "chart": {
+   "prompt": "The line graph below shows the percentage of adults in one country who took part in three arts activities between 2000 and 2020, with projections until 2040.",
+   "unit": "%",
+   "axis": "% of adults",
+   "max": 50,
+   "step": 10,
+   "years": [2000, 2010, 2020, 2030, 2040],
+   "lastReal": 2020,
+   "series": [
+    {"name": "Visiting art galleries", "data": [22, 28, 35, 42, 48]},
+    {"name": "Going to the theatre", "data": [40, 36, 30, 26, 24]},
+    {"name": "Playing an instrument", "data": [12, 12, 14, 15, 15]}
+   ]
+  },
+  "analyse": [
+   ["Chủ thể", "the percentage of adults who took part in three arts activities", "Đề hỏi tỉ lệ phần trăm người lớn, nên em không viết “the number of adults”."],
+   ["Đơn vị", "% of adults", "Nói mức chênh lệch giữa hai tỉ lệ thì dùng “percentage points”."],
+   ["Thời gian", "2000 – 2020 (đã xảy ra), 2030 – 2040 (dự báo)", "Dấu hiệu nhận biết: projections, forecasts, predictions, expected, hoặc năm ở tương lai."]
+  ],
+  "tenses": [
+   ["Số liệu đã xảy ra", "Past simple", "The figure for theatre-goers **fell** to 30% in 2020."],
+   ["Số liệu dự báo", "Cấu trúc dự báo", "The figure **is projected to fall** to 24% by 2040."],
+   ["Câu giới thiệu biểu đồ", "Present simple", "The line graph **illustrates** the proportion of adults who…"]
+  ],
+  "future": [
+   ["S + is/are projected to + V", "The proportion **is projected to rise** to 48% by 2040.", "Thay được bằng expected, predicted, forecast, estimated."],
+   ["It is predicted that + S + will + V", "**It is predicted that** the figure **will fall** to 24%.", "Sau “that” là một mệnh đề đầy đủ."],
+   ["S + is/are likely to + V", "The figure **is likely to remain** stable after 2030.", "“likely” là tính từ, luôn cần động từ “be”."],
+   ["By + năm, S + will have + V3", "**By 2040**, the figure **will have reached** 48%.", "Dùng khi nói kết quả đạt được tính đến một năm."],
+   ["a projected / an expected + N", "The graph shows **a projected rise** to 48% by 2040.", "Dùng để đổi từ câu động từ sang cụm danh từ."]
+  ],
+  "vocab": [
+   ["Tăng", "rise · increase · grow · climb", "a rise · an increase · growth"],
+   ["Giảm", "fall · decrease · decline · drop", "a fall · a decrease · a decline · a drop"],
+   ["Giữ nguyên", "remain stable · level off · stay unchanged", "stability"],
+   ["Vượt qua", "overtake · surpass", "–"],
+   ["Mức độ", "slightly · steadily · considerably · sharply", "slight · steady · considerable · sharp"]
+  ],
+  "model": [
+   [
+    "Introduction",
+    "Viết lại đề bằng từ khác: shows → illustrates, percentage → proportion, took part in → participated in.",
+    "The line graph **illustrates the proportion of** adults in one country who **participated in** three arts activities from 2000 to 2020, **together with projections** up to 2040."
+   ],
+   [
+    "Overview",
+    "Hai câu nêu hai điểm nổi bật. Không đưa số liệu vào đây.",
+    "**Overall, it is clear that** visiting art galleries became more popular and **is expected to continue growing**, whereas theatre-going followed the opposite trend. **Additionally**, galleries replaced the theatre as the most popular activity, while playing an instrument remained the least common throughout."
+   ],
+   [
+    "Body 1",
+    "Nhóm hai đường có xu hướng ngược nhau và cắt nhau. Quá khứ viết trước, dự báo viết sau.",
+    "In 2000, the figure for theatre-goers **started at** 40%, **the highest among the three activities**, after which it fell steadily to 30% in 2020. It **is projected to drop** further to 24% by 2040. **Conversely**, the percentage of gallery visitors rose from 22% to 35% over the first two decades, **surpassing that of** theatre-goers between 2010 and 2020. This figure **is expected to reach** 48% by the end of the period, exactly double that of the theatre."
+   ],
+   [
+    "Body 2",
+    "Đường còn lại: ít thay đổi và luôn thấp nhất.",
+    "**Regarding** playing a musical instrument, the proportion was only 12% in 2000 and **remained unchanged** in 2010, **before increasing slightly** to 14% in 2020. It **is predicted to edge up** to 15% by 2030 **and then level off** until 2040."
+   ]
+  ],
+  "sets": [
+   {
+    "id": "read",
+    "icon": "🔎",
+    "name": "Đọc biểu đồ",
+    "desc": "Tìm chủ thể, mốc dự báo, điểm nổi bật và cách chia thân bài.",
+    "items": [
+     {
+      "q": "Chủ thể của biểu đồ là gì?",
+      "o": [
+       "The percentage of adults taking part in three arts activities",
+       "The number of adults taking part in three arts activities",
+       "The percentage of arts activities in three countries"
+      ],
+      "why": "Trục dọc ghi “% of adults”, nên chủ thể là tỉ lệ người lớn. Biểu đồ chỉ nói về một quốc gia."
+     },
+     {
+      "q": "Những năm nào là số liệu dự báo?",
+      "o": ["2030 và 2040", "2020, 2030 và 2040", "Chỉ 2040"],
+      "why": "Đề ghi số liệu thật từ 2000 đến 2020, sau đó là projections. Phần nét đứt là dự báo."
+     },
+     {
+      "q": "Tỉ lệ xem triển lãm vượt tỉ lệ xem kịch vào khoảng nào?",
+      "o": ["Between 2010 and 2020", "Between 2000 and 2010", "Between 2020 and 2030"],
+      "why": "Năm 2010 là 28% so với 36%. Năm 2020 là 35% so với 30%, nên hai đường cắt nhau trong khoảng này."
+     },
+     {
+      "q": "Năm 2040, tỉ lệ xem triển lãm được dự báo như thế nào so với tỉ lệ xem kịch?",
+      "o": ["Exactly double", "Three times as high", "Slightly higher"],
+      "why": "48% gấp đúng hai lần 24%."
+     },
+     {
+      "q": "Câu Overview nào tốt nhất?",
+      "o": [
+       "Overall, gallery visits rose and are expected to keep growing, while theatre-going showed the opposite trend.",
+       "Overall, gallery visits rose from 22% in 2000 to 35% in 2020, while theatre-going fell from 40% to 30%.",
+       "Overall, all three activities became more popular and are expected to keep growing."
+      ],
+      "why": "Overview nêu xu hướng chính, không đưa số liệu chi tiết. Câu nói cả ba hoạt động đều tăng thì sai, vì xem kịch giảm."
+     },
+     {
+      "q": "Cách chia thân bài nào hợp lý nhất?",
+      "o": [
+       "Body 1: xem triển lãm và xem kịch. Body 2: chơi nhạc cụ.",
+       "Body 1: số liệu của cả ba hoạt động. Body 2: lý do xem kịch giảm.",
+       "Body 1: số liệu năm 2000. Body 2: ý kiến của em về nghệ thuật."
+      ],
+      "why": "Hai đường đầu ngược chiều và cắt nhau nên so sánh chung một đoạn. Task 1 không yêu cầu nêu lý do hay ý kiến cá nhân."
+     }
+    ]
+   },
+   {
+    "id": "tense",
+    "icon": "⏳",
+    "name": "Chọn thì đúng",
+    "desc": "Phân biệt số liệu quá khứ và số liệu dự báo.",
+    "items": [
+     {"q": "In 2010, 36% of adults _____ to the theatre.", "o": ["went", "go", "will go"], "why": "2010 là số liệu đã xảy ra, dùng past simple."},
+     {
+      "q": "The proportion of gallery visitors _____ to 48% by 2040.",
+      "o": ["is projected to rise", "projected to rise", "is projected to rising"],
+      "why": "Cấu trúc: S + is projected to + V nguyên mẫu. Không được bỏ “is”."
+     },
+     {
+      "q": "It is predicted that theatre attendance _____ further after 2020.",
+      "o": ["will fall", "fell", "falling"],
+      "why": "Sau “It is predicted that” là mệnh đề đầy đủ với will + V."
+     },
+     {"q": "By 2040, the figure for galleries _____ to 48%.", "o": ["will have risen", "has risen", "rose"], "why": "By + một năm ở tương lai: dùng will have + V3."},
+     {
+      "q": "Between 2000 and 2020, the figure for theatre-goers _____ by 10 percentage points.",
+      "o": ["fell", "is expected to fall", "will have fallen"],
+      "why": "Giai đoạn 2000 – 2020 đã xảy ra, dùng past simple."
+     },
+     {
+      "q": "The percentage of people playing an instrument is likely _____ stable after 2030.",
+      "o": ["to remain", "remain", "remaining"],
+      "why": "Cấu trúc: be likely to + V."
+     },
+     {
+      "q": "The graph shows a _____ rise in gallery visits to 48% by 2040.",
+      "o": ["projected", "projecting", "projection"],
+      "why": "Cần tính từ đứng trước danh từ “rise”: a projected rise = mức tăng được dự báo."
+     },
+     {
+      "q": "Gallery visits rose in the first twenty years and _____ to continue growing.",
+      "o": ["are expected", "are expecting", "were expecting"],
+      "why": "Số lượt xem “được dự đoán” sẽ tăng, nên dùng câu bị động: are expected to."
+     }
+    ]
+   },
+   {
+    "id": "join",
+    "icon": "🔗",
+    "name": "Nối các thay đổi",
+    "desc": "Gộp nhiều mốc số liệu vào một câu.",
+    "items": [
+     {
+      "q": "The figure for theatre-goers started at 40%, _____ it fell to 36% in 2010.",
+      "o": ["after which", "after that", "which"],
+      "why": "“after which” nối được hai mệnh đề. “after that” là trạng từ, không nối câu sau dấu phẩy."
+     },
+     {
+      "q": "The proportion of gallery visitors rose to 28% in 2010, before _____ 35% in 2020.",
+      "o": ["reaching", "reached", "reach"],
+      "why": "before + V-ing khi hai vế cùng chủ ngữ."
+     },
+     {
+      "q": "The figure for playing an instrument was at 12% in 2010, _____ a slight rise to 14% in 2020.",
+      "o": ["followed by", "following by", "followed with"],
+      "why": "followed by + cụm danh từ: sau đó là một mức tăng nhẹ."
+     },
+     {
+      "q": "The 2000–2020 period _____ a steady increase in the proportion of gallery visitors.",
+      "o": ["witnessed", "was witnessed", "is witnessed"],
+      "why": "Giai đoạn làm chủ ngữ, “witness” dùng ở dạng chủ động."
+     },
+     {
+      "q": "_____ to 30% in 2020, the figure for theatre-goers is expected to drop further.",
+      "o": ["Having fallen", "Have fallen", "Having fell"],
+      "why": "Having + V3 (fall, fell, fallen): việc xảy ra trước."
+     },
+     {
+      "q": "There was a slight increase _____ the proportion of people playing an instrument.",
+      "o": ["in", "of", "at"],
+      "why": "an increase in + đối tượng tăng. “an increase of” đi với con số chênh lệch, ví dụ “an increase of 2 percentage points”."
+     }
+    ]
+   },
+   {
+    "id": "rewrite",
+    "icon": "✏️",
+    "name": "Viết lại câu",
+    "desc": "Đổi cấu trúc dự báo và cụm chỉ xu hướng.",
+    "items": [
+     {
+      "from": "Experts predict that the figure will rise to 48%.",
+      "q": "The figure _____ to 48%.",
+      "key": "PREDICT",
+      "a": ["is predicted to rise", "is predicted to increase", "is predicted to grow", "is predicted to climb"],
+      "why": "Chuyển sang bị động: S + is predicted to + V."
+     },
+     {
+      "from": "The figure is expected to fall to 24%.",
+      "q": "It _____ the figure will fall to 24%.",
+      "key": "EXPECT",
+      "a": ["is expected that"],
+      "why": "Chủ ngữ giả: It is expected that + mệnh đề."
+     },
+     {
+      "from": "The percentage will probably remain at 15%.",
+      "q": "The percentage _____ at 15%.",
+      "key": "LIKELY",
+      "a": ["is likely to remain", "is likely to stay"],
+      "why": "will probably + V = be likely to + V."
+     },
+     {
+      "from": "The figure is projected to reach 48% in 2040.",
+      "q": "By 2040, the figure _____ 48%.",
+      "key": "WILL HAVE",
+      "a": ["will have reached", "will have risen to", "will have increased to", "will have grown to"],
+      "why": "By + năm tương lai đi với will have + V3."
+     },
+     {
+      "from": "There was a slight increase in the figure between 2010 and 2020.",
+      "q": "The figure _____ between 2010 and 2020.",
+      "key": "SLIGHTLY",
+      "a": ["increased slightly", "slightly increased", "rose slightly", "grew slightly", "slightly rose", "slightly grew"],
+      "why": "a slight increase (adj + noun) = increased slightly (verb + adv)."
+     },
+     {
+      "from": "The proportion of theatre-goers fell steadily.",
+      "q": "There was a _____ the proportion of theatre-goers.",
+      "key": "STEADY",
+      "a": ["steady fall in", "steady decrease in", "steady decline in", "steady drop in", "steady reduction in"],
+      "why": "fell steadily = a steady fall in + danh từ. Đừng quên giới từ “in”."
+     }
+    ]
+   },
+   {
+    "id": "check",
+    "icon": "✅",
+    "name": "Chọn câu đúng",
+    "desc": "Mỗi câu chỉ có một lựa chọn đúng cả số liệu lẫn ngữ pháp.",
+    "items": [
+     {
+      "q": "Xem triển lãm, năm 2040",
+      "o": [
+       "The figure for galleries is expected to reach 48% in 2040.",
+       "The figure for galleries is expected to reaching 48% in 2040.",
+       "The figure for galleries reached 48% in 2040."
+      ],
+      "why": "2040 là dự báo, dùng is expected to + V nguyên mẫu."
+     },
+     {
+      "q": "Xem kịch, 2000 – 2020",
+      "o": [
+       "The proportion of theatre-goers fell from 40% in 2000 to 30% in 2020.",
+       "The proportion of theatre-goers fell from 40% in 2000 to 24% in 2020.",
+       "The proportion of theatre-goers was fallen from 40% in 2000 to 30% in 2020."
+      ],
+      "why": "Năm 2020 là 30%, còn 24% là của 2040. “fall” không dùng ở dạng bị động."
+     },
+     {
+      "q": "Chơi nhạc cụ, 2000 – 2010",
+      "o": [
+       "The figure for playing an instrument remained at 12% between 2000 and 2010.",
+       "The figure for playing an instrument increased considerably between 2000 and 2010.",
+       "The figure for playing an instrument were stable between 2000 and 2010."
+      ],
+      "why": "Cả hai năm đều là 12%. “The figure” là số ít nên không đi với “were”."
+     },
+     {
+      "q": "Xem triển lãm, năm 2000",
+      "o": [
+       "The percentage of adults visiting galleries was 22% in 2000.",
+       "The number of adults visiting galleries was 22% in 2000.",
+       "The percentage of adults visiting galleries were 22% in 2000."
+      ],
+      "why": "Số liệu có % đi với percentage hoặc proportion, không đi với number. “The percentage” là số ít."
+     },
+     {
+      "q": "Mức tăng của xem triển lãm, 2000 – 2020",
+      "o": [
+       "The figure for galleries rose by 13 percentage points between 2000 and 2020.",
+       "The figure for galleries rose by 35% between 2000 and 2020.",
+       "The figure for galleries rose to 13% between 2000 and 2020."
+      ],
+      "why": "“rise by” là mức chênh lệch: 35 − 22 = 13 percentage points. “rise to” là con số đạt tới."
+     },
+     {
+      "q": "So sánh năm 2040",
+      "o": [
+       "By 2040, gallery visits are projected to be twice as common as theatre trips.",
+       "By 2040, gallery visits are projected to be twice as common than theatre trips.",
+       "By 2040, gallery visits are projected to be three times as common as theatre trips."
+      ],
+      "why": "48% gấp đôi 24%. Cấu trúc: twice as + adj + as."
+     }
+    ]
+   }
+  ],
+  "write": {
+   "minutes": 20,
+   "words": 150,
+   "chart": {
+    "prompt": "The line graph below shows the number of visitors to three types of cultural attraction in a European country between 2005 and 2025, with forecasts until 2045. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "unit": "",
+    "axis": "Visitors (millions)",
+    "max": 30,
+    "step": 5,
+    "years": [2005, 2015, 2025, 2035, 2045],
+    "lastReal": 2025,
+    "series": [{"name": "Art museums", "data": [10, 14, 19, 24, 28]}, {"name": "Historic sites", "data": [18, 19, 20, 21, 21]}, {"name": "Concert halls", "data": [14, 11, 8, 7, 6]}]
+   },
+   "plan": [
+    ["Introduction", "Paraphrase đề trong 1 câu. Đổi “shows”, “the number of visitors”, “between… and…”, và nhớ nhắc đến phần dự báo."],
+    ["Overview", "Loại hình nào tăng, loại hình nào giảm? Loại hình nào được dự báo sẽ đứng đầu?"],
+    ["Body 1", "Historic sites và Art museums: ai dẫn đầu lúc đầu, ai vượt lên, vào khoảng nào?"],
+    ["Body 2", "Concert halls: giảm nhanh ở giai đoạn nào, giảm chậm lại ở giai đoạn nào?"]
+   ],
+   "sample": [
+    [
+     "Introduction",
+     "The line graph **compares how many people visited** three types of cultural attraction in a European country from 2005 to 2025, and **gives forecasts** up to 2045."
+    ],
+    [
+     "Overview",
+     "**Overall, it is clear that** the number of visitors to art museums increased considerably and **is forecast to continue climbing**, while concert halls show a downward trend. **Additionally**, although historic sites were the most visited attractions for the first twenty years, art museums **are expected to take the lead** by 2035."
+    ],
+    [
+     "Body 1",
+     "In 2005, historic sites welcomed 18 million visitors, **the leading figure among the three attractions**. This number grew slightly to 20 million in 2025 and **is projected to reach** 21 million by 2035, **before remaining stable** until 2045. The figure for art museums, **by contrast**, rose far more rapidly, nearly doubling from 10 million to 19 million between 2005 and 2025. It **is likely to overtake that of** historic sites by 2035, with 24 million visitors, and to reach 28 million at the end of the period."
+    ],
+    [
+     "Body 2",
+     "**Regarding** concert halls, they attracted 14 million visitors in 2005, more than art museums did. However, the figure fell to 11 million in 2015 and 8 million in 2025. This decline **is predicted to continue at a slower pace**, with only 6 million visitors expected in 2045, **less than a quarter of** the number for art museums."
+    ]
+   ],
+   "self": [
+    "Mỗi số liệu em viết đều khớp với biểu đồ",
+    "Số liệu đến 2025 dùng past simple, sau 2025 dùng cấu trúc dự báo",
+    "Có ít nhất hai câu so sánh giữa các loại hình",
+    "Không nêu lý do hay ý kiến cá nhân"
+   ]
+  },
+  "joins": [
+   [
+    "S + started at…, after which it + V, before + V-ing",
+    "The figure for theatre-goers **started at** 40%, **after which it fell** to 36% in 2010, **before dropping** to 30% in 2020.",
+    "Nối ba mốc số liệu trong một câu."
+   ],
+   [
+    "S + was at…, followed by a/an + Adj + N",
+    "The figure for playing an instrument **was at** 12% in 2010, **followed by a slight rise** to 14% in 2020.",
+    "Sau “followed by” là cụm danh từ."
+   ],
+   [
+    "Giai đoạn + witnessed + a/an + Adj + N",
+    "The 2000–2020 period **witnessed a steady increase** in the proportion of gallery visitors, from 22% to 35%.",
+    "Thay được bằng experienced, saw."
+   ],
+   ["Having + V3, S + V", "**Having fallen** to 30% in 2020, the figure for theatre-goers **is expected to drop** further to 24%.", "Hai vế phải có cùng chủ ngữ."],
+   [
+    "Opposite changes were seen in…, which…",
+    "**Opposite changes were seen in** the figure for theatre-goers, **which** fell from 40% to 30%.",
+    "Dùng khi hai đường ngược chiều. Nếu cùng chiều thì dùng “Similar changes”."
+   ]
+  ]
+ }
+]
