@@ -190,7 +190,7 @@
   const at = path => { const ks = path.split('.'), last = ks.pop(); return [ks.reduce((o, k) => o[k], ex), last]; };
   function editor() {
     const y = scrollY, py = $('.pages')?.scrollTop || 0;
-    tb.innerHTML = `<div class="bar2"><span id="stat"></span><button type="button" class="b" id="back">Về danh sách</button><button type="button" class="b" id="try">Làm thử</button>${window.LopKho ? `<button type="button" class="b" id="share">Gửi link hoặc file</button><button type="button" class="b p" id="kho">${kho ? 'Lưu thay đổi vào kho' : 'Lưu vào kho'}</button>` : '<button type="button" class="b p" id="share">Gửi cho học viên</button>'}</div>
+    tb.innerHTML = `<div class="bar2"><span id="stat"></span><button type="button" class="b" id="back">Về danh sách</button><button type="button" class="b" id="try">Xem thử</button>${window.LopKho ? `<button type="button" class="b" id="share">Gửi link hoặc file</button><button type="button" class="b p" id="kho">${kho ? 'Lưu thay đổi vào kho' : 'Lưu vào kho'}</button>` : '<button type="button" class="b p" id="share">Gửi cho học viên</button>'}</div>
       ${warn.length ? `<div class="warn"><b>Cần xem lại</b><ul>${warn.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>` : ''}
       <div class="edit ${pages.length ? '' : 'solo'}">${pages.length ? `<div class="pages" tabindex="0" aria-label="File gốc">${pages.map((s, i) => `<img src="${s}" alt="Trang ${i + 1} của file gốc">`).join('')}</div>` : ''}<div>
       <section class="card"><label for="title" style="margin-top:0">Tên bài</label><input type="text" id="title" data-p="title" value="${esc(ex.title)}"></section>

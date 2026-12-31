@@ -138,7 +138,7 @@ const Bai = (() => {
   /* bài giáo viên giao: lấy từ kho của lớp, phải đăng nhập, điểm tự gửi về */
   async function tuKho(el, id) {
     const t = Lop.toi(); if (!t) return Lop.dangNhap(el, () => tuKho(el, id));
-    const ve = document.querySelector('.brand'); if (ve && !document.querySelector('.veds')) ve.insertAdjacentHTML('afterend', `<a class="veds" href="${t.vai === 'gv' ? 'giao-vien.html' : './'}">${t.vai === 'gv' ? '← Trang giáo viên' : '← Bài được giao'}</a>`);
+    const ve = document.querySelector('.brand'); if (ve && self === top && !document.querySelector('.veds')) ve.insertAdjacentHTML('afterend', `<a class="veds" href="${t.vai === 'gv' ? 'giao-vien.html' : './'}">${t.vai === 'gv' ? '← Trang giáo viên' : '← Bài được giao'}</a>`);
     try {
       const { goi } = await Lop.goi('bai', { id }), ex = await unpack(goi); document.title = ex.title || 'Bài tập';
       render(el, ex, { who: `${t.ten} ${t.lop}`.trim(), thu: t.vai === 'gv', luu: `ftivy.lam.${t.ma}.${id}`, nop: (diem, chitiet) => Lop.nop('b:' + id, diem, chitiet) });
@@ -149,6 +149,8 @@ const Bai = (() => {
     const giao = location.hash.match(/^#b=([\w-]+)$/);
     if (giao && typeof Lop !== 'undefined' && Lop.bat) return tuKho(el, giao[1]);
     try {
+      const thu = location.hash.match(/^#x=([\w-]+)$/); // giáo viên xem thử bài chưa lưu
+      if (thu) return render(el, await unpack(thu[1]), { thu: true, nop() { } });
       const inline = document.querySelector('#bai-data');
       const h = inline ? inline.textContent.trim() : location.hash.replace(/^#d=/, '').trim();
       if (!h) { el.innerHTML = '<h1>Link chưa có bài tập</h1><p>Em mở lại đúng link giáo viên gửi nhé.</p>'; return; }
