@@ -1,0 +1,28 @@
+/* Writing Task 1 */
+.wsec{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:24px;margin-bottom:16px}.wsec>h2{margin-bottom:16px}
+.wtwo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:center}
+.wprompt{font-weight:600;margin:0 0 14px;line-height:1.55;max-width:70ch}.wnote{color:var(--mut);font-size:13.5px;margin:10px 0 0}
+.wkey{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px;font-weight:600;margin-bottom:8px}.wkey span{display:inline-flex;gap:8px;align-items:center}
+.wchart{min-width:0}.wchart svg{display:block;max-width:100%}.wchart .ax{font:500 13px "Be Vietnam Pro",sans-serif;fill:#5F6170}.wchart .fc{fill:#8E0000;font-weight:700}
+.wchart .val{font:700 13.5px "Be Vietnam Pro",sans-serif;paint-order:stroke;stroke:#fff;stroke-width:3px}.wchart .ln{fill:none;stroke-width:2.5}
+.wdl{margin:0}.wdl div{padding:11px 0;border-top:1px solid var(--line)}.wdl div:first-child{border-top:0}.wdl dt{color:var(--red);font-weight:700;font-size:14px}.wdl dd{margin:2px 0 0;font-size:15px}
+.wcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.wcols>div{background:var(--tint);border-radius:14px;padding:16px}.wcols small{color:var(--mut);font-size:14px}.wcols h3{margin:2px 0 8px;color:var(--deep);font-size:18px}.wcols p{margin:0}
+.wrows{list-style:none;margin:0;padding:0}.wrows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:6px 24px;padding:13px 0;border-top:1px solid var(--line)}.wrows li:first-child{border-top:0;padding-top:0}.wrows p{margin:0}.wrows small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.wlearn p b,#wsam p b{color:var(--deep)}
+.wvoc table{width:100%;border-collapse:collapse}.wvoc th,.wvoc td{text-align:left;padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:top}.wvoc thead th{border:0;padding-top:0;color:var(--mut);font-size:14px}.wvoc tbody th{color:var(--red);width:7.5em}
+.wmodel>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:8px 24px;padding:16px 0;border-top:1px solid var(--line)}.wmodel>div:first-child{border-top:0;padding-top:0}.wmodel h3{color:var(--red);margin-bottom:4px}.wmodel small{color:var(--mut);font-size:14px;display:block}.wmodel p{margin:0;line-height:1.7}
+a.mode{text-decoration:none;color:inherit}
+.wpass{line-height:1.5;font-size:16px}
+.wopts{display:grid;gap:8px}.wopts button{border:1.5px solid var(--line);background:#fff;border-radius:12px;min-height:44px;padding:9px 14px;text-align:left;font-weight:500;line-height:1.45}
+.wopts button:not(:disabled):hover{border-color:var(--red)}.wopts [aria-pressed=true]{border-color:var(--red);background:var(--soft)}.wopts .ok{background:var(--ok);border-color:var(--ok);color:#fff}.wopts .no{background:var(--red);border-color:var(--red);color:#fff}
+.wgap{display:inline-block;width:4.5em;border-bottom:2px solid var(--red);height:1em}.wkw{font-weight:700;font-size:13.5px;color:var(--deep);background:var(--soft);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.win{width:100%;border:1.5px solid #CFC6C0;border-radius:12px;padding:11px 14px;font-size:16px}.win:focus,.wta:focus{border-color:var(--red);outline:0}.win.ok{border-color:var(--ok);background:var(--oks)}.win.no{border-color:var(--red);background:var(--soft)}
+.qbox .srow{flex-wrap:wrap}.qbox h3{margin:18px 0 6px}
+.qbox details{border:1.5px solid var(--line);border-radius:14px;padding:0 16px;margin-top:14px}.qbox details[open]{padding-bottom:12px}.qbox summary{cursor:pointer;font-weight:700;padding:12px 0}.qbox details p{line-height:1.7;margin:0}
+.wlab{display:block;font-weight:700;margin:18px 0 6px}.wta{width:100%;min-height:320px;border:1.5px solid #CFC6C0;border-radius:14px;padding:14px;font-family:inherit;font-size:16px;line-height:1.7;color:inherit;resize:vertical}
+.wcheck{list-style:none;margin:0;padding:0;color:var(--mut)}.wcheck li{padding:3px 0}.wcheck .y{color:var(--ok);font-weight:600}
+.wself label{display:flex;gap:10px;align-items:start;padding:7px 0}.wself input{width:20px;height:20px;flex:none;margin:2px 0 0;accent-color:var(--red)}
+@media(max-width:820px){.wtwo,.wcols,.wrows li,.wmodel>div{grid-template-columns:minmax(0,1fr)}.wtwo{gap:14px}}
+@media(max-width:640px){.wsec,.wpass,.qbox{padding:18px 14px}}
+.qbox a.b{color:inherit}
+.nd+.list{margin-bottom:10px}

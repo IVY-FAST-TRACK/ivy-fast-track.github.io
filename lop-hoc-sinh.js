@@ -69,7 +69,8 @@ const LopHS = (() => {
     if (!Lop.bat || gv || !chi) return;
     const k = khoa(id), loai = k[0], x = k.slice(2); if (!chi.has(k)) return;
     let d; if (loai === 'l') { const l = LESSONS.find(l => l.id === x); d = l ? pct(l) : 0; } else if (loai === 't') { const u = WRITINGS.find(u => u.id === x); d = u ? wtPct(u) : 0; } else d = (S.a[id] || {}).practice || 0;
-    Lop.nop(k, d, '', loai !== 'l');
+    /* Writing Task 1 chỉ tính là đã làm khi xong hết bài tập và đã nộp bài viết */
+    const u = loai === 't' && WRITINGS.find(u => u.id === x); Lop.nop(k, d, '', loai === 't' ? !!u && wtXong(u) : loai !== 'l');
   }
   if (Lop.bat) {
     /* các trang bài học có link "← Tuần n": học sinh quay về danh sách bài được giao */
