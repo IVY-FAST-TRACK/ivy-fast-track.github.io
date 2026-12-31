@@ -123,3 +123,4 @@ dialog textarea{width:100%;height:210px;font:14px/1.5 inherit;border:1.5px solid
 .tn{justify-content:space-between;margin-top:22px}.week.trong{opacity:.72}.week .bad{color:var(--deep)}
 @media(max-width:900px){.kntuans{grid-template-columns:minmax(0,1fr)}}
 .tn .b{color:var(--red)}
+@media(max-width:520px){.kntuan .pend{display:none}}
