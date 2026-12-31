@@ -116,7 +116,7 @@ function weekPage(w) {
   const block = (k, name) => { const a = ls.filter(l => l.skill === k).sort((x, y) => rank[x.phase] - rank[y.phase]); return a.length ? `<div class="sec"><h2>${name}</h2><span class="muted">${a.length} bài</span></div><div class="list">${a.map(row).join('')}</div>` : ''; };
   const row = l => { const inner = `<span class="ph ${l.phase}">${l.phase || 'Bài'}</span><span><b>${esc(l.title)}</b><small>${esc(l.id)}${l.types ? ' · ' + esc(l.types) : ''}</small></span>`;
     if (l.words.length) return `<a class="les" href="#l-learn-${w.n}-${l.id}">${inner}<span class="pct">${pct(l)}%</span></a>`;
-    return `<div class="les">${inner}<span class="pend">${l.link ? `<a href="${esc(l.link)}" target="_blank" rel="noopener">Wordwall ↗</a><br>` : ''}Từ vựng sắp có</span></div>`; };
+    return `<div class="les">${inner}<span class="pend">Từ vựng sắp có</span></div>`; };
   app.innerHTML = `<a class="back" href="#home">← Trang chính</a>
     <div class="whead"><span class="em">${w.icon}</span><div><h1>Tuần ${w.n}: ${esc(w.title)}</h1>${ls.length ? `<p>Đã hoàn thành ${avg(ls)}% phần từ vựng</p>` : ''}</div></div>
     <h2 style="margin-bottom:12px">Nội dung trên lớp</h2>
@@ -130,7 +130,7 @@ function lessonPage(l, tab, wk) {
   if (!l || !l.words.length) return home();
   const w = WEEKS.find(x => x.n == wk) || WEEKS.find(x => lessonsOf(x).includes(l));
   app.innerHTML = `<a class="back" href="#w-${w.n}">← Tuần ${w.n}: ${esc(w.title)}</a>
-    <div class="whead"><span class="em">${l.skill === 'R' ? '📖' : '🎧'}</span><div><h1>${esc(l.title)}</h1><p>${esc(l.id)} · ${l.words.length} từ${l.link ? ` · <a href="${esc(l.link)}" target="_blank" rel="noopener">Chơi trên Wordwall ↗</a>` : ''}</p></div></div>
+    <div class="whead"><span class="em">${l.skill === 'R' ? '📖' : '🎧'}</span><div><h1>${esc(l.title)}</h1><p>${esc(l.id)} · ${l.words.length} từ</p></div></div>
     <nav class="tabs" aria-label="Các phần của bài">${TABS.map(([k, n]) => `<a href="#l-${k}-${w.n}-${l.id}" ${k === tab ? 'class="on" aria-current="page"' : ''}>${n}</a>`).join('')}</nav><div id="box"></div>`;
   ({ learn, game: gameMenu, practice: pracMenu, review: wordTable }[tab] || learn)(l);
 }

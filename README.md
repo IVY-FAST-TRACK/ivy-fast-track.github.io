@@ -18,6 +18,8 @@ Mỗi từ là một dòng: `từ tiếng Anh|loại từ|nghĩa tiếng Việt|
 Mỗi bài bắt đầu bằng một dòng có dấu `@`:
 `@mã bài|tên bài|R hoặc L|chủ đề|Pre, While, Post hoặc -|dạng câu hỏi hoặc -|link Wordwall`
 
+Link Wordwall chỉ để lưu, web không hiện link này cho học sinh.
+
 Chủ đề phải trùng với một mã trong mục `topics` của tuần ở `curriculum.json`, ví dụ `art`, `edu`, `env`.
 
 ## Lưu ý
