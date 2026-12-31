@@ -2,9 +2,9 @@
 'use strict';
 (() => {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], app = $('#app'), dlg = $('#dlg'), { esc, goi, ngay } = Lop;
-  let D = null, BAI = [], tab = 'giao', lop = '', chon = new Set(), moi = null;
+  let D = null, BAI = [], tab = 'tq', em = '', xep = 'chuy', lop = '', chon = new Set(), moi = null;
   let nhacT; const nhac = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(nhacT); nhacT = setTimeout(() => t.classList.remove('on'), 3000); };
-  const TABS = { giao: 'Giao bài', hs: 'Học sinh', kq: 'Kết quả', gv: 'Giáo viên' };
+  const TABS = { tq: 'Tổng quan', giao: 'Giao bài', hs: 'Học sinh', kq: 'Kết quả', gv: 'Giáo viên' };
 
   /* ---------- danh mục bài trên web ---------- */
   async function danhMuc() {
@@ -48,8 +48,8 @@
   function ve() {
     $('#gvbtn').hidden = false; $('#tk').textContent = Lop.toi().ten;
     app.innerHTML = `<nav class="tabs" aria-label="Mục">${Object.entries(TABS).map(([k, n]) => `<button type="button" data-tab="${k}" ${k === tab ? 'aria-current="page"' : ''}>${n}</button>`).join('')}</nav><div id="nd"></div>`;
-    $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; moi = null; history.replaceState(null, '', '#' + tab); ve(); });
-    ({ giao: veGiao, hs: veHs, kq: veKq, gv: veGv })[tab]($('#nd'));
+    $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; moi = null; em = ''; history.replaceState(null, '', '#' + tab); ve(); });
+    ({ tq: veTq, giao: veGiao, hs: veHs, kq: veKq, gv: veGv })[tab]($('#nd'));
   }
 
   /* ---------- giao bài ---------- */
@@ -104,6 +104,67 @@
     });
   }
 
+  /* ---------- tổng quan: tiến độ lớp và từng em ---------- */
+  /* từ vựng và Writing gửi về phần trăm hoàn thành, không phải điểm làm bài, nên không tính vào điểm trung bình */
+  const coDiem = k => xong(k) && !'lt'.includes(k.bai[0]) && !cho(k);
+  const tb = a => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null;
+  const pt = v => v === null ? '–' : v + '%';
+  const soNgay = luc => { const d = x => { x = new Date(x); return new Date(x.getFullYear(), x.getMonth(), x.getDate()); }; return Math.round((d(Date.now()) - d(luc)) / 864e5); };
+  const khiNao = luc => { if (!luc) return 'Chưa làm bài nào'; const n = soNgay(luc); return n <= 0 ? 'Hôm nay' : n === 1 ? 'Hôm qua' : n + ' ngày trước'; };
+  function tienDo(h) {
+    const gop = {}, nay = Lop.homNay();
+    D.giao.forEach(g => { if (g.hs ? !g.hs.split(',').includes(h.ma) : g.lop !== h.lop) return; const c = gop[g.bai]; if (!c || (g.han && (!c.han || g.han > c.han))) gop[g.bai] = g; });
+    const ds = Object.values(gop).map(g => { const k = diem(h.ma, g.bai), x = !!xong(k); return { g, k, x, tre: !x && !!g.han && g.han < nay }; });
+    const da = ds.filter(d => d.x).length, tre = ds.filter(d => d.tre).length, dtb = tb(ds.filter(d => d.k && coDiem(d.k)).map(d => d.k.cao));
+    const luc = D.kq.filter(k => k.hs === h.ma).map(k => k.luc).sort().at(-1) || '';
+    const vi = [tre && `${tre} bài quá hạn`, dtb !== null && dtb < 50 && `điểm trung bình ${dtb}%`, ds.length > da && luc && soNgay(luc) >= 7 && `${soNgay(luc)} ngày chưa làm bài`].filter(Boolean);
+    return { h, ds, da, tre, dtb, luc, vi, tl: ds.length ? Math.round(da / ds.length * 100) : null };
+  }
+  const thanh = (n, m) => `<span class="th"><i style="width:${m ? n / m * 100 : 0}%"></i></span><span class="so">${n}/${m}</span>`;
+  const o = (so, ten, phu) => `<div class="o"><b>${so}</b><span>${ten}</span><small>${phu}</small></div>`;
+
+  function veTq(el) {
+    if (!lops().length) { el.innerHTML = '<div class="card"><h2>Chưa có học sinh</h2><p>Thêm lớp và giao bài xong, tiến độ của lớp sẽ hiện ở đây.</p><button type="button" class="b p" id="toihs">Thêm học sinh</button></div>'; $('#toihs').onclick = () => { tab = 'hs'; ve(); }; return; }
+    const h = em && D.hs.find(x => x.ma === em && !x.khoa); if (h) return veEm(el, h);
+    const T = cuaLop(lop).map(tienDo), giao = T.reduce((s, t) => s + t.ds.length, 0), da = T.reduce((s, t) => s + t.da, 0), tre = T.reduce((s, t) => s + t.tre, 0);
+    const cy = T.filter(t => t.vi.length).sort((a, b) => b.tre - a.tre || (a.dtb ?? 101) - (b.dtb ?? 101)), dtb = tb(T.flatMap(t => t.ds.filter(d => d.k && coDiem(d.k)).map(d => d.k.cao)));
+    const tuan = T.filter(t => t.luc && soNgay(t.luc) < 7).length;
+    const bai = {}; T.forEach(t => t.ds.forEach(d => { const b = bai[d.g.bai] ||= { g: d.g, n: 0, da: 0, tre: 0, diem: [] }; b.n++; b.da += d.x; b.tre += d.tre; if (d.k && coDiem(d.k)) b.diem.push(d.k.cao); }));
+    const B = Object.values(bai).sort((a, b) => b.g.luc.localeCompare(a.g.luc));
+    el.innerHTML = `<div class="dk"><div><label class="fl" for="ql">Lớp</label>${oLop('ql')}</div><button type="button" class="b" id="qr">Cập nhật</button></div>
+      ${giao ? `<div class="os">${o(Math.round(da / giao * 100) + '%', 'Đã hoàn thành', `${da}/${giao} lượt bài được giao`)}${o(pt(dtb), 'Điểm trung bình', 'Không tính từ vựng và Writing')}${o(tre, 'Lượt bài quá hạn', tre ? `${T.filter(t => t.tre).length} em chưa nộp đủ` : 'Cả lớp nộp đủ bài đến hạn')}${o(`${tuan}/${T.length}`, 'Em có học trong 7 ngày', 'Tính theo lần làm bài gần nhất')}</div>
+      <section class="card"><h2>Cần chú ý</h2>${cy.length ? `<ul class="cy">${cy.map(t => `<li><button type="button" class="lnk" data-em="${esc(t.h.ma)}">${esc(t.h.ten)}</button><span>${esc(t.vi.join(', '))}</span></li>`).join('')}</ul>` : '<p class="muted" style="margin:6px 0 0">Không em nào quá hạn, điểm thấp hay bỏ học quá 7 ngày.</p>'}</section>
+      <div class="sec dkh"><h2>Tiến độ từng em</h2><label class="xep">Xếp theo <select class="in" id="qx">${Object.entries({ chuy: 'Cần chú ý trước', ten: 'Tên', tl: 'Hoàn thành nhiều nhất', dtb: 'Điểm cao nhất' }).map(([k, n]) => `<option value="${k}" ${k === xep ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div><div class="scr"><table class="tb td"><thead><tr><th>Học sinh</th><th>Đã làm</th><th class="n">Điểm TB</th><th class="n">Quá hạn</th><th>Làm bài gần nhất</th></tr></thead><tbody id="qt"></tbody></table></div>
+      <div class="sec"><h2>Tiến độ theo bài</h2></div><div class="scr"><table class="tb td"><thead><tr><th>Bài</th><th>Số em đã làm</th><th class="n">Điểm TB</th><th class="n">Quá hạn</th><th>Hạn nộp</th></tr></thead><tbody>${B.map(b => `<tr><td><b>${esc(b.g.ten)}</b><small>${esc(b.g.loai)}</small></td><td data-l="Đã làm"><div class="tl">${thanh(b.da, b.n)}</div></td><td class="n" data-l="Điểm TB">${pt(tb(b.diem))}</td><td class="n" data-l="Quá hạn">${b.tre ? `<b class="qh">${b.tre} em</b>` : '0'}</td><td data-l="Hạn nộp">${ngay(b.g.han) || 'Không'}</td></tr>`).join('')}</tbody></table></div>` : '<div class="card"><h2>Lớp này chưa được giao bài</h2><p>Giao bài xong, tiến độ của lớp sẽ hiện ở đây.</p><button type="button" class="b p" id="tg">Giao bài</button></div>'}`;
+    const mo = () => $$('[data-em]').forEach(b => b.onclick = () => { em = b.dataset.em; veTq(el); scrollTo(0, 0); });
+    const hang = () => {
+      const S = { chuy: (a, b) => !!b.vi.length - !!a.vi.length || b.tre - a.tre || (a.dtb ?? 101) - (b.dtb ?? 101), ten: () => 0, tl: (a, b) => (b.tl ?? -1) - (a.tl ?? -1), dtb: (a, b) => (b.dtb ?? -1) - (a.dtb ?? -1) }[xep];
+      $('#qt').innerHTML = [...T].sort(S).map(t => `<tr><td><button type="button" class="lnk" data-em="${esc(t.h.ma)}">${esc(t.h.ten)}</button></td><td data-l="Đã làm"><div class="tl">${thanh(t.da, t.ds.length)}</div></td><td class="n" data-l="Điểm TB">${pt(t.dtb)}</td><td class="n" data-l="Quá hạn">${t.tre ? `<b class="qh">${t.tre} bài</b>` : '0'}</td><td data-l="Gần nhất">${khiNao(t.luc)}</td></tr>`).join(''); mo();
+    };
+    $('#ql').onchange = e => { lop = e.target.value; veTq(el); };
+    $('#qr').onclick = e => lam(e.target, 'g_tatca', {}, r => { D = r; veTq(el); nhac('Đã cập nhật'); });
+    if (giao) { $('#qx').onchange = e => { xep = e.target.value; hang(); }; hang(); } else $('#tg').onclick = () => { tab = 'giao'; ve(); };
+  }
+
+  function veEm(el, h) {
+    const t = tienDo(h), loai = {};
+    t.ds.forEach(d => { const l = loai[d.g.loai] ||= { n: 0, da: 0, diem: [] }; l.n++; l.da += d.x; if (d.k && coDiem(d.k)) l.diem.push(d.k.cao); });
+    const thu = d => d.tre ? 0 : !d.x ? 1 : 2, ds = [...t.ds].sort((a, b) => thu(a) - thu(b) || (a.g.han || '9999').localeCompare(b.g.han || '9999'));
+    const tt = d => d.x ? (cho(d.k) ? 'Đã nộp, chờ chữa' : 'Đã làm') : d.tre ? '<b class="qh">Quá hạn</b>' : d.k ? 'Đang làm' : 'Chưa làm';
+    el.innerHTML = `<button type="button" class="lnk" id="ev">← Cả lớp ${esc(h.lop)}</button><div class="sec" style="margin-top:12px"><h1>${esc(h.ten)}</h1><span class="muted">Lớp ${esc(h.lop)} · ${esc(h.ma)}</span></div>
+      <div class="os">${o(pt(t.tl), 'Đã hoàn thành', `${t.da}/${t.ds.length} bài được giao`)}${o(pt(t.dtb), 'Điểm trung bình', 'Không tính từ vựng và Writing')}${o(t.tre, 'Bài quá hạn', t.tre ? 'Chưa nộp' : 'Không có')}${o(khiNao(t.luc), 'Làm bài gần nhất', t.luc ? new Date(t.luc).toLocaleDateString('vi-VN') : 'Chưa có dữ liệu')}</div>
+      ${t.ds.length ? `<section class="card"><h2>Theo loại bài</h2><div class="kn">${Object.entries(loai).map(([n, l]) => `<div><b>${esc(n)}</b><div class="tl">${thanh(l.da, l.n)}</div><span class="muted">${l.diem.length ? 'Điểm TB ' + tb(l.diem) + '%' : ''}</span></div>`).join('')}</div></section>
+      <div class="sec"><h2>Các bài được giao</h2><span class="muted">Bấm vào điểm để xem bài làm</span></div><div class="scr"><table class="tb td"><thead><tr><th>Bài</th><th>Tình trạng</th><th class="n">Cao nhất</th><th class="n">Số lần nộp</th><th>Hạn nộp</th></tr></thead><tbody>${ds.map(d => `<tr><td><b>${esc(d.g.ten)}</b><small>${esc(d.g.loai)}</small></td><td data-l="Tình trạng">${tt(d)}</td><td class="n" data-l="Cao nhất">${d.k ? `<button type="button" class="sc ${d.k.cao < 50 && !cho(d.k) ? 'lo' : ''}" data-h="${esc(h.ma)}" data-b="${esc(d.g.bai)}">${cho(d.k) ? 'Đã nộp' : d.k.cao + '%'}</button>` : '–'}</td><td class="n" data-l="Số lần nộp">${d.g.bai[0] === 'l' ? '–' : d.k?.lan || 0}</td><td data-l="Hạn nộp">${ngay(d.g.han) || 'Không'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">Em này chưa được giao bài nào.</p>'}`;
+    $('#ev').onclick = () => { em = ''; veTq(el); };
+    $$('.sc').forEach(b => b.onclick = () => chiTiet(b.dataset.h, b.dataset.b));
+  }
+
+  function chiTiet(ma, bai) {
+    const k = diem(ma, bai), h = D.hs.find(x => x.ma === ma), g = D.giao.find(x => x.bai === bai);
+    dlg.innerHTML = `<h2>${esc(h.ten)}</h2><p class="muted" style="margin:4px 0 12px">${esc(g.ten)}</p><p style="margin:0">${cho(k) ? 'Bài này chưa có đáp án nên web không chấm' : `Cao nhất ${k.cao}%, lần gần nhất ${k.gan}%`}${k.lan ? `, đã nộp ${k.lan} lần` : ''}.<br>Cập nhật ${new Date(k.luc).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' })}</p>${k.chitiet ? `<div class="ct">${esc(k.chitiet.split(' | ').join('\n'))}</div>` : ''}<div class="row"><button type="button" class="b p" id="dx">Đóng</button></div>`;
+    dlg.showModal(); $('#dx').onclick = () => dlg.close();
+  }
+
   /* ---------- kết quả ---------- */
   function veKq(el) {
     if (!lops().length) { el.innerHTML = '<p class="empty">Chưa có lớp nào. Thầy cô thêm học sinh ở mục Học sinh.</p>'; return; }
@@ -114,11 +175,7 @@
       ${cot.length ? `<div class="scr"><table class="tb kq"><thead><tr><th>Học sinh</th>${cot.map(g => `<th>${esc(g.ten)}<small>${g.han ? 'Hạn ' + ngay(g.han) : esc(g.loai)}</small></th>`).join('')}</tr></thead><tbody>${hs.map(h => `<tr><td><b>${esc(h.ten)}</b></td>${cot.map(g => { const k = diem(h.ma, g.bai); return `<td class="n">${k ? `<button type="button" class="sc ${k.cao < 50 && !cho(k) ? 'lo' : ''}" data-h="${esc(h.ma)}" data-b="${esc(g.bai)}">${cho(k) ? 'Đã nộp' : k.cao + '%'}</button>` : `<span class="muted">${duoc(h, g.bai) ? 'Chưa làm' : ''}</span>`}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div><p class="muted" style="margin-top:10px">Điểm hiện là điểm cao nhất. Bấm vào điểm để xem số lần làm và bài làm.</p>` : '<p class="empty">Lớp này chưa được giao bài nào.</p>'}`;
     $('#kl').onchange = e => { lop = e.target.value; veKq(el); };
     $('#kr').onclick = e => lam(e.target, 'g_tatca', {}, r => { D = r; veKq(el); nhac('Đã cập nhật'); });
-    $$('.sc').forEach(b => b.onclick = () => {
-      const k = diem(b.dataset.h, b.dataset.b), h = D.hs.find(x => x.ma === k.hs), g = cot.find(x => x.bai === k.bai);
-      dlg.innerHTML = `<h2>${esc(h.ten)}</h2><p class="muted" style="margin:4px 0 12px">${esc(g.ten)}</p><p style="margin:0">${cho(k) ? 'Bài này chưa có đáp án nên web không chấm' : `Cao nhất ${k.cao}%, lần gần nhất ${k.gan}%`}${k.lan ? `, đã nộp ${k.lan} lần` : ''}.<br>Cập nhật ${new Date(k.luc).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' })}</p>${k.chitiet ? `<div class="ct">${esc(k.chitiet.split(' | ').join('\n'))}</div>` : ''}<div class="row"><button type="button" class="b p" id="dx">Đóng</button></div>`;
-      dlg.showModal(); $('#dx').onclick = () => dlg.close();
-    });
+    $$('.sc').forEach(b => b.onclick = () => chiTiet(b.dataset.h, b.dataset.b));
   }
 
   /* ---------- giáo viên và kho bài PDF ---------- */
