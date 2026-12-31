@@ -39,30 +39,37 @@ const LopHS = (() => {
     let xong = !!chi;
     if (!chi) { app.innerHTML = '<p class="muted">Đang tải bài được giao…</p>'; return true; }
     if (h.split('-')[0] === 'review') return false;
-    if (h.startsWith('s-')) { trangChinh('', h.slice(2)); return true; }
+    if (h.startsWith('w-')) { const w = WEEKS.find(w => w.n == h.slice(2)); w ? trangTuan(w) : trangChinh(); return true; }
     const k = cuaLink(h);
     if (k && chi.has(k)) return false;
     trangChinh(k ? 'Bài này chưa được giao cho em.' : ''); return true;
   }
   const kyNang = x => Lop.KN[x.kn] ? x.kn : 'reading';
-  function trangChinh(nhac, kn = '') {
-    if (!Lop.KN[kn]) kn = '';
-    const g = Lop.doc('giao'), nay = Lop.homNay(), gop = {};
+  /* tuần giáo viên chọn lúc giao; bài giao từ trước thì lấy theo lộ trình */
+  function tuanCua(x) {
+    if (WEEKS.some(w => w.n === +x.tuan)) return +x.tuan; const id = x.bai.slice(2);
+    if (x.bai[0] === 'l') return WEEKS.find(w => Lop.maTuan(w).includes(id))?.n || 0;
+    const n = [...day.READINGS, ...day.TASKS, ...day.LISTENINGS, ...day.WRITINGS].find(r => r.id === id)?.week; return x.bai[0] !== 'b' && WEEKS.some(w => w.n === n) ? n : 0;
+  }
+  const xong = x => x.kq && (x.bai[0] === 'l' ? x.kq.cao >= 100 : x.kq.lan > 0), tre = x => !xong(x) && x.han && x.han < Lop.homNay();
+  function dsBai() { // chưa làm đứng trước, gần hạn đứng trước
+    const g = Lop.doc('giao'), gop = {};
     g.giao.forEach(x => { const c = gop[x.bai]; if (!c || (x.han && (!c.han || x.han > c.han))) gop[x.bai] = x; }); // giao cả lớp lẫn riêng thì chỉ hiện một dòng
-    const ds = Object.values(gop).map(x => ({ ...x, kq: g.kq[x.bai] })), xong = x => x.kq && (x.bai[0] === 'l' ? x.kq.cao >= 100 : x.kq.lan > 0);
-    const cua = k => ds.filter(x => kyNang(x) === k), loc4 = x => !kn || kyNang(x) === kn, conLai = ds.filter(x => !xong(x)).length;
-    const theo = (a, b) => (a.han || '9999').localeCompare(b.han || '9999') || b.luc.localeCompare(a.luc);
-    const can = ds.filter(x => loc4(x) && !xong(x)).sort(theo), da = ds.filter(x => loc4(x) && xong(x)).sort((a, b) => b.luc.localeCompare(a.luc));
-    const dong = x => { const tre = x.han && x.han < nay && !xong(x);
-      return `<a class="les" href="${esc(x.link)}"><span class="ph ${xong(x) ? 'Post' : 'While'}">${esc(x.loai)}</span><span><b>${esc(x.ten)}</b><small>${[x.han && `<span class="${tre ? 'bad' : ''}">${tre ? 'Quá hạn ' : 'Hạn '}${Lop.ngay(x.han)}</span>`, x.ghichu && esc(x.ghichu)].filter(Boolean).join(' · ')}</small></span><span class="pct">${x.kq ? x.kq.cho ? 'Đã nộp' : x.kq.cao + '%' : 'Chưa làm'}</span></a>`; };
-    app.innerHTML = `<div class="intro"><div><h1>Chào ${esc(user.name)}</h1><p>Lớp ${esc(user.cls)}. ${conLai ? `Em có ${conLai} bài cần làm.` : ds.length ? 'Em đã làm hết bài được giao.' : ''}</p></div></div>
+    return Object.values(gop).map(x => ({ ...x, kq: g.kq[x.bai], w: tuanCua(x) })).sort((a, b) => !!xong(a) - !!xong(b) || (a.han || '9999').localeCompare(b.han || '9999') || b.luc.localeCompare(a.luc));
+  }
+  const dong = x => `<a class="les" href="${esc(x.w ? x.link.replace(/^#l-learn-\d+-/, `#l-learn-${x.w}-`) : x.link)}"><span class="ph ${xong(x) ? 'Post' : 'While'}">${esc(x.loai)}</span><span><b>${esc(x.ten)}</b><small>${[x.han && `<span class="${tre(x) ? 'bad' : ''}">${tre(x) ? 'Quá hạn ' : 'Hạn '}${Lop.ngay(x.han)}</span>`, x.ghichu && esc(x.ghichu)].filter(Boolean).join(' · ')}</small></span><span class="pct">${x.kq ? x.kq.cho ? 'Đã nộp' : x.kq.cao + '%' : 'Chưa làm'}</span></a>`;
+  function trangChinh(nhac = '') {
+    const ds = dsBai(), can = ds.filter(x => !xong(x)), nua = can.find(x => x.w)?.w, khac = ds.filter(x => !x.w);
+    app.innerHTML = `<div class="intro"><div><h1>Chào ${esc(user.name)}</h1><p>Lớp ${esc(user.cls)}. ${can.length ? `Em có ${can.length} bài cần làm.` : ds.length ? 'Em đã làm hết bài được giao.' : 'Giáo viên chưa giao bài nào.'}</p></div></div>
       ${nhac ? `<p class="empty" role="status" style="margin-bottom:18px">${esc(nhac)}</p>` : ''}
-      ${Lop.oKN(k => `a href="${k === kn ? '#home' : '#s-' + k}"`, k => { const a = cua(k), n = a.filter(x => !xong(x)).length; return n ? n + ' bài cần làm' : a.length ? 'Đã làm hết' : 'Chưa có bài'; }, kn)}
-      ${kn ? `<p style="margin:0"><a class="back" href="#home">← Bài của cả 4 kĩ năng</a></p>` : ''}
-      ${can.length ? `<div class="sec"><h2>Cần làm</h2></div><div class="list">${can.map(dong).join('')}</div>` : ''}
-      ${da.length ? `<div class="sec"><h2>Đã làm</h2><span class="muted">Em làm lại được, web giữ điểm cao nhất</span></div><div class="list">${da.map(dong).join('')}</div>` : ''}
-      ${kn && ds.length && !can.length && !da.length ? `<p class="empty">Giáo viên chưa giao bài ${Lop.KN[kn][1]} nào.</p>` : ''}
-      ${ds.length ? '' : '<p class="empty">Giáo viên chưa giao bài nào. Khi có bài mới, em mở lại trang này là thấy.</p>'}`;
+      ${khac.length ? `<div class="sec" style="margin-top:0"><h2>Bài khác</h2></div><div class="list" style="margin-bottom:28px">${khac.map(dong).join('')}</div>` : ''}
+      <div class="weeks">${WEEKS.map(w => { const a = ds.filter(x => x.w === w.n), c = a.filter(x => !xong(x)).length, q = a.filter(tre).length;
+        return `<a class="week ${w.n === nua ? 'next' : ''} ${a.length ? '' : 'trong'}" href="#w-${w.n}"><span class="em">${w.icon}</span><span class="w">Tuần ${w.n}${w.n === nua ? ' · làm tiếp' : ''}</span><h3>${esc(w.title)}</h3><span class="c">${c ? `${c} bài cần làm${q ? `, <b class="bad">${q} quá hạn</b>` : ''}` : a.length ? 'Đã làm hết' : 'Chưa có bài'}</span>${a.length ? `<div class="bar" role="img" aria-label="Đã làm ${a.length - c} trên ${a.length} bài"><i style="width:${(a.length - c) / a.length * 100}%"></i></div>` : ''}</a>`; }).join('')}</div>`;
+  }
+  function trangTuan(w) {
+    const ds = dsBai().filter(x => x.w === w.n), c = ds.filter(x => !xong(x)).length;
+    app.innerHTML = `<a class="back" href="#home">← Tất cả các tuần</a><div class="whead"><span class="em">${w.icon}</span><div><h1>Tuần ${w.n}: ${esc(w.title)}</h1><p>${c ? `Em còn ${c} bài cần làm` : ds.length ? 'Em đã làm hết bài tuần này. Làm lại được, web giữ điểm cao nhất.' : 'Giáo viên chưa giao bài tuần này'}</p></div></div>
+      <div class="kntuans">${Object.keys(Lop.KN).map(k => { const a = ds.filter(x => kyNang(x) === k); return khungKN(k, dangBai(w, k), a.length ? `<div class="list">${a.map(dong).join('')}</div>` : '<p class="muted knt">Chưa có bài được giao.</p>'); }).join('')}</div>${chuyenTuan(w.n)}`;
   }
   /* điểm mới từ app.js: id là khóa trong S.a */
   function diem(id) {
@@ -70,10 +77,6 @@ const LopHS = (() => {
     const k = khoa(id), loai = k[0], x = k.slice(2); if (!chi.has(k)) return;
     let d; if (loai === 'l') { const l = LESSONS.find(l => l.id === x); d = l ? pct(l) : 0; } else if (loai === 't') { const u = WRITINGS.find(u => u.id === x); d = u ? wtPct(u) : 0; } else d = (S.a[id] || {}).practice || 0;
     Lop.nop(k, d, '', loai !== 'l');
-  }
-  if (Lop.bat) {
-    /* các trang bài học có link "← Tuần n": học sinh quay về danh sách bài được giao */
-    new MutationObserver(() => { if (gv || !Lop.toi()) return; const a = document.querySelector('#app .back'); if (a && /^#(w-|home)/.test(a.getAttribute('href')) && a.textContent !== '← Bài được giao') { a.href = '#home'; a.textContent = '← Bài được giao'; } }).observe(document.querySelector('#app'), { childList: true });
   }
   return { chan, diem, mo: () => Lop.toi() ? Lop.taiKhoan($('#dlg'), () => { tai = null; chi = null; user = null; gv = false; document.body.classList.remove('lagv'); location.hash = '#home'; route(); }) : route() };
 })();

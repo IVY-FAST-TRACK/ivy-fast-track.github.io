@@ -82,5 +82,10 @@ const Lop = (() => {
   /* 4 kĩ năng, dùng chung cho trang chính, trang học sinh và trang giáo viên */
   const KN = { listening: ['🎧', 'Listening'], reading: ['📖', 'Reading'], writing: ['✍️', 'Writing'], speaking: ['🗣️', 'Speaking'] };
   const oKN = (the, phu, dang = '') => `<div class="kns">${Object.entries(KN).map(([k, [i, n]]) => `<${the(k)} class="knang" ${k === dang ? 'aria-current="true"' : ''}><span class="em" aria-hidden="true">${i}</span><span><b>${n}</b><small>${phu(k)}</small></span></${the(k).split(' ')[0]}>`).join('')}</div>`;
-  return { KN, oKN, bat: !!(API || window.IVY_DEMO), goi, toi, ra, doc, ghi, nop, day, dangNhap, taiKhoan, esc, homNay, ngay };
+  /* lộ trình trong data/curriculum.json. Mỗi mục là mã bài Cambridge (C17T2-P1) hoặc "tên bài|nguồn" */
+  const TUAN = 20, laMa = x => /^C\d+T\d-[PS]\d$/.test(x);
+  const nguon = id => { const m = id.match(/^C(\d+)T(\d)-([PS])(\d)$/); return m ? `Cam ${m[1]}, Test ${m[2]}, ${m[3] === 'P' ? 'Passage' : 'Section'} ${m[4]}` : ''; };
+  const maTuan = w => ['reading', 'listening'].flatMap(k => [...w[k].while, ...w[k].post, ...(w[k].extra || [])]).filter(laMa);
+  const oTuan = chon => `<option value="">Không xếp tuần</option>${Array.from({ length: TUAN }, (_, i) => `<option value="${i + 1}" ${i + 1 === +chon ? 'selected' : ''}>Tuần ${i + 1}</option>`).join('')}`;
+  return { KN, oKN, laMa, nguon, maTuan, oTuan, bat: !!(API || window.IVY_DEMO), goi, toi, ra, doc, ghi, nop, day, dangNhap, taiKhoan, esc, homNay, ngay };
 })();

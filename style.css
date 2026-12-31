@@ -115,3 +115,10 @@ dialog textarea{width:100%;height:210px;font:14px/1.5 inherit;border:1.5px solid
 /* trang kĩ năng */
 .nd{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:13px 18px;margin:0 0 10px}.gvk{margin:0 0 0 auto}
 @media(max-width:700px){.whead{flex-wrap:wrap}.gvk{margin:0;justify-content:flex-start}}
+/* trang tuần, 4 kĩ năng */
+.kntuans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.kntuan{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden}
+.knh{display:flex;gap:14px;align-items:center;padding:16px 18px}.knh .em{font-size:30px;line-height:1}.knh>div{flex:1;min-width:0}.knh h2{margin:0}.knh p{margin:3px 0 0;color:var(--mut);font-size:14.5px}.knh .b{white-space:nowrap;padding:8px 14px;font-size:14px;color:var(--red)}
+.kntuan .list,.kntuan .qs{border:0;border-top:1.5px solid var(--line);border-radius:0}.knt{margin:0;padding:0 18px 18px}
+.tn{justify-content:space-between;margin-top:22px}.week.trong{opacity:.72}.week .bad{color:var(--deep)}
+@media(max-width:900px){.kntuans{grid-template-columns:minmax(0,1fr)}}

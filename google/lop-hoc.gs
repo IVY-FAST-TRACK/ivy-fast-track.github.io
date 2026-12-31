@@ -2,7 +2,7 @@
    Cài đặt: chạy hàm caiDat một lần, rồi Triển khai dạng Ứng dụng web (Thực thi: Tôi, Người có quyền truy cập: Bất kỳ ai). */
 var COT = {
   TaiKhoan: ['ma', 'vai', 'ten', 'lop', 'muoi', 'bam', 'doi', 'khoa', 'luc'],
-  Giao: ['id', 'lop', 'hs', 'bai', 'ten', 'loai', 'link', 'han', 'ghichu', 'gv', 'luc', 'kn'],
+  Giao: ['id', 'lop', 'hs', 'bai', 'ten', 'loai', 'link', 'han', 'ghichu', 'gv', 'luc', 'kn', 'tuan'],
   KetQua: ['hs', 'bai', 'cao', 'gan', 'lan', 'chitiet', 'luc'],
   Kho: ['id', 'ten', 'cau', 'gv', 'luc', 'kn', 'du_lieu'],
   Lop: ['lop', 'gv', 'luc']
@@ -29,13 +29,14 @@ var _ss = null;
 function trang(n) { _ss = _ss || SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('sheet')); return _ss.getSheetByName(n); }
 function doc(n) {
   var v = trang(n).getDataRange().getDisplayValues(), h = COT[n];
-  return v.slice(1).map(function (r, i) { var o = { _r: i + 2 }; h.forEach(function (k, j) { o[k] = r[j] === undefined ? '' : String(r[j]); }); if (n === 'Kho') o._du = r.slice(h.length - 1); return o; });
+  return v.slice(1).map(function (r, i) { var o = { _r: i + 2 }; h.forEach(function (k, j) { o[k] = r[j] === undefined ? '' : String(r[j]); }); if (n === 'Kho') { o._du = r.slice(h.length - 1); var p = o.kn.split('@'); o.kn = p[0]; o.tuan = p[1] || ''; } return o; }); /* cột kn của Kho ghi 'reading@3': kĩ năng và tuần */
 }
 /* bỏ ký tự đầu có thể biến ô thành công thức */
 function chu(s, max) { return String(s === undefined || s === null ? '' : s).replace(/[\u0000-\u001f]+/g, ' ').replace(/^[\s=+\-@']+/, '').trim().slice(0, max || 200); }
 /* như chu() nhưng giữ xuống dòng, dùng cho bài viết của học sinh */
 function chuDai(s, max) { return String(s === undefined || s === null ? '' : s).replace(/\r/g, '').replace(/[\u0000-\u0009\u000b-\u001f]+/g, ' ').replace(/^[\s=+\-@']+/, '').trim().slice(0, max); }
 function kn(x) { return KN.indexOf(x) >= 0 ? x : 'reading'; }
+function tuan(x) { x = Math.floor(+x); return x >= 1 && x <= 60 ? String(x) : ''; }
 function tenLop(x) { return chu(x, 30).toUpperCase(); }
 function moLop(lop, gv) { if (!doc('Lop').some(function (x) { return x.lop === lop; })) them('Lop', [[lop, gv, new Date().toISOString()]]); }
 function them(n, rows) {
@@ -94,7 +95,7 @@ var VIEC = {
   /* học sinh */
   cuatoi: function (d, t) {
     var kq = {}; doc('KetQua').forEach(function (k) { if (k.hs === t.ma) kq[k.bai] = { cao: +k.cao, lan: +k.lan, cho: k.chitiet.indexOf('Chưa chấm') === 0 }; });
-    return { toi: ho(t), giao: doc('Giao').filter(function (g) { return cho(g, t); }).map(function (g) { return { bai: g.bai, ten: g.ten, loai: g.loai, link: g.link, han: g.han, ghichu: g.ghichu, luc: g.luc, kn: g.kn }; }), kq: kq };
+    return { toi: ho(t), giao: doc('Giao').filter(function (g) { return cho(g, t); }).map(function (g) { return { bai: g.bai, ten: g.ten, loai: g.loai, link: g.link, han: g.han, ghichu: g.ghichu, luc: g.luc, kn: g.kn, tuan: g.tuan }; }), kq: kq };
   },
   nop: function (d, t) {
     if (t.vai !== 'hs') return {};
@@ -113,7 +114,7 @@ var VIEC = {
     var id = chu(d.id, 40);
     if (t.vai !== 'gv' && !doc('Giao').some(function (g) { return g.bai === 'b:' + id && cho(g, t); })) loi('Bài này chưa được giao cho em.');
     var b = doc('Kho').filter(function (x) { return x.id === id; })[0]; if (!b) loi('Bài này không còn trong kho.');
-    return { goi: b._du.map(function (s) { return s.slice(1); }).join(''), kn: b.kn, ten: b.ten };
+    return { goi: b._du.map(function (s) { return s.slice(1); }).join(''), kn: b.kn, tuan: b.tuan, ten: b.ten };
   },
 
   /* giáo viên */
@@ -123,7 +124,7 @@ var VIEC = {
       gv: doc('TaiKhoan').filter(function (x) { return x.vai === 'gv' && !x.khoa; }).map(ho),
       giao: doc('Giao').map(function (g) { delete g._r; return g; }),
       kq: doc('KetQua').map(function (k) { return { hs: k.hs, bai: k.bai, cao: +k.cao, gan: +k.gan, lan: +k.lan, chitiet: k.chitiet, luc: k.luc }; }),
-      kho: doc('Kho').map(function (b) { return { id: b.id, ten: b.ten, cau: b.cau, luc: b.luc, kn: b.kn, gv: b.gv }; }),
+      kho: doc('Kho').map(function (b) { return { id: b.id, ten: b.ten, cau: b.cau, luc: b.luc, kn: b.kn, tuan: b.tuan, gv: b.gv }; }),
       lop: doc('Lop').map(function (x) { return x.lop; }),
       sheet: 'https://docs.google.com/spreadsheets/d/' + PropertiesService.getScriptProperties().getProperty('sheet')
     };
@@ -159,9 +160,9 @@ var VIEC = {
     var han = /^\d{4}-\d\d-\d\d$/.test(d.han || '') ? d.han : '', cu = {}; doc('Giao').forEach(function (g) { cu[g.lop + '|' + g.hs + '|' + g.bai] = g; });
     var moi = [], luc = new Date().toISOString();
     ds.forEach(function (b) {
-      var o = { id: 'g' + Utilities.getUuid().slice(0, 12), lop: lop, hs: hs, bai: chu(b.bai, 80), ten: chu(b.ten, 200), loai: chu(b.loai, 60), link: /^(#[\w.-]+|bai\.html#b=[\w-]+)$/.test(b.link) ? b.link : '', han: han, ghichu: chu(d.ghichu, 300), gv: t.ma, luc: luc, kn: kn(b.kn) };
+      var o = { id: 'g' + Utilities.getUuid().slice(0, 12), lop: lop, hs: hs, bai: chu(b.bai, 80), ten: chu(b.ten, 200), loai: chu(b.loai, 60), link: /^(#[\w.-]+|bai\.html#b=[\w-]+)$/.test(b.link) ? b.link : '', han: han, ghichu: chu(d.ghichu, 300), gv: t.ma, luc: luc, kn: kn(b.kn), tuan: tuan(b.tuan) };
       var c = cu[lop + '|' + hs + '|' + o.bai];
-      if (c) { c.han = o.han; c.ghichu = o.ghichu; sua('Giao', c); } else moi.push(hang('Giao', o)); /* đã giao rồi thì chỉ đổi hạn và ghi chú */
+      if (c) { c.han = o.han; c.ghichu = o.ghichu; c.tuan = o.tuan || c.tuan; sua('Giao', c); } else moi.push(hang('Giao', o)); /* đã giao rồi thì chỉ đổi hạn và ghi chú */
     });
     them('Giao', moi); return { moi: moi.length, sua: ds.length - moi.length };
   },
@@ -176,7 +177,7 @@ var VIEC = {
     var r = hangKho(id, d, b.gv), w = COT.Kho.length - 1 + b._du.length, s = trang('Kho'); while (r.length < w) r.push(''); /* xóa phần thừa của bản cũ */
     if (r.length > s.getMaxColumns()) s.insertColumnsAfter(s.getMaxColumns(), r.length - s.getMaxColumns());
     s.getRange(b._r, 1, 1, r.length).setNumberFormat('@').setValues([r]);
-    doc('Giao').forEach(function (g) { if (g.bai === 'b:' + id) { g.ten = r[1]; g.kn = r[5]; g.loai = r[5].charAt(0).toUpperCase() + r[5].slice(1); sua('Giao', g); } });
+    doc('Giao').forEach(function (g) { if (g.bai === 'b:' + id) { var k = kn(d.kn); g.ten = r[1]; g.kn = k; g.tuan = tuan(d.tuan) || g.tuan; g.loai = k.charAt(0).toUpperCase() + k.slice(1); sua('Giao', g); } });
     return { id: id };
   },
   g_xoabai: function (d) {
@@ -186,7 +187,7 @@ var VIEC = {
 };
 function hangKho(id, d, gv) {
   var goi = String(d.goi || ''); if (!/^[01][\w-]+$/.test(goi)) loi('Bài này chưa đọc được.'); if (goi.length > 1500000) loi('Bài này quá dài để lưu vào kho.');
-  var r = [id, chu(d.ten, 200) || 'Bài tập', String(+d.cau || 0), gv, new Date().toISOString(), kn(d.kn)];
+  var r = [id, chu(d.ten, 200) || 'Bài tập', String(+d.cau || 0), gv, new Date().toISOString(), kn(d.kn) + (tuan(d.tuan) ? '@' + tuan(d.tuan) : '')];
   for (var i = 0; i < goi.length; i += 45000) r.push('x' + goi.slice(i, i + 45000)); /* một ô chứa tối đa 50.000 ký tự */
   return r;
 }

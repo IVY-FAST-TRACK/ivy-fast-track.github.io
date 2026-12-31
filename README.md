@@ -1,6 +1,6 @@
 # FAST TRACK IVY
 
-Web học theo lộ trình 16 tuần: từ vựng Cambridge Reading, Listening và bài đọc luyện tập.
+Web học theo lộ trình 20 tuần, mỗi tuần 4 kĩ năng: từ vựng Cambridge Reading, Listening và bài đọc luyện tập.
 
 ## Sửa nội dung ngay trên GitHub
 
@@ -20,7 +20,7 @@ Mỗi bài bắt đầu bằng một dòng có dấu `@`:
 
 Link Wordwall chỉ để lưu, web không hiện link này cho học sinh.
 
-Chủ đề phải trùng với một mã trong mục `topics` của tuần ở `curriculum.json`, ví dụ `art`, `edu`, `env`.
+Mục chủ đề và Pre/While/Post ở dòng này chỉ để tham khảo. Bài nằm ở tuần nào là do `curriculum.json` quyết định: mỗi tuần có `reading` và `listening`, trong đó `while`, `post`, `extra` (luyện thêm) là danh sách bài. Mỗi mục là mã bài (`C17T2-P1`, web tự gắn từ vựng cùng mã) hoặc `tên bài|nguồn`.
 
 ## Lưu ý
 
@@ -42,4 +42,4 @@ Kết nối lần đầu (chủ tài khoản Google làm):
 Không chia sẻ Google Sheet và mã script cho học sinh. File: `lop-api.js` (gọi máy chủ), `lop-hoc-sinh.js` (chặn bài chưa giao), `giao-vien.*`, `tao-bai-lop.js` (lưu bài PDF vào kho, mở bài trong kho ra sửa), `google/lop-hoc.gs` (máy chủ).
 Nội dung bài có sẵn vẫn nằm trong `data/` của repo công khai, nên việc ẩn bài chưa giao chỉ ở giao diện.
 
-Trang chính chia theo 4 kĩ năng (`#s-listening`, `#s-reading`, `#s-writing`, `#s-speaking`, danh sách ở `Lop.KN` trong `lop-api.js`). Giáo viên tạo lớp, thêm học sinh và đặt mật khẩu; học sinh không đổi được. Bài giáo viên thêm được lưu trong Google Sheet, không nằm trong repo. Sửa `google/lop-hoc.gs` thì dán lại vào Apps Script, chạy lại `caiDat`, rồi Triển khai > Quản lý các lần triển khai > Sửa > Phiên bản mới (link giữ nguyên).
+Trang chính chia theo tuần, mỗi tuần (`#w-3`) có 4 kĩ năng (danh sách ở `Lop.KN` trong `lop-api.js`). Giáo viên tạo lớp, thêm học sinh và đặt mật khẩu; học sinh không đổi được. Bài giáo viên thêm được lưu trong Google Sheet, không nằm trong repo. Sửa `google/lop-hoc.gs` thì dán lại vào Apps Script, chạy lại `caiDat`, rồi Triển khai > Quản lý các lần triển khai > Sửa > Phiên bản mới (link giữ nguyên).

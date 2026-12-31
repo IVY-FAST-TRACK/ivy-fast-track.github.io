@@ -4,254 +4,683 @@
    "n": 1,
    "title": "Art and Human",
    "icon": "🎨",
-   "topics": [
-    "art"
-   ],
-   "reading": "T/F/NG",
-   "listening": "Form / Table completion",
+   "reading": {
+    "type": "T/F/NG, Note completion",
+    "while": [
+     "C17T2-P1",
+     "C17T1-P3"
+    ],
+    "post": [
+     "C19T1-P2",
+     "The importance of children's play"
+    ]
+   },
+   "listening": {
+    "type": "Form / Table completion",
+    "while": [
+     "C19T2-S1",
+     "C17T2-S1"
+    ],
+    "post": [
+     "Weekend Course Booking|Vol 9, Test 4, Section 1",
+     "The London Relocation Services|Vol 7, Test 6, Section 1"
+    ]
+   },
    "speaking": "Part 1: Techniques, Template (Description, Preference, Like/Dislike)",
-   "task1": "Dynamic Graph (Future)",
-   "task2": "Opinion essay: Agree / Disagree",
-   "questions": [
-    "The role of education is to prepare children for the modern world. Schools should cut art and music out of the curriculum so that children can focus on useful subjects such as information technology. To what extent do you agree?",
-    "In today's world of advanced science and technology, we still greatly value our artists such as musicians, painters and writers. What can the arts tell us about life that science and technology cannot?",
-    "For a long time, art has been considered an essential part of all cultures in the world. However, nowadays people's values have changed, and we tend to consider science, technology and business more important than arts. Why is this the case? What can be done to draw people's attention to art?",
-    "Government investment in the arts, such as music and theater, is a waste of money. Governments should invest this money in public services instead. To what extent do you agree with this statement?"
-   ]
+   "task1": "",
+   "task2": "",
+   "questions": []
   },
   {
    "n": 2,
-   "title": "Education, Science",
-   "icon": "🔬",
-   "topics": [
-    "edu"
-   ],
-   "reading": "Multiple choice",
-   "listening": "Multiple choice",
-   "speaking": "Part 1: Techniques, Template (các dạng còn lại)",
-   "task1": "Dynamic Graph (ôn tập)",
-   "task2": "Discussion essay",
-   "questions": [
-    "Some people think that children should start school at a very early age, but others believe that they should not go to school until they are older. Discuss both these views and give your opinion.",
-    "Some people think that young children benefit from going to nursery school before starting primary school. Others think that it is better for young children to stay all day with their families. Discuss these two views and give your opinions.",
-    "Some people think that it is better for schoolchildren to study a large number of subjects and develop a range of knowledge. Others argue that they should study a smaller number of subjects and focus on details. Discuss both views and give your opinion.",
-    "Many people argue that in order to improve educational quality, high school students should be encouraged to make comments or even criticism of their teachers. Others think it will lead to loss of respect and discipline in the classroom. Discuss both views and give your own opinion."
-   ]
+   "title": "Art and Human",
+   "icon": "🖼️",
+   "reading": {
+    "type": "T/F/NG, Note completion",
+    "while": [
+     "C19T3-P1",
+     "C20T4-P1"
+    ],
+    "post": [
+     "Museum of fine arts",
+     "Having a laugh"
+    ]
+   },
+   "listening": {
+    "type": "Form / Table completion",
+    "while": [
+     "C19T1-S1",
+     "C20T1-S1"
+    ],
+    "post": [
+     "The archaeological site of Trimera|Vol 8, Test 6, Section 4",
+     "Customer Complaint Form|Vol 7, Test 4, Section 1"
+    ]
+   },
+   "speaking": "",
+   "task1": "Dynamic Chart",
+   "task2": "",
+   "questions": []
   },
   {
    "n": 3,
-   "title": "Entertainment / Psychology",
-   "icon": "🎭",
-   "topics": [
-    "ent"
-   ],
-   "reading": "Note completion",
-   "listening": "Multiple choice 2",
-   "speaking": "Part 2: khung template, gộp đề PERSON",
-   "task1": "Comparative Charts, Static Chart",
-   "task2": "Opinion essay: Agree / Disagree",
-   "questions": [
-    "The availability of entertainment such as video games on handheld devices are harmful to individuals and to the society they live in. To what extent do you agree and disagree?",
-    "Watching a live performance such as a play, concert, or sporting event is more enjoyable than watching the same event on television. To what extent do you agree or disagree with this statement?",
-    "There is no need to go out to see live performances because it is better to see them on the TV or computer. To what extent do you agree or disagree?"
-   ]
+   "title": "Education, Science",
+   "icon": "🔬",
+   "reading": {
+    "type": "Y/N/NG, Summary completion",
+    "while": [
+     "C20T3-P3",
+     "C18T3-P3"
+    ],
+    "post": [
+     "Practical Learning in the Classroom|Vol 8, Test 1, Passage 3",
+     "An enterprise education programme in Hong Kong|Vol 8, Test 9, Passage 3"
+    ]
+   },
+   "listening": {
+    "type": "Multiple choice",
+    "while": [
+     "C19T3-S3",
+     "C20T2-S3"
+    ],
+    "post": [
+     "Writing academic essays|Vol 8, Test 5, Section 3",
+     "Climate change and allergies|Vol 7, Test 4, Section 3"
+    ]
+   },
+   "speaking": "Part 1: Techniques, Template (các dạng câu hỏi còn lại)",
+   "task1": "",
+   "task2": "",
+   "questions": []
   },
   {
    "n": 4,
-   "title": "Environment, Wildlife",
-   "icon": "🌿",
-   "topics": [
-    "env"
-   ],
-   "reading": "T/F/NG, Completion",
-   "listening": "Matching",
-   "speaking": "Part 2: khung template, gộp đề EVENT",
-   "task1": "Natural Process",
-   "task2": "Cause – Solution / Problem – Effect",
+   "title": "Education, Science",
+   "icon": "🎓",
+   "reading": {
+    "type": "Y/N/NG, Summary completion",
+    "while": [
+     "C17T2-P3",
+     "C19T2-P3"
+    ],
+    "post": [
+     "Jean Piaget (1896–1980)|Vol 7, Test 10, Passage 3",
+     "The mystery of Easter Island|Vol 9, Test 2, Passage 3"
+    ],
+    "extra": [
+     "C17T2-P2"
+    ]
+   },
+   "listening": {
+    "type": "Multiple choice",
+    "while": [
+     "C17T3-S3",
+     "C19T4-S3"
+    ],
+    "post": [
+     "Voice training for drama students|Vol 9, Test 3, Section 3",
+     "Digital technology and young people|Vol 9, Test 4, Section 4"
+    ]
+   },
+   "speaking": "Part 2: gộp đề, core ideas, template (Person, Things, Places)",
+   "task1": "",
+   "task2": "Opinion essay: Agree / Disagree",
    "questions": [
-    "Environmental problems affected humans. Some efforts have been found at the global level but few solutions. Why are there so few solutions? How to solve these problems?",
-    "Many species of animals and plants are in danger of extinction. What are the causes of this problem, and what measures can be taken to solve it?",
-    "Many animal species are becoming extinct due to human activities on land and in the sea. What are the reasons and solutions?"
+    "Schools are no longer necessary because children can get so much information available through the internet, and they can study just as well at home. To what extent do you agree or disagree with this opinion?",
+    "Online education is becoming more and more popular. Some people claim that e-learning has so many benefits that it will replace face-to-face education soon. Others say that traditional education is irreplaceable. Discuss both views and give your opinion.",
+    "Writing, reading and maths are the three recognized traditional subjects. Computer skills should also be the fourth. Do you agree or disagree?",
+    "Some people believe that governments should invest more money in science education rather than other subjects to develop their country. To what extent do you agree or disagree with this opinion?"
    ]
   },
   {
    "n": 5,
-   "title": "Work / Job",
-   "icon": "💼",
-   "topics": [
-    "work"
-   ],
-   "reading": "Matching information, MCQ",
-   "listening": "Pick from a list / MCQ nhiều đáp án",
-   "speaking": "Part 3: Technique – Listing",
-   "task1": "Comparative Charts, Static Chart (ôn tập)",
-   "task2": "Discussion",
-   "questions": [
-    "Some people think a job not only provides income but also social life. Others think it is better to develop social life with people you do not work with. Discuss both view and give your own opinion.",
-    "Nowadays, more people move away from their friends and families for work. Do the advantages outweigh the disadvantages?",
-    "It is a good idea for people to continue working in their old age, if it is possible for them to do so. Do you agree or disagree?"
-   ]
+   "title": "Entertainment, Psychology",
+   "icon": "🎭",
+   "reading": {
+    "type": "Matching information, MCQ",
+    "while": [
+     "C19T2-P2",
+     "C20T1-P3"
+    ],
+    "post": [
+     "Memory Champions … or just good at tricks|Vol 7, Test 13, Passage 3",
+     "Stress Less|Vol 7, Test 11, Passage 2"
+    ]
+   },
+   "listening": {
+    "type": "Pick from a list / MCQ nhiều đáp án",
+    "while": [
+     "C20T1-S3",
+     "C17T1-S2"
+    ],
+    "post": [
+     "Local festival|Vol 8, Test 8, Section 2",
+     "Music degree students and performance|Vol 7, Test 5, Section 3"
+    ],
+    "extra": [
+     "C20T3-S3"
+    ]
+   },
+   "speaking": "Part 2: gộp đề, core ideas, template (Person, Things, Places)",
+   "task1": "",
+   "task2": "",
+   "questions": []
   },
   {
    "n": 6,
-   "title": "Technology",
-   "icon": "🤖",
-   "topics": [
-    "tech"
-   ],
-   "reading": "Matching information, MCQ",
-   "listening": "Flow-chart / Diagram completion",
-   "speaking": "Part 3: Technique – Concession",
-   "task1": "Man-made Process",
-   "task2": "Advantage / Disadvantage",
-   "questions": [
-    "Some universities offer online courses as an alternative to classes delivered on campus. Is it a positive or negative development?",
-    "Some people think modern communication technology is having some negative effects on social relationships. To what extent do you agree or disagree?"
-   ]
+   "title": "Entertainment, Psychology",
+   "icon": "🎬",
+   "reading": {
+    "type": "Matching information, MCQ",
+    "while": [
+     "C17T4-P3",
+     "C17T1-P2"
+    ],
+    "post": [
+     "C19T4-P3"
+    ]
+   },
+   "listening": {
+    "type": "Matching",
+    "while": [
+     "C19T3-S2",
+     "C17T2-S3"
+    ],
+    "post": [
+     "Denford Festival|Vol 9, Test 4, Section 2",
+     "Performance Arts course|Vol 8, Test 2, Section 3"
+    ]
+   },
+   "speaking": "",
+   "task1": "Comparative Charts, Static Chart",
+   "task2": "",
+   "questions": []
   },
   {
    "n": 7,
-   "title": "Travel and Transport",
-   "icon": "✈️",
-   "topics": [],
-   "reading": "Matching information, Matching names",
-   "listening": "Map / Plan / Diagram labelling",
-   "speaking": "Part 3: Technique – Dividing into groups",
-   "task1": "Map",
-   "task2": "Two-part question",
-   "questions": [
-    "In some cities, people are choosing cars instead of bicycles, while in other cities riding bikes are replacing cars. Why is this the case? Which development do you think is better?",
-    "Cycling is a healthier and more environmentally friendly form of transport. Nevertheless, cycling is getting less popular. What are the reasons for this trend? What can be done to make cycling more popular?"
-   ]
+   "title": "Environment, Wildlife",
+   "icon": "🌿",
+   "reading": {
+    "type": "Matching information, Matching names",
+    "while": [
+     "C20T4-P3",
+     "C20T4-P2"
+    ],
+    "post": [
+     "C18T1-P2"
+    ],
+    "extra": [
+     "C20T1-P1",
+     "C20T2-P1",
+     "C17T4-P1"
+    ]
+   },
+   "listening": {
+    "type": "Matching",
+    "while": [
+     "C19T2-S3",
+     "C17T1-S3"
+    ],
+    "post": [
+     "Recycling and waste disposal|Vol 9, Test 5, Section 3",
+     "Environmental Science modules|Vol 7, Test 7, Section 3"
+    ],
+    "extra": [
+     "C19T4-S4"
+    ]
+   },
+   "speaking": "Part 2: gộp đề, core ideas, template (Events, Activities)",
+   "task1": "",
+   "task2": "",
+   "questions": []
   },
   {
    "n": 8,
-   "title": "History",
-   "icon": "🏛️",
-   "topics": [],
-   "reading": "Matching information, Matching names",
-   "listening": "Matching",
-   "speaking": "Part 2: khung template, gộp đề PLACE",
+   "title": "Environment, Wildlife",
+   "icon": "🐢",
+   "reading": {
+    "type": "Matching information, Matching names",
+    "while": [
+     "C19T3-P2",
+     "C17T3-P2"
+    ],
+    "post": [
+     "The importance of icebergs to ocean life|Vol 8, Test 11, Passage 2",
+     "Assessing carbon footprints|Vol 8, Test 12, Passage 2"
+    ],
+    "extra": [
+     "C19T4-P1",
+     "C17T3-P1",
+     "C20T3-P2"
+    ]
+   },
+   "listening": {
+    "type": "Map / Plan / Diagram labelling",
+    "while": [
+     "C20T3-S2",
+     "C17T1-S1"
+    ],
+    "post": [
+     "Campsite facilities map|Vol 7, Test 5, Section 2",
+     "Outdoor education centre|Vol 9, Test 8, Section 2"
+    ],
+    "extra": [
+     "C17T4-S4"
+    ]
+   },
+   "speaking": "",
    "task1": "",
-   "task2": "Discussion / Opinion",
+   "task2": "Discussion essay",
    "questions": [
-    "Some people think history has nothing or little to tell us, but others think that studying the past history can help us better understand the present. Discuss both views and give your opinion.",
-    "It is a waste of time for high-school students today to study literature (e.g. novels and poetry) that was written many years ago. To what extent do you agree with this statement?"
+    "Some people say that it is possible for a country to be both economically successful and have a clean environment, but others disagree. Discuss both views and give your opinion.",
+    "Human activity has had a negative impact on plants and animals around the world. Some people say that it is too late to do something while others think that actions can be taken to improve the situation. Discuss both views and give your opinion.",
+    "Nowadays, many animal species are becoming extinct. Some people believe that countries and individuals must solve this problem, others believe that human beings are more important. Discuss both views and give your opinion.",
+    "Some people think that zoos are all cruel and should be closed down. Others, however, believe that zoos can be useful in protecting wild animals. Discuss both opinions and give your own opinion."
    ]
   },
   {
    "n": 9,
-   "title": "City",
-   "icon": "🏙️",
-   "topics": [
-    "city"
-   ],
-   "reading": "Matching headings, Matching names",
-   "listening": "Map / Plan / Diagram labelling",
-   "speaking": "Part 3: Technique – Comparative questions",
+   "title": "Work, Job",
+   "icon": "💼",
+   "reading": {
+    "type": "Matching headings, Matching features / names",
+    "while": [
+     "Why companies should welcome disorder",
+     "The future of work"
+    ],
+    "post": [
+     "Changes to the Soviet Union's working week|Vol 9, Test 6, Passage 3",
+     "Farmers – an iconic New Zealand chain store|Vol 8, Test 2, Passage 2"
+    ]
+   },
+   "listening": {
+    "type": "Map / Plan / Diagram labelling",
+    "while": [
+     "C19T1-S2",
+     "C19T4-S1"
+    ],
+    "post": [
+     "Starting work at Hollies supermarket|Vol 7, Test 6, Section 2",
+     "Bookshop layout and business aims|Vol 8, Test 1, Section 2"
+    ]
+   },
+   "speaking": "Part 3: Template theo dạng câu hỏi (Comparing, Predicting, Why question)",
    "task1": "Mixed charts",
-   "task2": "Opinion / Advantage – Disadvantage",
-   "questions": [
-    "Many people believe that the best way to produce a happier society is to ensure that there are only small differences in earning between the richest and the poorest members. To what extent do you agree or disagree?",
-    "In many cities, planners tend to arrange shops, schools, offices and homes in specific areas and separate them from each other. Do you think the advantages of this policy outweigh the disadvantages?",
-    "The population in cities is growing rapidly. What are the effects of this? What solutions can you give to maintain a good quality of life in urban areas?"
-   ]
+   "task2": "",
+   "questions": []
   },
   {
    "n": 10,
-   "title": "Health care, Sport",
-   "icon": "🩺",
-   "topics": [
-    "health"
-   ],
-   "reading": "Matching headings, Matching names",
-   "listening": "",
-   "speaking": "Part 2: khung template, gộp đề THING + ACTIVITY",
+   "title": "Work, Job",
+   "icon": "📈",
+   "reading": {
+    "type": "Matching headings, Matching features / names",
+    "while": [
+     "C17T4-P2",
+     "Making the most of trends"
+    ],
+    "post": [
+     "C18T3-P2"
+    ]
+   },
+   "listening": {
+    "type": "Flow-chart / Diagram completion",
+    "while": [
+     "C17T4-S2",
+     "C19T2-S2"
+    ],
+    "post": [
+     "Geography lesson plan|Vol 7, Test 3, Section 3",
+     "Making an Iron Age roundhouse|Vol 9, Test 2, Section 2"
+    ]
+   },
+   "speaking": "",
    "task1": "",
-   "task2": "Discussion / Opinion",
+   "task2": "Causes / Effects / Solutions",
    "questions": [
-    "Scientists agree that many people eat too much junk food, and it is damaging their health. Some people think that this problem can be solved by educating people, while others believe that education will not work. Discuss both views and give your own opinion.",
-    "Nowadays the eating habits of people around the world are changing, causing them many health problems including obesity. Why do people tend to eat so badly? What can be done to improve their eating habits?",
-    "Some people think that governments should focus on reducing environmental pollution and housing problems to help people to prevent illness and disease. To what extent do you agree or disagree?"
+    "Some businesses find that their new employees lack basic interpersonal skills such as cooperative skills. What are the causes and what are possible solutions?",
+    "In many countries, people are spending more hours at their workplace. Why is that? Is that a negative or positive development?"
    ]
   },
   {
    "n": 11,
-   "title": "Family",
-   "icon": "👨‍👩‍👧",
-   "topics": [
-    "family"
-   ],
-   "reading": "MCQ, Matching headings, Y/N/NG",
-   "listening": "Note / Form completion (Section 4)",
-   "speaking": "",
+   "title": "Technology",
+   "icon": "🤖",
+   "reading": {
+    "type": "Summary completion, Flow-chart completion",
+    "while": [
+     "C18T2-P2",
+     "C18T4-P3"
+    ],
+    "post": [
+     "C20T2-P3",
+     "Back to the future of skyscrapers"
+    ]
+   },
+   "listening": {
+    "type": "Note / Form completion (Section 4)",
+    "while": [
+     "C17T2-S4",
+     "C20T3-S4"
+    ],
+    "post": [
+     "Science in the Future|Vol 7, Test 10, Section 4",
+     "Ethics in Engineering|Vol 7, Test 5, Section 4"
+    ]
+   },
+   "speaking": "Part 3: Template theo dạng câu hỏi (Advantages – Disadvantages, Problems – Solutions)",
    "task1": "Map",
-   "task2": "Opinion",
-   "questions": [
-    "The values that we learn from our parents and family have a greater influence on our future success than knowledge and skills we learn at school. To what extent do you agree or disagree?"
-   ]
+   "task2": "",
+   "questions": []
   },
   {
    "n": 12,
-   "title": "Gender",
-   "icon": "⚖️",
-   "topics": [],
-   "reading": "MCQ, Matching headings, Y/N/NG",
-   "listening": "Note / Form completion (Section 4)",
-   "speaking": "Part 1 + Part 2 (Person) + Part 3",
+   "title": "Technology",
+   "icon": "💡",
+   "reading": {
+    "type": "MCQ, Matching headings, Y/N/NG",
+    "while": [
+     "Artificial intelligence|Cam 21, Test 2",
+     "Attitudes towards Artificial Intelligence|Cam 16, Test 4, Passage 3"
+    ],
+    "post": [
+     "Removing unwanted noise|Vol 8, Test 9, Passage 2",
+     "Game theory|Vol 8, Test 6, Passage 3"
+    ]
+   },
+   "listening": {
+    "type": "Note / Form completion (Section 4)",
+    "while": [
+     "C20T2-S4",
+     "C19T3-S4"
+    ],
+    "post": [
+     "Chocozine|Vol 9, Test 7, Section 4",
+     "Products using renewable energy sources|Vol 8, Test 3, Section 3"
+    ]
+   },
+   "speaking": "Part 1 (practise) + Part 2 (Person) + Part 3 kèm theo",
    "task1": "",
-   "task2": "",
-   "questions": []
-  },
-  {
-   "n": 13,
-   "title": "Crime",
-   "icon": "🔎",
-   "topics": [],
-   "reading": "Matching sentence endings, MCQ",
-   "listening": "Luyện đề",
-   "speaking": "Part 1 + Part 2 (Things) + Part 3",
-   "task1": "",
-   "task2": "Cause – Solution",
+   "task2": "Extreme Opinion",
    "questions": [
-    "Some ex-prisoners commit crimes after being released from prison. What do you think is the cause? How can it be solved?"
+    "Maintaining public libraries is a waste of money since computer technology can replace their functions. Do you agree or disagree?",
+    "The most important aim of science should be to improve people's lives. To what extent do you agree or disagree with this statement?",
+    "In the modern world, schools are no longer necessary because there is so much information available through the internet that children can study just as well at home. To what extent do you agree or disagree?",
+    "Some people say that individuals who make a lot of money are the most successful. Others think that those who contribute to society, like scientists and teachers, are more successful. Discuss both views and give your opinion."
    ]
   },
   {
-   "n": 14,
-   "title": "Luyện đề 1",
-   "icon": "🎯",
-   "topics": [],
-   "reading": "Matching sentence endings, MCQ",
-   "listening": "Luyện đề",
-   "speaking": "Part 1 + Part 2 (Places) + Part 3",
-   "task1": "",
+   "n": 13,
+   "title": "Travel and Transport, Migration",
+   "icon": "✈️",
+   "reading": {
+    "type": "T/F/NG, Matching sentence endings",
+    "while": [
+     "C17T3-P3",
+     "C19T3-P1"
+    ],
+    "post": [
+     "C17T1-P1"
+    ]
+   },
+   "listening": {
+    "type": "Luyện đề",
+    "while": [
+     "C17T3-S4",
+     "C20T3-S1"
+    ],
+    "post": [
+     "Impact of cars in Australia|Vol 7, Test 1, Section 4",
+     "Connections: hosting newcomers from abroad|Vol 7, Test 4, Section 2"
+    ],
+    "extra": [
+     "C17T3-S1"
+    ]
+   },
+   "speaking": "Part 1 (practise) + Part 2 (Things) + Part 3 kèm theo",
+   "task1": "Man-made Process",
    "task2": "",
    "questions": []
+  },
+  {
+   "n": 14,
+   "title": "History",
+   "icon": "🏛️",
+   "reading": {
+    "type": "MCQ, Matching sentence endings",
+    "while": [
+     "C19T3-P3",
+     "Rethinking the past|Cam 21, Test 3"
+    ],
+    "post": [
+     "C19T2-P1",
+     "C17T1-P3"
+    ],
+    "extra": [
+     "C18T2-P1"
+    ]
+   },
+   "listening": {
+    "type": "Luyện đề",
+    "while": [
+     "C19T1-S4",
+     "C17T2-S2"
+    ],
+    "post": [
+     "Stone Point|Vol 9, Test 8, Section 3",
+     "Pioneer Historical Village|Vol 9, Test 5, Section 2"
+    ]
+   },
+   "speaking": "Part 1 (practise) + Part 2 (Places) + Part 3 kèm theo",
+   "task1": "",
+   "task2": "Two-part question",
+   "questions": [
+    "People living in large cities today face many problems in their everyday life. What are these problems? Should governments encourage people to move to smaller regional towns?",
+    "More and more people are migrating to cities in search of a better life, but city life can be extremely difficult. Explain some of the difficulties of living in a city. How can governments make urban life better for everyone?",
+    "In some cities, people are choosing cars instead of bicycles, while in other cities riding bikes is a better option than driving cars. Why is it the case? Which do you think is better?"
+   ]
   },
   {
    "n": 15,
-   "title": "Luyện đề 2",
-   "icon": "🎯",
-   "topics": [],
-   "reading": "Luyện đề",
-   "listening": "Luyện đề",
-   "speaking": "Part 1 + Part 2 (Events) + Part 3",
-   "task1": "",
+   "title": "City, Infrastructure, Social issues",
+   "icon": "🏙️",
+   "reading": {
+    "type": "Matching features, Summary completion",
+    "while": [
+     "C18T4-P1",
+     "C18T3-P1"
+    ],
+    "post": [
+     "C18T1-P1",
+     "C18T2-P3"
+    ]
+   },
+   "listening": {
+    "type": "Luyện đề",
+    "while": [
+     "C20T1-S4",
+     "C19T3-S1"
+    ],
+    "post": [
+     "City Cycle|Vol 8, Test 3, Section 2",
+     "Linwood Apartment Complex|Vol 9, Test 6, Section 2"
+    ]
+   },
+   "speaking": "Part 1 (practise) + Part 2 (Events) + Part 3 kèm theo",
+   "task1": "Natural Process",
    "task2": "",
-   "questions": []
+   "questions": [
+    "People living in large cities today face many problems in their everyday life. What are these problems? Should governments encourage people to move to smaller regional towns?",
+    "Traffic congestion is becoming a huge problem for many major cities. Why does this happen? Suggest measures that could be taken to reduce traffic in big cities.",
+    "Nowadays, people tend to move to big cities to live and work. What are the reasons for this movement? Is it a positive or negative development?"
+   ]
   },
   {
    "n": 16,
-   "title": "Luyện đề 3",
-   "icon": "🎯",
-   "topics": [],
-   "reading": "Luyện đề",
-   "listening": "Luyện đề",
-   "speaking": "Part 1 + Part 2 (Activities) + Part 3",
+   "title": "Health care, Sport",
+   "icon": "🩺",
+   "reading": {
+    "type": "Luyện đề",
+    "while": [
+     "C20T1-P2",
+     "C17T1-P2"
+    ],
+    "post": [
+     "C20T3-P1",
+     "How tennis rackets have changed|Cam 19, Test 1, Passage 1"
+    ]
+   },
+   "listening": {
+    "type": "Luyện đề",
+    "while": [
+     "C19T4-S2",
+     "C17T4-S3"
+    ],
+    "post": [
+     "Health on the night shift|Vol 9, Test 2, Section 4",
+     "Hospital gardens|Vol 8, Test 7, Section 4"
+    ]
+   },
+   "speaking": "Part 1 (practise) + Part 2 (Activities) + Part 3 kèm theo",
+   "task1": "",
+   "task2": "Advantages and Disadvantages",
+   "questions": [
+    "Some people think that good health is very important to every person, so medical service should not be run by profit-making companies. Do the advantages of private health care outweigh the disadvantages?",
+    "Many countries offer a free healthcare system to their citizens rather than relying on private healthcare. Discuss the advantages and disadvantages of having a free system, and give your opinion.",
+    "Sport is becoming a business with high income for professionals and more companies have become involved in financial investment and in other ways. Is it a positive or negative development?",
+    "Many companies sponsor sports as a way of advertising themselves. Some people think it is good for the world of sports, while others think there are disadvantages to this. Discuss both sides and give your opinion."
+   ]
+  },
+  {
+   "n": 17,
+   "title": "Family Dynamics, Relationship, Personality",
+   "icon": "👨‍👩‍👧",
+   "reading": {
+    "type": "MCQ, Matching headings, Y/N/NG",
+    "while": [
+     "C21T4-P2",
+     "C20T2-P2"
+    ],
+    "post": [
+     "C18T4-P2"
+    ]
+   },
+   "listening": {
+    "type": "Note / Form completion (Section 4)",
+    "while": [
+     "C20T2-S1",
+     "C17T3-S2"
+    ],
+    "post": [
+     "Research in child psychology|Vol 8, Test 8, Section 4",
+     "Places to visit with children|Vol 7, Test 7, Section 1"
+    ]
+   },
+   "speaking": "",
    "task1": "",
    "task2": "",
-   "questions": []
+   "questions": [
+    "The values that we learn from our parents and family have a greater influence on our future success than knowledge and skills we learn at school. To what extent do you agree or disagree?",
+    "Nowadays, more and more people decide to have children later in their lives. What are the reasons for this? Do the advantages of this outweigh the disadvantages?",
+    "Nowadays, people spend more and more time away from their families. Why? What effect will it have on themselves and their family?"
+   ]
+  },
+  {
+   "n": 18,
+   "title": "Gender",
+   "icon": "⚖️",
+   "reading": {
+    "type": "",
+    "while": [],
+    "post": [
+     "Multi-tasking and the brain|Vol 8, Test 7, Passage 2",
+     "Traditional Farming in Zambia's Luapula Province|Vol 9, Test 4, Passage 1"
+    ]
+   },
+   "listening": {
+    "type": "",
+    "while": [
+     "C20T2-S2",
+     "C20T1-S2"
+    ],
+    "post": [
+     "Absence from work|Vol 8, Test 3, Section 4",
+     "The Patagon people|Vol 9, Test 6, Section 4"
+    ]
+   },
+   "speaking": "",
+   "task1": "Map",
+   "task2": "",
+   "questions": [
+    "Some people think that men and women have different qualities. Therefore, certain jobs are suitable for men and some jobs are suitable for women. To what extent do you agree or disagree?",
+    "Some people believe that women should play an equal role as men in a country’s police force or military force, while others think women are not suitable for these kinds of jobs. Discuss both views and give your opinion.",
+    "In many schools and universities today, women have a tendency to study the humanities (such as the arts and languages) while men more often major in science-related subjects. What do you think are the reasons? Do you think that this tendency should be changed?"
+   ]
+  },
+  {
+   "n": 19,
+   "title": "Crime",
+   "icon": "🔎",
+   "reading": {
+    "type": "MCQ, Matching headings, Y/N/NG",
+    "while": [],
+    "post": [
+     "The Whale Goes to Court|Vol 8, Test 10, Passage 1",
+     "The fluoridation controversy|Vol 7, Test 8, Passage 3"
+    ]
+   },
+   "listening": {
+    "type": "Note / Form completion (Section 4)",
+    "while": [
+     "C17T1-S4",
+     "C17T4-S1"
+    ],
+    "post": [
+     "Forensic Linguistics|Vol 9, Test 1, Section 3",
+     "Library meeting: break-in and security|Vol 9, Test 7, Section 2"
+    ]
+   },
+   "speaking": "Part 1 (practise) + Part 2 (Person) + Part 3 kèm theo",
+   "task1": "",
+   "task2": "",
+   "questions": [
+    "Studies show that many criminals have a low level of education. For this reason, people believe that the best way to reduce crime is to educate people in prison so they can get a job when leaving prison. Do you agree or disagree?",
+    "In some countries, some criminal trials in law courts are shown on television so that the general public can watch. To what extent do you agree or disagree with this practice?",
+    "Prison is the common way in most countries to solve the problem of crime. However, a more effective solution is to provide people with a better education. To what extent do you agree or disagree with this opinion?"
+   ]
+  },
+  {
+   "n": 20,
+   "title": "Space Exploration, Continents",
+   "icon": "🚀",
+   "reading": {
+    "type": "Matching sentence endings, MCQ",
+    "while": [
+     "C18T1-P3",
+     "C18T4-P3"
+    ],
+    "post": [
+     "C19T4-P2"
+    ]
+   },
+   "listening": {
+    "type": "Luyện đề",
+    "while": [
+     "C19T2-S4",
+     "C19T1-S3"
+    ],
+    "post": [
+     "Antikythera mechanism|Vol 7, Test 3, Section 4",
+     "Sea lion tracking|Vol 8, Test 2, Section 4"
+    ]
+   },
+   "speaking": "Part 1 (practise) + Part 2 (Things) + Part 3 kèm theo",
+   "task1": "",
+   "task2": "",
+   "questions": [
+    "Some people think that space exploration is a waste of resources, while others think that it is essential for mankind to continue to explore the universe in which we live. Discuss both views and give your opinion.",
+    "Space travel has been possible for some time and some people claim that space tourism could be developed in the future. Do you think it is a positive or negative development?"
+   ]
   }
  ]
 }

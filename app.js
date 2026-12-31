@@ -79,56 +79,38 @@ function say(t) {
 let toastT; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
 
 /* ---------- trang ---------- */
-const lessonsOf = w => LESSONS.filter(l => l.topics.some(t => w.topics.includes(t)));
+const lessonsOf = w => { const m = new Set(Lop.maTuan(w)); return LESSONS.filter(l => m.has(l.id)); };
 function home() {
   const next = WEEKS.find(w => lessonsOf(w).some(l => l.words.length) && avg(lessonsOf(w)) < 100);
-  const so = { listening: baiKN('listening').length + ' bài', reading: baiKN('reading').length + ' bài', writing: 'Task 1 và Task 2', speaking: 'Chủ đề theo tuần' };
-  app.innerHTML = `<div class="intro"><div><h1>Luyện 4 kĩ năng IELTS</h1></div></div>${Lop.oKN(k => `a href="#s-${k}"`, k => so[k])}
-    <div class="intro"><div><h2>Lộ trình ${WEEKS.length} tuần</h2>
-    <p>Chọn tuần em đang học để xem nội dung trên lớp và luyện từ vựng của các bài Cambridge Reading, Listening cùng chủ đề.</p></div></div>
-    <div class="weeks">${WEEKS.map(w => { const ls = lessonsOf(w), n = ls.reduce((s, l) => s + l.words.length, 0), p = avg(ls);
-      return `<a class="week ${w === next ? 'next' : ''}" href="#w-${w.n}"><span class="em">${w.icon}</span><span class="w">Tuần ${w.n}${w === next ? ' · học tiếp' : ''}</span><h3>${esc(w.title)}</h3><span class="c">${n ? `${ls.length} bài · ${n} từ` : 'Nội dung trên lớp'}</span>${n ? `<div class="bar" role="img" aria-label="Hoàn thành ${p}%"><i style="width:${p}%"></i></div>` : ''}</a>`; }).join('')}</div>`;
+  app.innerHTML = `<div class="intro"><div><h1>Lộ trình ${WEEKS.length} tuần</h1><p>Mỗi tuần một chủ đề, học đủ 4 kĩ năng Listening, Reading, Writing, Speaking.</p></div></div>
+    <div class="weeks">${WEEKS.map(w => { const ls = lessonsOf(w).filter(l => l.words.length), n = ls.reduce((s, l) => s + l.words.length, 0), p = avg(ls);
+      return `<a class="week ${w === next ? 'next' : ''}" href="#w-${w.n}"><span class="em">${w.icon}</span><span class="w">Tuần ${w.n}${w === next ? ' · học tiếp' : ''}</span><h3>${esc(w.title)}</h3><span class="c">${n ? `${ls.length} bài từ vựng · ${n} từ` : '4 kĩ năng'}</span>${n ? `<div class="bar" role="img" aria-label="Hoàn thành ${p}%"><i style="width:${p}%"></i></div>` : ''}</a>`; }).join('')}</div>`;
 }
-/* ---------- trang của một kĩ năng ---------- */
-function baiKN(k) {
-  const wk = l => WEEKS.find(w => lessonsOf(w).includes(l))?.n || 0, ds = [];
-  if (k === 'reading') READINGS.forEach(r => ds.push({ w: r.week, href: '#r-' + r.id, nhan: 'Bài đọc', ten: r.title, phu: `${r.type} · ${r.questions.length} câu`, p: (S.a['doc-' + r.id] || {}).practice || 0 }));
-  if (k === 'reading' || k === 'listening') LESSONS.filter(l => l.skill === (k === 'reading' ? 'R' : 'L') && l.words.length).forEach(l => ds.push({ w: wk(l), href: `#l-learn-${wk(l) || 1}-${l.id}`, nhan: 'Từ vựng', ten: l.title, phu: `${l.id} · ${l.words.length} từ`, p: pct(l) }));
-  return ds;
-}
-function skillPage(k) {
-  if (!Lop.KN[k]) return home();
-  const [icon, name] = Lop.KN[k], ds = baiKN(k), gv = Lop.bat && Lop.toi()?.vai === 'gv';
-  const tuan = w => {
-    if (k === 'speaking') return w.speaking ? `<p class="nd">${esc(w.speaking)}</p>` : '';
-    if (k === 'writing') return [w.task1 && `<p class="nd"><b>Task 1:</b> ${esc(w.task1)}</p>`, w.task2 && `<p class="nd"><b>Task 2:</b> ${esc(w.task2)}</p>`, w.questions.length && `<ol class="qs">${w.questions.map(q => `<li>${esc(q)}</li>`).join('')}</ol>`].filter(Boolean).join('');
-    const a = ds.filter(x => x.w === w.n);
-    return a.length ? `<div class="list">${a.map(x => `<a class="les" href="${x.href}"><span class="ph">${x.nhan}</span><span><b>${esc(x.ten)}</b><small>${esc(x.phu)}</small></span><span class="pct">${x.p}%</span></a>`).join('')}</div>` : '';
-  };
-  app.innerHTML = `<a class="back" href="#home">← Trang chính</a><div class="whead"><span class="em">${icon}</span><div><h1>${name}</h1></div>${gv ? `<div class="row gvk"><a class="b p" href="giao-vien.html#them-${k}">Thêm bài ${name}</a><a class="b" href="giao-vien.html#kn-${k}">Giao bài có sẵn</a></div>` : ''}</div>
-    ${WEEKS.map(w => { const h = tuan(w); return h ? `<div class="sec"><h2>Tuần ${w.n}: ${esc(w.title)}</h2></div>${h}` : ''; }).join('')}`;
-}
+/* ---------- trang tuần: 4 kĩ năng ---------- */
+const khungKN = (k, phu, than, nut = '') => `<section class="kntuan"><div class="knh"><span class="em" aria-hidden="true">${Lop.KN[k][0]}</span><div><h2>${Lop.KN[k][1]}</h2>${phu ? `<p>${esc(phu)}</p>` : ''}</div>${nut}</div>${than}</section>`;
+const dangBai = (w, k) => k === 'speaking' ? w.speaking : k === 'writing' ? [w.task1 && 'Task 1: ' + w.task1, w.task2 && 'Task 2: ' + w.task2].filter(Boolean).join('. ') : w[k].type;
+const chuyenTuan = n => `<div class="row tn">${WEEKS.some(w => w.n === n - 1) ? `<a class="b" href="#w-${n - 1}">← Tuần ${n - 1}</a>` : '<span></span>'}${WEEKS.some(w => w.n === n + 1) ? `<a class="b" href="#w-${n + 1}">Tuần ${n + 1} →</a>` : ''}</div>`;
 function weekPage(w) {
   if (!w) return home();
-  const ls = lessonsOf(w), rank = { Pre: 0, While: 1, Post: 2, '': 3 };
-  const rs = READINGS.filter(r => r.week === w.n);
-  const plan = [['Reading', w.reading], ['Listening', w.listening], ['Speaking', w.speaking], ['Writing Task 1', w.task1], ['Writing Task 2', w.task2]].filter(x => x[1]);
-  const block = (k, name) => { const a = ls.filter(l => l.skill === k).sort((x, y) => rank[x.phase] - rank[y.phase]); return a.length ? `<div class="sec"><h2>${name}</h2><span class="muted">${a.length} bài</span></div><div class="list">${a.map(row).join('')}</div>` : ''; };
-  const row = l => { const inner = `<span class="ph ${l.phase}">${l.phase || 'Bài'}</span><span><b>${esc(l.title)}</b><small>${esc(l.id)}${l.types ? ' · ' + esc(l.types) : ''}</small></span>`;
-    if (l.words.length) return `<a class="les" href="#l-learn-${w.n}-${l.id}">${inner}<span class="pct">${pct(l)}%</span></a>`;
-    return `<div class="les">${inner}<span class="pend">Từ vựng sắp có</span></div>`; };
-  app.innerHTML = `<a class="back" href="#home">← Trang chính</a>
-    <div class="whead"><span class="em">${w.icon}</span><div><h1>Tuần ${w.n}: ${esc(w.title)}</h1>${ls.length ? `<p>Đã hoàn thành ${avg(ls)}% phần từ vựng</p>` : ''}</div></div>
-    <h2 style="margin-bottom:12px">Nội dung trên lớp</h2>
-    <dl class="plan">${plan.map(p => `<div><dt>${p[0]}</dt><dd>${esc(p[1])}</dd></div>`).join('')}</dl>
-    ${rs.length ? `<div class="sec"><h2>📝 Bài tập Reading</h2></div><div class="list">${rs.map(r => `<a class="les" href="#r-${r.id}"><span class="ph While">Bài đọc</span><span><b>${esc(r.title)}</b><small>${esc(r.type)} · ${r.questions.length} câu</small></span><span class="pct">${(S.a['doc-' + r.id] || {}).practice || 0}%</span></a>`).join('')}</div>` : ''}
-    ${block('R', '📖 Từ vựng Reading') + block('L', '🎧 Từ vựng Listening') || '<p class="empty">Tuần này chưa có bài Cambridge nào trong danh sách. Em ôn lại từ của các tuần trước nhé.</p>'}
-    ${w.questions.length ? `<div class="sec"><h2>✍️ Đề Writing Task 2</h2></div><ol class="qs">${w.questions.map(q => `<li>${esc(q)}</li>`).join('')}</ol>` : ''}`;
+  const ls = lessonsOf(w), gv = Lop.bat && Lop.toi()?.vai === 'gv', tim = x => LESSONS.find(l => l.id === x);
+  const tuVung = (l, gd) => `<a class="les" href="#l-learn-${w.n}-${l.id}"><span class="ph ${gd}">${gd || 'Thêm'}</span><span><b>${esc(l.title)}</b><small>Từ vựng · ${l.words.length} từ · ${Lop.nguon(l.id)}</small></span><span class="pct">${pct(l)}%</span></a>`;
+  const ten = (x, gd) => { const l = tim(x), [t, n] = l ? [l.title, Lop.nguon(l.id)] : x.split('|'); return `<div class="les"><span class="ph ${gd}">${gd}</span><span><b>${esc(t)}</b>${n ? `<small>${esc(n)}</small>` : ''}</span><span class="pend">${gd === 'While' ? 'Học trên lớp' : 'Làm sau buổi học'}</span></div>`; };
+  const doc = k => { const p = w[k], co = x => tim(x)?.words.length, h = [
+      ...p.while.filter(co).map(x => tuVung(tim(x), 'Pre')), ...p.while.map(x => ten(x, 'While')),
+      ...p.post.map(x => co(x) ? tuVung(tim(x), 'Post') : ten(x, 'Post')),
+      ...(k === 'reading' ? READINGS.filter(r => r.week === w.n).map(r => `<a class="les" href="#r-${r.id}"><span class="ph">Thêm</span><span><b>${esc(r.title)}</b><small>Bài đọc · ${esc(r.type)} · ${r.questions.length} câu</small></span><span class="pct">${(S.a['doc-' + r.id] || {}).practice || 0}%</span></a>`) : []),
+      ...(p.extra || []).filter(co).map(x => tuVung(tim(x), ''))]; return h.length ? `<div class="list">${h.join('')}</div>` : ''; };
+  const wt = (typeof WRITINGS === 'undefined' ? [] : WRITINGS).filter(u => u.week === w.n).map(u => `<a class="les" href="#t-${u.id}"><span class="ph While">Task 1</span><span><b>${esc(u.title)}</b><small>${esc(u.type)}</small></span><span class="pct">${typeof wtPct === 'function' ? wtPct(u) : 0}%</span></a>`).join('');
+  const than = { listening: doc('listening'), reading: doc('reading'), writing: (wt ? `<div class="list">${wt}</div>` : '') + (w.questions.length ? `<ol class="qs">${w.questions.map(q => `<li>${esc(q)}</li>`).join('')}</ol>` : ''), speaking: '' };
+  const nut = k => gv ? `<a class="b" href="giao-vien.html#them-${k}-${w.n}">Thêm bài</a>` : '';
+  app.innerHTML = `<a class="back" href="#home">← Lộ trình ${WEEKS.length} tuần</a>
+    <div class="whead"><span class="em">${w.icon}</span><div><h1>Tuần ${w.n}: ${esc(w.title)}</h1>${ls.length ? `<p>Đã hoàn thành ${avg(ls)}% phần từ vựng</p>` : ''}</div>${gv ? `<div class="row gvk"><a class="b p" href="giao-vien.html#tuan-${w.n}">Giao bài tuần này</a></div>` : ''}</div>
+    <div class="kntuans">${Object.keys(Lop.KN).map(k => khungKN(k, dangBai(w, k), than[k] || (dangBai(w, k) ? '' : `<p class="muted knt">Chương trình chưa có nội dung ${Lop.KN[k][1]} cho tuần này.</p>`), nut(k))).join('')}</div>${chuyenTuan(w.n)}`;
 }
 const TABS = [['learn', '01 Learn'], ['game', '02 Game'], ['practice', '03 Practice'], ['review', '04 Review']];
 function lessonPage(l, tab, wk) {
   if (!l || !l.words.length) return home();
-  const w = WEEKS.find(x => x.n == wk) || WEEKS.find(x => lessonsOf(x).includes(l));
+  const w = WEEKS.find(x => x.n == wk) || WEEKS.find(x => lessonsOf(x).includes(l)) || WEEKS[0];
   app.innerHTML = `<a class="back" href="#w-${w.n}">← Tuần ${w.n}: ${esc(w.title)}</a>
     <div class="whead"><span class="em">${l.skill === 'R' ? '📖' : '🎧'}</span><div><h1>${esc(l.title)}</h1><p>${esc(l.id)} · ${l.words.length} từ</p></div></div>
     <nav class="tabs" aria-label="Các phần của bài">${TABS.map(([k, n]) => `<a href="#l-${k}-${w.n}-${l.id}" ${k === tab ? 'class="on" aria-current="page"' : ''}>${n}</a>`).join('')}</nav><div id="box"></div>`;
@@ -342,7 +324,6 @@ function route() {
   if (a === 'w') weekPage(WEEKS.find(w => w.n == b));
   else if (a === 'l') lessonPage(LESSONS.find(l => l.id === h.split('-').slice(3).join('-')), b, c);
   else if (a === 'r') readingPage(READINGS.find(r => r.id === b));
-  else if (a === 's') skillPage(b);
   else if (a === 'review') reviewPage(); else home();
   head();
 }

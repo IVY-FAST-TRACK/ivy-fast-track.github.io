@@ -161,11 +161,11 @@
 
   /* ---------- kho bài của lớp ---------- */
   function moLai(k, w = []) { const v = all()[k]; id = k; ex = v.ex; kho = v.kho || null; ban = !!v.ban; warn = w; pages = []; keyMsg = null; editor(); scrollTo(0, 0); }
-  const luuKho = () => { flush(); window.LopKho.mo(ex, P.numbers(ex).length, kho, (i, kn) => { kho = { id: i, kn }; ban = false; flush(); editor(); say('Đã lưu vào kho bài'); }); };
+  const luuKho = () => { flush(); window.LopKho.mo(ex, P.numbers(ex).length, kho, (i, kn, tuan) => { kho = { id: i, kn, tuan }; ban = false; flush(); editor(); say('Đã lưu vào kho bài'); }); };
   async function suaKho(i) {
     const cu = Object.entries(all()).find(([, v]) => v.kho?.id === i);
     if (cu?.[1].ban) return moLai(cu[0], ['Đây là bản thầy cô đang sửa dở trên máy này, chưa lưu vào kho. Muốn bỏ bản này, thầy cô về danh sách, xóa nó rồi bấm Sửa lại trong Kho bài.']);
-    try { const r = await window.LopKho.tai(tb, i); id = cu ? cu[0] : 'k' + i; ex = r.ex; kho = { id: i, kn: r.kn }; ban = false; warn = []; pages = []; keyMsg = null; flush(); editor(); }
+    try { const r = await window.LopKho.tai(tb, i); id = cu ? cu[0] : 'k' + i; ex = r.ex; kho = { id: i, kn: r.kn, tuan: r.tuan }; ban = false; warn = []; pages = []; keyMsg = null; flush(); editor(); }
     catch (e) { home(e.message); }
   }
 
