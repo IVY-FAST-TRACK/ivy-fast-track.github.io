@@ -3,15 +3,15 @@
 (() => {
   const P = TaoBaiParser, esc = Bai.esc, $ = s => document.querySelector(s), tb = $('#tb');
   const MAX_PAGES = 40, V = new URL('vendor/', document.baseURI).href;
-  let ex = null, pages = [], warn = [], id = '', busy = false, ocrWorker = null;
+  let ex = null, pages = [], warn = [], id = '', kho = null, ban = false, busy = false, ocrWorker = null;
   let sayT; const say = m => { const s = $('#say'); s.textContent = m; s.classList.add('on'); clearTimeout(sayT); sayT = setTimeout(() => s.classList.remove('on'), 3000); };
 
   /* ---------- bài đã lưu trên máy ---------- */
   const KEY = 'ftivy.taobai';
   const all = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
   const put = a => { try { localStorage.setItem(KEY, JSON.stringify(a)); return true; } catch { return false; } };
-  let saveT; function save() { clearTimeout(saveT); saveT = setTimeout(flush, 400); }
-  function flush() { clearTimeout(saveT); if (!ex) return; const a = all(); a[id] = { at: Date.now(), ex }; if (!put(a)) say('Bộ nhớ trình duyệt đã đầy, bài này chưa được lưu'); }
+  let saveT; function save() { ban = true; clearTimeout(saveT); saveT = setTimeout(flush, 400); }
+  function flush() { clearTimeout(saveT); if (!ex) return; const a = all(); a[id] = { at: Date.now(), ex, kho, ban }; if (!put(a)) say('Bộ nhớ trình duyệt đã đầy, bài này chưa được lưu'); }
   addEventListener('pagehide', flush);
 
   /* ---------- đọc PDF ---------- */
@@ -96,7 +96,7 @@
       const f = await readPdf(file.drive ? await fromDrive(file.drive, step) : new Uint8Array(await file.arrayBuffer()), force, step);
       const r = P.parse(f.lines);
       if (!r.ex.parts.length) throw new Error('Không thấy chữ nào đọc được trong file này. Nếu là ảnh chụp mờ, thầy cô thử bản scan rõ hơn.');
-      ex = r.ex; warn = r.warn; pages = f.imgs; keyMsg = null; id = 'b' + Date.now().toString(36);
+      ex = r.ex; warn = r.warn; pages = f.imgs; keyMsg = null; kho = null; ban = true; id = 'b' + Date.now().toString(36);
       if (!ex.title) ex.title = file.drive ? 'Bài tập từ Google Drive' : file.name.replace(/\.pdf$/i, '');
       if (f.scanned) warn.unshift(`${f.scanned} trang là ảnh scan, chữ có thể bị nhận nhầm. Thầy cô so lại với bản gốc.`);
       if (f.total > f.n) warn.unshift(`File có ${f.total} trang, web chỉ đọc ${f.n} trang đầu.`);
@@ -142,21 +142,31 @@
 
   /* ---------- trang đầu ---------- */
   function home(err, link = '') {
-    ex = null; pages = [];
+    ex = null; pages = []; if (location.hash.startsWith('#sua-')) history.replaceState(null, '', location.pathname);
     const list = Object.entries(all()).sort((a, b) => b[1].at - a[1].at);
-    tb.innerHTML = `<h1>Tạo bài tập từ PDF</h1><p class="muted" style="max-width:70ch;margin:6px 0 0">Tải file đề Reading hoặc Listening, hoặc dán link Google Drive. Web tự tách bài đọc, câu hỏi và đáp án nếu file có. Thầy cô xem lại rồi gửi cho học viên.</p>
+    tb.innerHTML = `<h1>Tạo bài tập từ PDF</h1><p class="muted" style="max-width:70ch;margin:6px 0 0">Tải file đề Reading hoặc Listening, hoặc dán link Google Drive. Web tự tách bài đọc, câu hỏi và đáp án nếu file có. Thầy cô xem lại rồi ${window.LopKho ? 'lưu vào kho để giao cho lớp' : 'gửi cho học viên'}.${window.LopKho ? ' <a href="giao-vien.html#kho">Mở Kho bài</a>' : ''}</p>
       ${err ? `<p class="err" role="alert">${esc(err)}</p>` : ''}
       <label class="drop" id="drop"><strong>Kéo file PDF vào đây</strong><span class="muted">hoặc chọn từ máy, tối đa ${MAX_PAGES} trang</span><br><span class="b p">Chọn file PDF</span><input type="file" id="file" accept="application/pdf,.pdf"></label>
       <form class="card" id="lf"><label for="link" style="margin-top:0">Hoặc dán link Google Docs, PDF trên Google Drive</label><div class="row link"><input type="text" id="link" inputmode="url" autocomplete="off" placeholder="https://docs.google.com/document/d/…" value="${esc(link)}"><button class="b p">${DOC_LINK ? 'Đọc file từ link' : 'Lấy file từ link'}</button></div><p class="hint">${DOC_LINK ? 'File cần được chia sẻ ở chế độ “Bất kỳ ai có đường liên kết”.' : 'Google tải bản PDF về máy, sau đó thầy cô chọn file vừa tải.'}</p><div id="next" role="status"></div></form>
       <label class="chk"><input type="checkbox" id="force"> Đọc mọi trang như ảnh scan (dùng khi chữ đọc ra bị lỗi)</label>
       <h2 style="margin-top:26px">Bài đã tạo trên máy này</h2>
-      ${list.length ? `<ul class="saved">${list.map(([k, v]) => `<li><span><b>${esc(v.ex.title || 'Chưa đặt tên')}</b><small>${P.numbers(v.ex).length} câu · ${new Date(v.at).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' })}</small></span><button type="button" class="b" data-open="${k}">Mở</button><button type="button" class="mini" data-del="${k}">Xóa</button></li>`).join('')}</ul>` : '<p class="muted">Chưa có bài nào.</p>'}`;
+      ${list.length ? `<ul class="saved">${list.map(([k, v]) => `<li><span><b>${esc(v.ex.title || 'Chưa đặt tên')}</b><small>${P.numbers(v.ex).length} câu · ${v.kho ? (v.ban ? 'Có thay đổi chưa lưu vào kho · ' : 'Đã lưu vào kho · ') : ''}${new Date(v.at).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' })}</small></span><button type="button" class="b" data-open="${k}">Mở</button><button type="button" class="mini" data-del="${k}">Xóa</button></li>`).join('')}</ul>` : '<p class="muted">Chưa có bài nào.</p>'}`;
     const go = f => { if (!f) return; if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') return home('Web chỉ đọc được file PDF. File Word thì thầy cô lưu thành PDF trước.'); scan(f, $('#force').checked); };
     $('#file').onchange = e => go(e.target.files[0]);
     $('#lf').onsubmit = e => { e.preventDefault(); const v = $('#link').value; if (!v.trim()) return $('#link').focus(); let drive; try { drive = driveLink(v); } catch (x) { return home(x.message, v); } if (!DOC_LINK) return viaDownload(drive); scan({ name: 'file từ Google Drive', drive, link: v }, $('#force').checked); };
     const d = $('#drop'); d.ondragover = e => { e.preventDefault(); d.classList.add('on'); }; d.ondragleave = () => d.classList.remove('on'); d.ondrop = e => { e.preventDefault(); d.classList.remove('on'); go(e.dataTransfer.files[0]); };
-    tb.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { id = b.dataset.open; ex = all()[id].ex; warn = []; pages = []; keyMsg = null; editor(); });
+    tb.querySelectorAll('[data-open]').forEach(b => b.onclick = () => moLai(b.dataset.open));
     tb.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (b.dataset.sure) { const a = all(); delete a[b.dataset.del]; put(a); home(); } else { b.dataset.sure = 1; b.textContent = 'Bấm lần nữa để xóa'; } });
+  }
+
+  /* ---------- kho bài của lớp ---------- */
+  function moLai(k, w = []) { const v = all()[k]; id = k; ex = v.ex; kho = v.kho || null; ban = !!v.ban; warn = w; pages = []; keyMsg = null; editor(); scrollTo(0, 0); }
+  const luuKho = () => { flush(); window.LopKho.mo(ex, P.numbers(ex).length, kho, (i, kn) => { kho = { id: i, kn }; ban = false; flush(); editor(); say('Đã lưu vào kho bài'); }); };
+  async function suaKho(i) {
+    const cu = Object.entries(all()).find(([, v]) => v.kho?.id === i);
+    if (cu?.[1].ban) return moLai(cu[0], ['Đây là bản thầy cô đang sửa dở trên máy này, chưa lưu vào kho. Muốn bỏ bản này, thầy cô về danh sách, xóa nó rồi bấm Sửa lại trong Kho bài.']);
+    try { const r = await window.LopKho.tai(tb, i); id = cu ? cu[0] : 'k' + i; ex = r.ex; kho = { id: i, kn: r.kn }; ban = false; warn = []; pages = []; keyMsg = null; flush(); editor(); }
+    catch (e) { home(e.message); }
   }
 
   /* ---------- xem lại và sửa ---------- */
@@ -180,7 +190,7 @@
   const at = path => { const ks = path.split('.'), last = ks.pop(); return [ks.reduce((o, k) => o[k], ex), last]; };
   function editor() {
     const y = scrollY, py = $('.pages')?.scrollTop || 0;
-    tb.innerHTML = `<div class="bar2"><span id="stat"></span><button type="button" class="b" id="back">Về danh sách</button><button type="button" class="b" id="try">Làm thử</button><button type="button" class="b p" id="share">Gửi cho học viên</button></div>
+    tb.innerHTML = `<div class="bar2"><span id="stat"></span><button type="button" class="b" id="back">Về danh sách</button><button type="button" class="b" id="try">Làm thử</button>${window.LopKho ? `<button type="button" class="b" id="share">Gửi link hoặc file</button><button type="button" class="b p" id="kho">${kho ? 'Lưu thay đổi vào kho' : 'Lưu vào kho'}</button>` : '<button type="button" class="b p" id="share">Gửi cho học viên</button>'}</div>
       ${warn.length ? `<div class="warn"><b>Cần xem lại</b><ul>${warn.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>` : ''}
       <div class="edit ${pages.length ? '' : 'solo'}">${pages.length ? `<div class="pages" tabindex="0" aria-label="File gốc">${pages.map((s, i) => `<img src="${s}" alt="Trang ${i + 1} của file gốc">`).join('')}</div>` : ''}<div>
       <section class="card"><label for="title" style="margin-top:0">Tên bài</label><input type="text" id="title" data-p="title" value="${esc(ex.title)}"></section>
@@ -211,7 +221,7 @@
     $('#kpick').onclick = () => $('#kfile').click(); $('#kfile').onchange = e => scanKey([...e.target.files]);
     tb.querySelectorAll('[data-kc]').forEach(b => b.onclick = () => { dien(keyMsg.ds[b.dataset.kc]); editor(); });
     $('#usekey').onclick = () => { const n = P.applyKey(ex, P.parseKey($('#key').value, P.numbers(ex))); if (n) re(); say(n ? `Đã điền đáp án cho ${n} câu` : 'Chưa đọc được đáp án nào, thầy cô xem lại cách viết'); };
-    $('#back').onclick = () => { flush(); home(); }; $('#try').onclick = preview; $('#share').onclick = share;
+    $('#back').onclick = () => { flush(); home(); }; $('#try').onclick = preview; $('#share').onclick = share; if ($('#kho')) $('#kho').onclick = luuKho;
   }
   function stat() { const n = P.numbers(ex).length, m = missing(); $('#stat').textContent = `${n} câu. ` + (m.length ? `${m.length} câu chưa có đáp án` : n ? 'Đã đủ đáp án' : ''); }
   function preview() {
@@ -228,7 +238,6 @@
       <section class="card"><h2>Cách 2: gửi link</h2><p>Link chứa cả bài nên dài ${link.length.toLocaleString('vi-VN')} ký tự. Nên gắn link vào Google Classroom, Google Docs hoặc email. Zalo có thể cắt mất phần cuối.</p><div class="row"><button type="button" class="b p" id="cp">Sao chép link</button><a class="b" href="${esc(link)}" target="_blank" rel="noopener">Mở thử link</a></div></section>
       <p class="muted">Bài không được đăng công khai trên web, chỉ người có link hoặc file mới mở được. Sửa bài xong thì gửi lại link hoặc file mới.</p>`;
     scrollTo(0, 0); $('#bk').onclick = editor;
-    window.LopKho?.(tb, ex, data, P.numbers(ex).length); // lưu vào kho của lớp để giao bài
     $('#cp').onclick = async () => { try { await navigator.clipboard.writeText(link); say('Đã sao chép link'); } catch { say('Trình duyệt không cho sao chép. Bấm “Mở thử link” rồi chép trên thanh địa chỉ.'); } };
     $('#dl').onclick = async () => {
       try {
@@ -238,5 +247,5 @@
       } catch { say('Chưa tải được file, thầy cô thử lại'); }
     };
   }
-  home();
+  const s = location.hash.match(/^#sua-([\w-]+)$/); if (s && window.LopKho) suaKho(s[1]); else home();
 })();

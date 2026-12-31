@@ -31,3 +31,4 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .link input{flex:1 1 260px;width:auto!important;min-height:44px}
 .kmsg{background:var(--tint);border-radius:12px;padding:12px 16px;margin-bottom:10px}.kmsg p{margin:0}.kmsg .kc{display:block;width:100%;text-align:left;border-radius:12px;margin-top:8px;font-weight:400}
+.khodlg{width:min(560px,calc(100vw - 28px));padding:22px;margin:auto;color:var(--ink)}.khodlg::backdrop{background:rgba(29,29,34,.5)}.khodlg .login{border:0;padding:0;margin:0 auto 10px}

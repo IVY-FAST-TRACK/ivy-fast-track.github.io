@@ -39,7 +39,7 @@ Kết nối lần đầu (chủ tài khoản Google làm):
 4. Dán link kết thúc bằng `/exec` vào `IVY_API` trong `lop-config.js`.
 5. Mở `giao-vien.html`, bấm "Cài đặt lần đầu", nhập mã và tạo tài khoản giáo viên.
 
-Không chia sẻ Google Sheet và mã script cho học sinh. File: `lop-api.js` (gọi máy chủ), `lop-hoc-sinh.js` (chặn bài chưa giao), `giao-vien.*`, `tao-bai-lop.js` (lưu bài PDF vào kho), `google/lop-hoc.gs` (máy chủ).
+Không chia sẻ Google Sheet và mã script cho học sinh. File: `lop-api.js` (gọi máy chủ), `lop-hoc-sinh.js` (chặn bài chưa giao), `giao-vien.*`, `tao-bai-lop.js` (lưu bài PDF vào kho, mở bài trong kho ra sửa), `google/lop-hoc.gs` (máy chủ).
 Nội dung bài có sẵn vẫn nằm trong `data/` của repo công khai, nên việc ẩn bài chưa giao chỉ ở giao diện.
 
 Trang chính chia theo 4 kĩ năng (`#s-listening`, `#s-reading`, `#s-writing`, `#s-speaking`, danh sách ở `Lop.KN` trong `lop-api.js`). Giáo viên tạo lớp, thêm học sinh và đặt mật khẩu; học sinh không đổi được. Bài giáo viên thêm được lưu trong Google Sheet, không nằm trong repo. Sửa `google/lop-hoc.gs` thì dán lại vào Apps Script, chạy lại `caiDat`, rồi Triển khai > Quản lý các lần triển khai > Sửa > Phiên bản mới (link giữ nguyên).

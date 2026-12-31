@@ -113,7 +113,7 @@ var VIEC = {
     var id = chu(d.id, 40);
     if (t.vai !== 'gv' && !doc('Giao').some(function (g) { return g.bai === 'b:' + id && cho(g, t); })) loi('Bài này chưa được giao cho em.');
     var b = doc('Kho').filter(function (x) { return x.id === id; })[0]; if (!b) loi('Bài này không còn trong kho.');
-    return { goi: b._du.map(function (s) { return s.slice(1); }).join('') };
+    return { goi: b._du.map(function (s) { return s.slice(1); }).join(''), kn: b.kn, ten: b.ten };
   },
 
   /* giáo viên */
@@ -123,7 +123,7 @@ var VIEC = {
       gv: doc('TaiKhoan').filter(function (x) { return x.vai === 'gv' && !x.khoa; }).map(ho),
       giao: doc('Giao').map(function (g) { delete g._r; return g; }),
       kq: doc('KetQua').map(function (k) { return { hs: k.hs, bai: k.bai, cao: +k.cao, gan: +k.gan, lan: +k.lan, chitiet: k.chitiet, luc: k.luc }; }),
-      kho: doc('Kho').map(function (b) { return { id: b.id, ten: b.ten, cau: b.cau, luc: b.luc, kn: b.kn }; }),
+      kho: doc('Kho').map(function (b) { return { id: b.id, ten: b.ten, cau: b.cau, luc: b.luc, kn: b.kn, gv: b.gv }; }),
       lop: doc('Lop').map(function (x) { return x.lop; }),
       sheet: 'https://docs.google.com/spreadsheets/d/' + PropertiesService.getScriptProperties().getProperty('sheet')
     };
@@ -167,16 +167,29 @@ var VIEC = {
   },
   g_go: function (d) { var g = doc('Giao').filter(function (x) { return x.id === d.id; })[0]; if (g) trang('Giao').deleteRow(g._r); return {}; },
   g_luubai: function (d, t) {
-    var goi = String(d.goi || ''); if (!/^[01][\w-]+$/.test(goi)) loi('Bài này chưa đọc được.'); if (goi.length > 1500000) loi('Bài này quá dài để lưu vào kho.');
-    var id = 'p' + Utilities.getUuid().replace(/-/g, '').slice(0, 12), r = [id, chu(d.ten, 200) || 'Bài tập', String(+d.cau || 0), t.ma, new Date().toISOString(), kn(d.kn)];
-    for (var i = 0; i < goi.length; i += 45000) r.push('x' + goi.slice(i, i + 45000)); /* một ô chứa tối đa 50.000 ký tự */
-    them('Kho', [r]); return { id: id };
+    var id = 'p' + Utilities.getUuid().replace(/-/g, '').slice(0, 12);
+    them('Kho', [hangKho(id, d, t.ma)]); return { id: id };
+  },
+  /* sửa bài đã có: giữ nguyên mã bài, nên lớp đang được giao thấy ngay bản mới */
+  g_suabai: function (d) {
+    var id = chu(d.id, 40), b = doc('Kho').filter(function (x) { return x.id === id; })[0]; if (!b) loi('Bài này không còn trong kho.');
+    var r = hangKho(id, d, b.gv), w = COT.Kho.length - 1 + b._du.length, s = trang('Kho'); while (r.length < w) r.push(''); /* xóa phần thừa của bản cũ */
+    if (r.length > s.getMaxColumns()) s.insertColumnsAfter(s.getMaxColumns(), r.length - s.getMaxColumns());
+    s.getRange(b._r, 1, 1, r.length).setNumberFormat('@').setValues([r]);
+    doc('Giao').forEach(function (g) { if (g.bai === 'b:' + id) { g.ten = r[1]; g.kn = r[5]; g.loai = r[5].charAt(0).toUpperCase() + r[5].slice(1); sua('Giao', g); } });
+    return { id: id };
   },
   g_xoabai: function (d) {
     if (doc('Giao').some(function (g) { return g.bai === 'b:' + d.id; })) loi('Bài này đang được giao. Thầy cô gỡ bài khỏi lớp trước.');
     var b = doc('Kho').filter(function (x) { return x.id === d.id; })[0]; if (b) trang('Kho').deleteRow(b._r); return {};
   }
 };
+function hangKho(id, d, gv) {
+  var goi = String(d.goi || ''); if (!/^[01][\w-]+$/.test(goi)) loi('Bài này chưa đọc được.'); if (goi.length > 1500000) loi('Bài này quá dài để lưu vào kho.');
+  var r = [id, chu(d.ten, 200) || 'Bài tập', String(+d.cau || 0), gv, new Date().toISOString(), kn(d.kn)];
+  for (var i = 0; i < goi.length; i += 45000) r.push('x' + goi.slice(i, i + 45000)); /* một ô chứa tối đa 50.000 ký tự */
+  return r;
+}
 function cho(g, t) { return g.hs ? g.hs.split(',').indexOf(t.ma) >= 0 : g.lop === t.lop; }
 function giaoVien(d, co) {
   var ma = chu(d.ma, 40).toLowerCase(), ten = chu(d.ten, 60);
