@@ -211,7 +211,7 @@
   /* "14 iii", "21 A 22 B", "25. fifty"… Trả về {14:'iii', …}. nums: các số câu có trong bài */
   function parseKey(text, nums) {
     const known = new Set(nums), out = {};
-    for (const raw of String(text).split(/\n|;|\t/)) {
+    for (const raw of String(text).replace(/\t/g, ' ').split(/\n|;/)) {
       const line = clean(raw); let cur = null;
       const pair = line.match(/^(\d{1,3})\s*(?:&|and|,|[-–])\s*(\d{1,3})\s*[.):]?\s+(.*)$/i);
       if (pair && known.has(+pair[1]) && known.has(+pair[2])) { const v = pair[3].match(/\b[A-K]\b/g) || []; for (let n = +pair[1], i = 0; n <= +pair[2]; n++, i++) if (v[i]) out[n] = v[i]; continue; }
@@ -240,6 +240,41 @@
     let n = 0;
     for (const p of ex.parts) for (const g of p.groups) for (const q of g.questions) if (key[q.n]) { const v = normAnswer(key[q.n], g); if (v) { q.a = v; n++; } }
     return n;
+  }
+  /* Trang đáp án của sách có nhiều đề, số câu lặp lại 1–40 cho từng đề và kĩ năng.
+     Tách thành từng phần: {label, key}. Phần mới bắt đầu khi có tiêu đề mới hoặc số câu bị lặp. */
+  function keySections(texts) {
+    const out = []; let test = '', skill = '', cur = null;
+    const open = () => { cur = { label: [test, skill].filter(Boolean).join(', '), key: {} }; out.push(cur); };
+    const put = (n, v) => { v = v.replace(/^[-–:.]\s*/, '').trim(); if (!v || n < 1 || n > 40 || v.split(' ').length > 7) return; /* câu dài là câu hỏi, không phải đáp án */ if (!cur || cur.key[n]) open(); cur.key[n] = v; };
+    for (const raw of texts) {
+      const line = clean(raw); let m;
+      if (/^\d/.test(line) || /^\(\d/.test(line)) {
+        if ((m = line.match(/^(\d{1,2})\s*(?:&|and|,|[-–])\s*(\d{1,2})\b\s*(?:in either order,?|\(?in any order\)?)?\s*[.):]?\s*(.*)$/i)) && +m[2] > +m[1] && +m[2] - m[1] < 4) { const v = m[3].match(/\b[A-K]\b/g) || []; for (let n = +m[1], i = 0; n <= +m[2]; n++, i++) if (v[i]) put(n, v[i]); continue; }
+        let n = 0, v = '';
+        for (const w of line.replace(/(^|\s)(\d{1,2})([A-K]|[ivx]+)(?=\s|$)/g, '$1$2 $3').split(' ')) {
+          const k = w.match(/^\(?(\d{1,2})[.):]*$/);
+          if (k && +k[1] >= 1 && +k[1] <= 40 && (!n || (v && +k[1] > n))) { if (n) put(n, v); n = +k[1]; v = ''; } else v += ' ' + w;
+        }
+        if (n) put(n, v); continue;
+      }
+      const t = line.match(/\btest\s*(\d)\b/i), k = line.match(/\b(listening|reading)\b/i);
+      if (line.length < 60 && (t || k)) {
+        const nt = t ? 'Test ' + t[1] : test, nk = k ? k[1][0].toUpperCase() + k[1].slice(1).toLowerCase() : t && nt !== test ? '' : skill;
+        if (nt !== test || nk !== skill) { test = nt; skill = nk; cur = null; }
+      }
+    }
+    return out;
+  }
+  /* chọn các phần đáp án khớp với bài đang tạo, khớp nhất đứng trước */
+  function matchKey(ex, texts) {
+    const qs = ex.parts.flatMap(p => p.groups.flatMap(g => g.questions.map(q => ({ n: q.n, g }))));
+    const ds = keySections(texts).map(s => {
+      let diem = 0, cau = 0;
+      for (const { n, g } of qs) { const v = s.key[n] && normAnswer(s.key[n], g); if (!v) continue; cau++; diem += g.kind === 'gap' && !g.options.length && /^(?:[A-K]|[ivx]+|TRUE|FALSE|YES|NO|NOT GIVEN)$/.test(v) ? .2 : 1; }
+      return { ...s, cau, diem };
+    }).filter(s => s.diem >= Math.max(1, qs.length * .3)).sort((a, b) => b.diem - a.diem);
+    return ds.filter(s => s.diem >= ds[0].diem * .6).slice(0, 8);
   }
   const numbers = ex => ex.parts.flatMap(p => p.groups.flatMap(g => g.questions.map(q => q.n)));
 
@@ -286,6 +321,6 @@
     return { ex, warn, hasKey: !!keyLines };
   }
 
-  const api = { parse, parseKey, applyKey, normAnswer, numbers, KINDS, LETTERS, ROMAN };
+  const api = { parse, parseKey, matchKey, applyKey, normAnswer, numbers, KINDS, LETTERS, ROMAN };
   if (typeof module !== 'undefined') module.exports = api; else root.TaoBaiParser = api;
 })(this);
