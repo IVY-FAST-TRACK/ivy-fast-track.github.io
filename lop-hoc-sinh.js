@@ -33,28 +33,35 @@ const LopHS = (() => {
     if (gv) { loc(); document.body.classList.add('lagv'); return false; }
     if (!chi) { const c = Lop.doc('giao'); if (c) nhan(c); }
     if (!tai) {
-      tai = lay().then(() => { const p = location.hash.slice(1).split('-')[0]; if (!p || p === 'home' || p === 'w' || !xong) route(); }).catch(e => { if (e.phien) return chuaVao(e.message); tai = null; if (!chi) { app.innerHTML = `<div class="empty">${esc(e.message)}<div class="row"><button class="b p" id="tl">Tải lại</button></div></div>`; $('#tl').onclick = route; } });
+      tai = lay().then(() => { const p = location.hash.slice(1).split('-')[0]; if (!p || p === 'home' || p === 's' || p === 'w' || !xong) route(); }).catch(e => { if (e.cu) return; if (e.phien) return chuaVao(e.message); tai = null; if (!chi) { app.innerHTML = `<div class="empty">${esc(e.message)}<div class="row"><button class="b p" id="tl">Tải lại</button></div></div>`; $('#tl').onclick = route; } });
       Lop.day();
     }
     let xong = !!chi;
     if (!chi) { app.innerHTML = '<p class="muted">Đang tải bài được giao…</p>'; return true; }
     if (h.split('-')[0] === 'review') return false;
+    if (h.startsWith('s-')) { trangChinh('', h.slice(2)); return true; }
     const k = cuaLink(h);
     if (k && chi.has(k)) return false;
     trangChinh(k ? 'Bài này chưa được giao cho em.' : ''); return true;
   }
-  function trangChinh(nhac) {
+  const kyNang = x => Lop.KN[x.kn] ? x.kn : 'reading';
+  function trangChinh(nhac, kn = '') {
+    if (!Lop.KN[kn]) kn = '';
     const g = Lop.doc('giao'), nay = Lop.homNay(), gop = {};
     g.giao.forEach(x => { const c = gop[x.bai]; if (!c || (x.han && (!c.han || x.han > c.han))) gop[x.bai] = x; }); // giao cả lớp lẫn riêng thì chỉ hiện một dòng
     const ds = Object.values(gop).map(x => ({ ...x, kq: g.kq[x.bai] })), xong = x => x.kq && (x.bai[0] === 'l' ? x.kq.cao >= 100 : x.kq.lan > 0);
+    const cua = k => ds.filter(x => kyNang(x) === k), loc4 = x => !kn || kyNang(x) === kn, conLai = ds.filter(x => !xong(x)).length;
     const theo = (a, b) => (a.han || '9999').localeCompare(b.han || '9999') || b.luc.localeCompare(a.luc);
-    const can = ds.filter(x => !xong(x)).sort(theo), da = ds.filter(xong).sort((a, b) => b.luc.localeCompare(a.luc));
+    const can = ds.filter(x => loc4(x) && !xong(x)).sort(theo), da = ds.filter(x => loc4(x) && xong(x)).sort((a, b) => b.luc.localeCompare(a.luc));
     const dong = x => { const tre = x.han && x.han < nay && !xong(x);
       return `<a class="les" href="${esc(x.link)}"><span class="ph ${xong(x) ? 'Post' : 'While'}">${esc(x.loai)}</span><span><b>${esc(x.ten)}</b><small>${[x.han && `<span class="${tre ? 'bad' : ''}">${tre ? 'Quá hạn ' : 'Hạn '}${Lop.ngay(x.han)}</span>`, x.ghichu && esc(x.ghichu)].filter(Boolean).join(' · ')}</small></span><span class="pct">${x.kq ? x.kq.cho ? 'Đã nộp' : x.kq.cao + '%' : 'Chưa làm'}</span></a>`; };
-    app.innerHTML = `<div class="intro"><div><h1>Chào ${esc(user.name)}</h1><p>Lớp ${esc(user.cls)}. ${can.length ? `Em có ${can.length} bài cần làm.` : ds.length ? 'Em đã làm hết bài được giao.' : ''}</p></div></div>
+    app.innerHTML = `<div class="intro"><div><h1>Chào ${esc(user.name)}</h1><p>Lớp ${esc(user.cls)}. ${conLai ? `Em có ${conLai} bài cần làm.` : ds.length ? 'Em đã làm hết bài được giao.' : ''}</p></div></div>
       ${nhac ? `<p class="empty" role="status" style="margin-bottom:18px">${esc(nhac)}</p>` : ''}
+      ${Lop.oKN(k => `a href="${k === kn ? '#home' : '#s-' + k}"`, k => { const a = cua(k), n = a.filter(x => !xong(x)).length; return n ? n + ' bài cần làm' : a.length ? 'Đã làm hết' : 'Chưa có bài'; }, kn)}
+      ${kn ? `<p style="margin:0"><a class="back" href="#home">← Bài của cả 4 kĩ năng</a></p>` : ''}
       ${can.length ? `<div class="sec"><h2>Cần làm</h2></div><div class="list">${can.map(dong).join('')}</div>` : ''}
       ${da.length ? `<div class="sec"><h2>Đã làm</h2><span class="muted">Em làm lại được, web giữ điểm cao nhất</span></div><div class="list">${da.map(dong).join('')}</div>` : ''}
+      ${kn && ds.length && !can.length && !da.length ? `<p class="empty">Giáo viên chưa giao bài ${Lop.KN[kn][1]} nào.</p>` : ''}
       ${ds.length ? '' : '<p class="empty">Giáo viên chưa giao bài nào. Khi có bài mới, em mở lại trang này là thấy.</p>'}`;
   }
   /* điểm mới từ app.js: id là khóa trong S.a */
