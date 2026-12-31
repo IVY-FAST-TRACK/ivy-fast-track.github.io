@@ -31,7 +31,7 @@ function ipaOf(en) {
 /* ---------- tiến độ ---------- */
 const store = { get(k) { try { return JSON.parse(localStorage.getItem('ftivy.' + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem('ftivy.' + k, JSON.stringify(v)); } catch { } } };
 let user = store.get('user');
-const uid = () => user ? (user.name + '_' + user.cls).toLowerCase() : 'khach';
+const uid = () => user?.ma ? 'tk.' + user.ma : user ? (user.name + '_' + user.cls).toLowerCase() : 'khach';
 const fresh = () => ({ xp: 0, streak: 0, last: 0, w: {}, a: {} });
 let S = store.get('p.' + uid()) || fresh();
 function save() { store.set('p.' + uid(), S); head(); }
@@ -50,7 +50,7 @@ function mark(w, ok) {
   if (ok) award(10);
   save();
 }
-const best = (id, k, v) => { const a = S.a[id] ||= {}; a[k] = Math.max(a[k] || 0, v); save(); };
+const best = (id, k, v) => { const a = S.a[id] ||= {}; a[k] = Math.max(a[k] || 0, v); save(); if (Lop.bat) LopHS.diem(id); };
 const PARTS = ['learn', 'game', 'practice'];
 const pct = l => l.words.length ? Math.round(PARTS.reduce((s, k) => s + ((S.a[l.id] || {})[k] || 0), 0) / PARTS.length) : 0;
 const avg = ls => { ls = ls.filter(l => l.words.length); return ls.length ? Math.round(ls.reduce((s, l) => s + pct(l), 0) / ls.length) : 0; };
@@ -311,12 +311,13 @@ function report() {
   dlg.showModal(); $('#rx').onclick = () => dlg.close();
   $('#rc').onclick = async () => { const ta = dlg.querySelector('textarea'); try { await navigator.clipboard.writeText(txt); } catch { ta.select(); document.execCommand('copy'); } $('#rc').textContent = 'Đã sao chép ✓'; };
 }
-$('#bUser').onclick = () => login(); $('#bReport').onclick = report;
+$('#bUser').onclick = () => Lop.bat ? LopHS.mo() : login(); $('#bReport').onclick = report;
 
 /* ---------- điều hướng ---------- */
 function route() {
   stop(); window.speechSynthesis?.cancel();
   const h = location.hash.slice(1), [a, b, c] = h.split('-');
+  if (LopHS.chan(h)) return head();
   if (a === 'w') weekPage(WEEKS.find(w => w.n == b));
   else if (a === 'l') lessonPage(LESSONS.find(l => l.id === h.split('-').slice(3).join('-')), b, c);
   else if (a === 'r') readingPage(READINGS.find(r => r.id === b));

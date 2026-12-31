@@ -57,7 +57,7 @@ const Bai = (() => {
     function draw() {
       const p = ex.parts[part];
       el.innerHTML = `<h1>${esc(ex.title || 'Bài tập')}</h1><p class="muted" style="margin:4px 0 0">${Q.length} câu</p>
-        <div class="ex-who"><input id="exwho" maxlength="80" placeholder="Họ tên và lớp" aria-label="Họ tên và lớp" value="${esc(who)}"></div>
+        <div class="ex-who" ${opt.nop ? 'hidden' : ''}><input id="exwho" maxlength="80" placeholder="Họ tên và lớp" aria-label="Họ tên và lớp" value="${esc(who)}"></div>
         ${ex.parts.length > 1 ? `<div class="ex-parts">${ex.parts.map((x, i) => `<button type="button" class="b" data-part="${i}" aria-pressed="${i === part}">Phần ${i + 1}</button>`).join('')}</div>` : ''}
         <div class="ex ${p.text ? '' : 'one'}">${p.text ? `<article class="ex-pass" tabindex="0" aria-label="Bài đọc">${p.title ? `<h2>${esc(p.title)}</h2>` : ''}${p.text.split(/\n{2,}/).map(t => { const m = t.match(/^([A-N]) {2,}([\s\S]*)$/); return `<p>${m ? `<b>${m[1]}</b>  ${esc(m[2])}` : esc(t)}</p>`; }).join('')}</article>` : ''}
         <div><div id="exscore" aria-live="polite"></div>${p.groups.map((g, gi) => group(p, g, part, gi)).join('')}
@@ -84,7 +84,9 @@ const Bai = (() => {
       el.querySelector('#exgo').onclick = e => {
         if (done) { done = false; for (const k in ans) delete ans[k]; part = 0; draw(); return; }
         if (left() && !armed) { armed = true; e.target.textContent = `Còn ${left()} câu trống, bấm lần nữa để nộp`; return; }
-        done = true; draw(); el.querySelector('#exscore').scrollIntoView({ block: 'center' });
+        done = true; draw();
+        if (opt.nop) { const rs = results(), gr = rs.filter(r => r.graded); opt.nop(gr.length ? Math.round(gr.filter(r => r.ok).length / gr.length * 100) : 0, (gr.length ? '' : 'Chưa chấm | ') + rs.map(r => `${r.n}. ${r.v || '(trống)'}${r.graded ? r.ok ? ' ✓' : ' ✗' : ''}`).join(' | ')); }
+        el.querySelector('#exscore').scrollIntoView({ block: 'center' });
       };
     }
     /* chọn nhiều đáp án: mỗi chữ cái đúng được 1 điểm, không tính thứ tự */
@@ -113,13 +115,24 @@ const Bai = (() => {
       el.querySelectorAll('[data-gapres]').forEach(d => { const g = get(d.dataset.gapres + '-0').g; d.innerHTML = g.questions.map((q, i) => { const v = ans[d.dataset.gapres + '-' + i] || ''; return `<div class="row"><b>${q.n}.</b>${verdict(g, q, v)}</div>`; }).join(''); });
       const copy = `${ex.title || 'Bài tập'}\n${who.trim() || '(chưa ghi tên)'}\n${graded.length ? `Điểm: ${ok}/${graded.length}\n` : ''}${rs.map(r => `${r.n}. ${r.v || '(trống)'}${r.graded ? r.ok ? ' ✓' : ' ✗' : ''}`).join('\n')}`;
       const s = el.querySelector('#exscore');
-      s.innerHTML = `<div class="ex-score">${graded.length ? `<div class="big">${ok}/${graded.length}</div>` : '<h2>Đã nộp bài</h2>'}<p>${graded.length < rs.length ? `${rs.length - graded.length} câu chưa có đáp án, giáo viên sẽ chữa. ` : ''}Sao chép kết quả rồi gửi cho giáo viên.</p><button type="button" class="b p">Sao chép kết quả</button></div>`;
+      s.innerHTML = `<div class="ex-score">${graded.length ? `<div class="big">${ok}/${graded.length}</div>` : '<h2>Đã nộp bài</h2>'}<p>${graded.length < rs.length ? `${rs.length - graded.length} câu chưa có đáp án, giáo viên sẽ chữa. ` : ''}${opt.thu ? 'Đây là bản làm thử, điểm không được lưu.' : opt.nop ? 'Kết quả tự gửi cho giáo viên.' : 'Sao chép kết quả rồi gửi cho giáo viên.'}</p><button type="button" class="b p">Sao chép kết quả</button></div>`;
       s.querySelector('button').onclick = async e => { const b = e.target; try { await navigator.clipboard.writeText(copy); b.textContent = 'Đã sao chép'; } catch { b.insertAdjacentHTML('afterend', `<textarea readonly rows="8" style="width:100%;margin-top:10px">${esc(copy)}</textarea>`); b.remove(); } };
     }
     draw();
   }
+  /* bài giáo viên giao: lấy từ kho của lớp, phải đăng nhập, điểm tự gửi về */
+  async function tuKho(el, id) {
+    const t = Lop.toi(); if (!t) return Lop.dangNhap(el, () => tuKho(el, id));
+    const ve = document.querySelector('.brand'); if (ve && !document.querySelector('.veds')) ve.insertAdjacentHTML('afterend', `<a class="veds" href="${t.vai === 'gv' ? 'giao-vien.html' : './'}">${t.vai === 'gv' ? '← Trang giáo viên' : '← Bài được giao'}</a>`);
+    try {
+      const { goi } = await Lop.goi('bai', { id }), ex = await unpack(goi); document.title = ex.title || 'Bài tập';
+      render(el, ex, { who: `${t.ten} ${t.lop}`.trim(), thu: t.vai === 'gv', nop: (diem, chitiet) => Lop.nop('b:' + id, diem, chitiet) });
+    } catch (e) { if (e.phien) return Lop.dangNhap(el, () => tuKho(el, id), { loi: e.message }); el.innerHTML = `<h1>Không mở được bài</h1><p>${esc(e.message)}</p>`; }
+  }
   async function boot() {
     const el = document.querySelector('#bai');
+    const giao = location.hash.match(/^#b=([\w-]+)$/);
+    if (giao && typeof Lop !== 'undefined' && Lop.bat) return tuKho(el, giao[1]);
     try {
       const inline = document.querySelector('#bai-data');
       const h = inline ? inline.textContent.trim() : location.hash.replace(/^#d=/, '').trim();

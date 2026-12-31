@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lop.css">
 </head>
 <body>
 <header class="top">
@@ -25,6 +26,7 @@
       <span class="btns">
         <button id="bUser" type="button">👤 Vào học</button>
         <a href="#review" class="hb">📅 Ôn tập <b id="due"></b></a>
+        <a href="giao-vien.html" class="hb gvlink">Trang giáo viên</a>
         <button id="bReport" type="button" class="solid">📤 Nộp kết quả</button>
       </span>
     </div>
@@ -34,6 +36,9 @@
 <footer class="wrap">FAST TRACK IVY · Tiến độ được lưu trên máy em đang dùng</footer>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
+<script src="lop-config.js"></script>
+<script src="lop-api.js"></script>
+<script src="lop-hoc-sinh.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

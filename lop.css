@@ -1,0 +1,13 @@
+/* đăng nhập, trang học sinh có lớp, trang giáo viên */
+.login{max-width:440px;margin:24px auto;background:#fff;border:1.5px solid #E6E0DC;border-radius:20px;padding:26px}
+.login h1{font-size:26px;margin:0}.login p{margin:6px 0 0}
+.login label{display:block;font-weight:600;margin:16px 0 5px;font-size:15px}
+.login input{width:100%;box-sizing:border-box;border:1.5px solid #CFC6C0;border-radius:12px;padding:11px 14px;font:inherit;font-size:16px}
+.login .b{width:100%;margin-top:14px}.lgmore{font-size:14.5px;margin-top:18px!important}.lgmore a,.lnk{color:#BB0000;font-weight:600}
+.lnk{border:0;background:none;padding:0;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+.lgerr{color:#BB0000;font-weight:600;min-height:0}.lgerr:empty{display:none}
+.veds{display:inline-block;margin-left:18px;color:#fff;font-weight:600}
+.gvlink{display:none}.lagv .gvlink{display:inline-block}
+.colop #bReport{display:none}.chuavao .strip{display:none}
+.colop #bUser{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[hidden]{display:none!important}

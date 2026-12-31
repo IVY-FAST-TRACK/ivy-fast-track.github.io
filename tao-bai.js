@@ -200,6 +200,7 @@
       <section class="card"><h2>Cách 2: gửi link</h2><p>Link chứa cả bài nên dài ${link.length.toLocaleString('vi-VN')} ký tự. Nên gắn link vào Google Classroom, Google Docs hoặc email. Zalo có thể cắt mất phần cuối.</p><div class="row"><button type="button" class="b p" id="cp">Sao chép link</button><a class="b" href="${esc(link)}" target="_blank" rel="noopener">Mở thử link</a></div></section>
       <p class="muted">Bài không được đăng công khai trên web, chỉ người có link hoặc file mới mở được. Sửa bài xong thì gửi lại link hoặc file mới.</p>`;
     scrollTo(0, 0); $('#bk').onclick = editor;
+    window.LopKho?.(tb, ex, data, P.numbers(ex).length); // lưu vào kho của lớp để giao bài
     $('#cp').onclick = async () => { try { await navigator.clipboard.writeText(link); say('Đã sao chép link'); } catch { say('Trình duyệt không cho sao chép. Bấm “Mở thử link” rồi chép trên thanh địa chỉ.'); } };
     $('#dl').onclick = async () => {
       try {

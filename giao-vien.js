@@ -1,0 +1,147 @@
+/* Trang giáo viên: giao bài, học sinh, kết quả, tài khoản giáo viên. */
+'use strict';
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], app = $('#app'), dlg = $('#dlg'), { esc, goi, ngay } = Lop;
+  let D = null, BAI = [], tab = 'giao', lop = '', chon = new Set(), moi = null;
+  let nhacT; const nhac = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(nhacT); nhacT = setTimeout(() => t.classList.remove('on'), 3000); };
+  const TABS = { giao: 'Giao bài', hs: 'Học sinh', kq: 'Kết quả', gv: 'Giáo viên' };
+
+  /* ---------- danh mục bài trên web ---------- */
+  async function danhMuc() {
+    const lay = async (f, kieu, khong) => { try { const r = await fetch('data/' + f, { cache: 'no-cache' }); return r.ok ? await r[kieu]() : khong; } catch { return khong; } };
+    const [cur, rd, ls, rp, rt, lp, wp] = await Promise.all([lay('curriculum.json', 'json', { weeks: [] }), lay('reading.txt', 'text', ''), lay('listening.txt', 'text', ''), lay('reading-practice.json', 'json', []), lay('reading-tasks.json', 'json', []), lay('listening-practice.json', 'json', []), lay('writing-practice.json', 'json', [])]);
+    const ds = [];
+    rt.forEach(t => ds.push({ bai: 'k:' + t.id, ten: t.title, loai: 'Reading ' + t.phase, tuan: t.week, phu: t.book || '', link: '#k-' + t.id }));
+    rp.forEach(r => ds.push({ bai: 'r:' + r.id, ten: r.title, loai: 'Reading', tuan: r.week, phu: r.type, link: '#r-' + r.id }));
+    lp.forEach(r => ds.push({ bai: 'n:' + r.id, ten: r.title, loai: 'Listening', tuan: r.week, phu: r.type, link: '#n-' + r.id }));
+    wp.forEach(u => ds.push({ bai: 't:' + u.id, ten: `Writing Task 1, Unit ${u.unit}: ${u.title}`, loai: 'Writing', tuan: u.week, phu: u.type, link: '#t-' + u.id }));
+    for (const txt of [rd, ls]) {
+      let x = null; const xong = () => { if (x?.n) ds.push(x); };
+      for (const raw of txt.split(/\r?\n/)) {
+        const f = raw.trim().replace(/^@/, '').split('|').map(s => s.trim());
+        if (raw.trim()[0] === '@') { xong(); const w = cur.weeks.find(w => w.topics.some(t => f[3].split(',').includes(t))); x = { bai: 'l:' + f[0], ten: f[1], loai: 'Từ vựng', tuan: w?.n || 0, phu: (f[2] === 'R' ? 'Reading ' : 'Listening ') + f[0], link: `#l-learn-${w?.n || 1}-${f[0]}`, n: 0 }; }
+        else if (x && f[0] && f[2]) x.n++;
+      }
+      xong();
+    }
+    return ds.map(({ n, ...x }) => n ? { ...x, phu: `${x.phu} · ${n} từ` } : x);
+  }
+  const kho = () => D.kho.map(b => ({ bai: 'b:' + b.id, ten: b.ten, loai: 'Bài từ PDF', tuan: -1, phu: `${b.cau} câu`, link: 'bai.html#b=' + b.id })).reverse();
+
+  const lops = () => [...new Set(D.hs.filter(h => !h.khoa).map(h => h.lop))].sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
+  const cuaLop = l => D.hs.filter(h => h.lop === l && !h.khoa).sort((a, b) => a.ten.split(' ').at(-1).localeCompare(b.ten.split(' ').at(-1), 'vi'));
+  const nhanBai = g => g.hs ? D.hs.filter(h => !h.khoa && g.hs.split(',').includes(h.ma)) : cuaLop(g.lop);
+  const diem = (ma, bai) => D.kq.find(k => k.hs === ma && k.bai === bai);
+  const xong = k => k && (k.bai[0] === 'l' ? k.cao >= 100 : k.lan > 0);
+  const cho = k => k.chitiet.startsWith('Chưa chấm');
+  const oLop = (id, them = '') => `<select class="in" id="${id}">${them}${lops().map(l => `<option ${l === lop ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+
+  async function lam(b, viec, d, khi) { // chạy một việc, khóa nút trong lúc chờ
+    const cu = b?.textContent; if (b) { b.disabled = true; b.textContent = 'Đang lưu…'; }
+    try { const r = await goi(viec, d); await khi?.(r); return r; }
+    catch (e) { if (e.phien) return vao(e.message); nhac(e.message); }
+    finally { if (b?.isConnected) { b.disabled = false; b.textContent = cu; } }
+  }
+  const taiLai = async () => { D = await goi('g_tatca'); if (!lops().includes(lop)) lop = lops()[0] || ''; };
+  const hoiLai = (b, chu, f) => { b.onclick = () => { if (b.dataset.chac) return f(); b.dataset.chac = 1; b.textContent = chu; }; };
+
+  function ve() {
+    $('#gvbtn').hidden = false; $('#tk').textContent = Lop.toi().ten;
+    app.innerHTML = `<nav class="tabs" aria-label="Mục">${Object.entries(TABS).map(([k, n]) => `<button type="button" data-tab="${k}" ${k === tab ? 'aria-current="page"' : ''}>${n}</button>`).join('')}</nav><div id="nd"></div>`;
+    $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; moi = null; history.replaceState(null, '', '#' + tab); ve(); });
+    ({ giao: veGiao, hs: veHs, kq: veKq, gv: veGv })[tab]($('#nd'));
+  }
+
+  /* ---------- giao bài ---------- */
+  function veGiao(el) {
+    if (!lops().length) { el.innerHTML = '<div class="card"><h2>Chưa có học sinh</h2><p>Thầy cô thêm lớp và học sinh trước, rồi quay lại đây giao bài.</p><button type="button" class="b p" id="toihs">Thêm học sinh</button></div>'; $('#toihs').onclick = () => { tab = 'hs'; ve(); }; return; }
+    const ds = [...kho(), ...BAI], loais = [...new Set(ds.map(b => b.loai))], tuans = [...new Set(ds.map(b => b.tuan))].filter(t => t > 0).sort((a, b) => a - b);
+    el.innerHTML = `<section class="card"><h2>Giao bài mới</h2>
+      <div class="g2" style="margin-top:14px"><div><label class="fl" for="gl">Lớp</label>${oLop('gl')}</div><div><label class="fl" for="gh">Hạn nộp (không bắt buộc)</label><input class="in" type="date" id="gh" min="${Lop.homNay()}"></div><div><label class="fl" for="gn">Ghi chú cho học sinh</label><input class="in" id="gn" maxlength="300" placeholder="Ví dụ: làm trước buổi 1.2"></div></div>
+      <details id="gr"><summary>Chỉ giao cho một số học sinh</summary><div class="hsp" id="gs"></div></details>
+      <div class="g2" style="margin-top:16px"><div><label class="fl" for="gt">Tìm bài</label><input class="in" id="gt" type="search" placeholder="Tên bài hoặc mã, ví dụ C20T1"></div><div><label class="fl" for="gw">Tuần</label><select class="in" id="gw"><option value="">Tất cả</option>${tuans.map(t => `<option value="${t}">Tuần ${t}</option>`).join('')}</select></div><div><label class="fl" for="gk">Loại bài</label><select class="in" id="gk"><option value="">Tất cả</option>${loais.map(k => `<option>${esc(k)}</option>`).join('')}</select></div></div>
+      <div class="pick" id="gp" tabindex="0" aria-label="Danh sách bài"></div>
+      <div class="row l"><button type="button" class="b p" id="gg"></button><button type="button" class="b" id="gx">Bỏ chọn hết</button></div></section>
+      <div class="sec"><h2>Bài đã giao</h2><span class="muted" id="gtl"></span></div><div id="gd"></div>`;
+    const hsChon = () => $$('#gs input:checked').map(i => i.value);
+    const nut = () => { const n = chon.size; $('#gg').disabled = !n; $('#gg').textContent = n ? `Giao ${n} bài cho ${hsChon().length ? hsChon().length + ' học sinh' : 'lớp ' + lop}` : 'Chọn bài để giao'; $('#gx').hidden = !n; };
+    const list = () => {
+      const q = $('#gt').value.trim().toLowerCase(), w = $('#gw').value, k = $('#gk').value, roi = new Set(D.giao.filter(g => g.lop === lop && !g.hs).map(g => g.bai));
+      const r = ds.filter(b => (!q || (b.ten + ' ' + b.phu).toLowerCase().includes(q)) && (!w || b.tuan == w) && (!k || b.loai === k));
+      $('#gp').innerHTML = r.map(b => `<label><input type="checkbox" value="${esc(b.bai)}" ${chon.has(b.bai) ? 'checked' : ''}><span><b>${esc(b.ten)}</b><small>${[b.tuan > 0 && 'Tuần ' + b.tuan, esc(b.loai), esc(b.phu)].filter(Boolean).join(' · ')}</small></span>${roi.has(b.bai) ? '<span class="tag">Đã giao</span>' : ''}</label>`).join('') || '<p class="muted" style="padding:16px;margin:0">Không có bài nào khớp.</p>';
+      $$('#gp input').forEach(i => i.onchange = () => { i.checked ? chon.add(i.value) : chon.delete(i.value); nut(); });
+    };
+    const hs = () => { $('#gs').innerHTML = cuaLop(lop).map(h => `<label><input type="checkbox" value="${esc(h.ma)}">${esc(h.ten)}</label>`).join(''); $$('#gs input').forEach(i => i.onchange = nut); };
+    const da = () => {
+      const r = D.giao.filter(g => g.lop === lop).reverse(); $('#gtl').textContent = `Lớp ${lop}`;
+      $('#gd').innerHTML = r.length ? `<div class="scr"><table class="tb"><thead><tr><th>Bài</th><th>Hạn</th><th>Đã làm</th><th></th></tr></thead><tbody>${r.map(g => { const n = nhanBai(g), x = n.filter(h => xong(diem(h.ma, g.bai))).length; return `<tr><td><b>${esc(g.ten)}</b><small>${esc(g.loai)}${g.hs ? ' · riêng ' + esc(n.map(h => h.ten).join(', ')) : ''}${g.ghichu ? ' · ' + esc(g.ghichu) : ''}</small></td><td>${ngay(g.han) || 'Không'}</td><td>${x}/${n.length}</td><td><button type="button" class="lnk" data-go="${esc(g.id)}">Gỡ</button></td></tr>`; }).join('')}</tbody></table></div>` : '<p class="empty">Lớp này chưa có bài nào.</p>';
+      $$('[data-go]').forEach(b => hoiLai(b, 'Bấm lần nữa để gỡ', () => lam(b, 'g_go', { id: b.dataset.go }, async () => { await taiLai(); da(); list(); nhac('Đã gỡ bài. Điểm cũ vẫn được giữ.'); })));
+    };
+    $('#gl').onchange = e => { lop = e.target.value; hs(); list(); da(); nut(); };
+    ['gt', 'gw', 'gk'].forEach(i => $('#' + i).oninput = list);
+    $('#gx').onclick = () => { chon.clear(); list(); nut(); };
+    $('#gg').onclick = e => lam(e.target, 'g_giao', { lop, hs: hsChon(), han: $('#gh').value, ghichu: $('#gn').value, bai: ds.filter(b => chon.has(b.bai)).map(({ bai, ten, loai, link }) => ({ bai, ten, loai, link })) }, async r => {
+      await taiLai(); chon.clear(); veGiao(el); nhac(r.moi ? `Đã giao ${r.moi} bài${r.sua ? `, cập nhật hạn ${r.sua} bài` : ''}` : `Đã cập nhật hạn ${r.sua} bài`);
+    });
+    hs(); list(); da(); nut();
+  }
+
+  /* ---------- học sinh ---------- */
+  function veHs(el) {
+    el.innerHTML = `${moi ? `<section class="card" id="moi"><h2>Tài khoản mới</h2><p>Mật khẩu chỉ hiện một lần. Thầy cô sao chép và gửi cho từng em trước khi rời trang.</p><div class="scr"><table class="tb"><thead><tr><th>Họ tên</th><th>Lớp</th><th>Tên đăng nhập</th><th>Mật khẩu</th></tr></thead><tbody>${moi.map(h => `<tr><td>${esc(h.ten)}</td><td>${esc(h.lop)}</td><td class="mk">${esc(h.ma)}</td><td class="mk">${esc(h.mk)}</td></tr>`).join('')}</tbody></table></div><div class="row l"><button type="button" class="b p" id="cp">Sao chép danh sách</button></div></section>` : ''}
+      <section class="card"><h2>Thêm học sinh</h2><p class="muted">Web tự tạo tên đăng nhập và mật khẩu.</p><form id="tf"><div class="g2"><div><label class="fl" for="tl">Lớp</label><input class="in" id="tl" list="dl" required maxlength="30" placeholder="Ví dụ: FT01" value="${esc(lop)}"><datalist id="dl">${lops().map(l => `<option value="${esc(l)}">`).join('')}</datalist></div></div><label class="fl" for="td">Họ tên, mỗi dòng một em</label><textarea class="in" id="td" required placeholder="Nguyễn Văn An&#10;Trần Thu Hà"></textarea><div class="row l"><button class="b p" id="tb">Tạo tài khoản</button></div></form></section>
+      ${lops().map(l => `<div class="sec"><h2>Lớp ${esc(l)}</h2><span class="muted">${cuaLop(l).length} học sinh</span></div><div class="scr"><table class="tb"><tbody>${cuaLop(l).map(h => `<tr><td><b>${esc(h.ten)}</b><small>${esc(h.ma)}</small></td><td><div class="acts"><button type="button" class="lnk" data-mk="${esc(h.ma)}">Đặt lại mật khẩu</button><button type="button" class="lnk" data-lop="${esc(h.ma)}">Chuyển lớp</button><button type="button" class="lnk" data-khoa="${esc(h.ma)}">Khóa</button></div></td></tr>`).join('')}</tbody></table></div>`).join('')}
+      ${D.hs.some(h => h.khoa) ? `<div class="sec"><h2>Đã khóa</h2></div><div class="scr"><table class="tb"><tbody>${D.hs.filter(h => h.khoa).map(h => `<tr><td><b>${esc(h.ten)}</b><small>Lớp ${esc(h.lop)}</small></td><td><button type="button" class="lnk" data-mo="${esc(h.ma)}">Mở lại</button></td></tr>`).join('')}</tbody></table></div>` : ''}`;
+    const tim = ma => D.hs.find(h => h.ma === ma), sau = async m => { await taiLai(); veHs(el); nhac(m); };
+    if (moi) $('#cp').onclick = async () => { const t = moi.map(h => `${h.ten} (${h.lop})\nLink: ${new URL('./', document.baseURI).href}\nTên đăng nhập: ${h.ma}\nMật khẩu: ${h.mk}`).join('\n\n'); try { await navigator.clipboard.writeText(t); nhac('Đã sao chép'); } catch { nhac('Trình duyệt không cho sao chép. Thầy cô chọn bảng rồi chép tay.'); } };
+    $('#tf').onsubmit = e => { e.preventDefault(); lam($('#tb'), 'g_themhs', { lop: $('#tl').value, ds: $('#td').value.split('\n').map(s => s.trim()).filter(Boolean) }, async r => { moi = r.ds; lop = r.ds[0].lop; await sau(`Đã tạo ${r.ds.length} tài khoản`); scrollTo(0, 0); }); };
+    $$('[data-mk]').forEach(b => hoiLai(b, 'Bấm lần nữa để đặt lại', () => lam(b, 'g_suahs', { ma: b.dataset.mk, mkmoi: 1 }, async r => { const h = tim(b.dataset.mk); moi = [{ ...h, mk: r.mk }]; await sau('Đã đặt mật khẩu mới'); scrollTo(0, 0); })));
+    $$('[data-khoa]').forEach(b => hoiLai(b, 'Bấm lần nữa để khóa', () => lam(b, 'g_suahs', { ma: b.dataset.khoa, khoa: true }, () => sau('Đã khóa. Em này không đăng nhập được nữa.'))));
+    $$('[data-mo]').forEach(b => b.onclick = () => lam(b, 'g_suahs', { ma: b.dataset.mo, khoa: false }, () => sau('Đã mở lại tài khoản')));
+    $$('[data-lop]').forEach(b => b.onclick = () => {
+      const h = tim(b.dataset.lop); dlg.innerHTML = `<form id="cl"><h2>Chuyển lớp cho ${esc(h.ten)}</h2><label>Lớp mới<input id="cln" required maxlength="30" value="${esc(h.lop)}"></label><p class="muted">Em sẽ thấy bài của lớp mới. Điểm cũ vẫn được giữ.</p><div class="row"><button type="button" class="b" id="clx">Hủy</button><button class="b p" id="clb">Chuyển lớp</button></div></form>`;
+      dlg.showModal(); $('#clx').onclick = () => dlg.close(); $('#cl').onsubmit = e => { e.preventDefault(); lam($('#clb'), 'g_suahs', { ma: h.ma, lop: $('#cln').value }, async () => { dlg.close(); await sau('Đã chuyển lớp'); }); };
+    });
+  }
+
+  /* ---------- kết quả ---------- */
+  function veKq(el) {
+    if (!lops().length) { el.innerHTML = '<p class="empty">Chưa có lớp nào. Thầy cô thêm học sinh ở mục Học sinh.</p>'; return; }
+    const hs = cuaLop(lop), ma = new Set(hs.map(h => h.ma)), cot = [], co = new Set();
+    D.giao.filter(g => g.hs ? g.hs.split(',').some(x => ma.has(x)) : g.lop === lop).reverse().forEach(g => { if (!co.has(g.bai)) { co.add(g.bai); cot.push(g); } });
+    const duoc = (h, bai) => D.giao.some(g => g.bai === bai && (g.hs ? g.hs.split(',').includes(h.ma) : g.lop === h.lop));
+    el.innerHTML = `<div class="g2" style="align-items:end"><div><label class="fl" for="kl">Lớp</label>${oLop('kl')}</div><div class="row l" style="margin:0"><button type="button" class="b" id="kr">Cập nhật điểm</button><a class="b" href="${esc(D.sheet)}" target="_blank" rel="noopener">Mở Google Sheet</a></div></div>
+      ${cot.length ? `<div class="scr"><table class="tb kq"><thead><tr><th>Học sinh</th>${cot.map(g => `<th>${esc(g.ten)}<small>${g.han ? 'Hạn ' + ngay(g.han) : esc(g.loai)}</small></th>`).join('')}</tr></thead><tbody>${hs.map(h => `<tr><td><b>${esc(h.ten)}</b></td>${cot.map(g => { const k = diem(h.ma, g.bai); return `<td class="n">${k ? `<button type="button" class="sc ${k.cao < 50 && !cho(k) ? 'lo' : ''}" data-h="${esc(h.ma)}" data-b="${esc(g.bai)}">${cho(k) ? 'Đã nộp' : k.cao + '%'}</button>` : `<span class="muted">${duoc(h, g.bai) ? 'Chưa làm' : ''}</span>`}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div><p class="muted" style="margin-top:10px">Điểm hiện là điểm cao nhất. Bấm vào điểm để xem số lần làm và bài làm.</p>` : '<p class="empty">Lớp này chưa được giao bài nào.</p>'}`;
+    $('#kl').onchange = e => { lop = e.target.value; veKq(el); };
+    $('#kr').onclick = e => lam(e.target, 'g_tatca', {}, r => { D = r; veKq(el); nhac('Đã cập nhật'); });
+    $$('.sc').forEach(b => b.onclick = () => {
+      const k = diem(b.dataset.h, b.dataset.b), h = D.hs.find(x => x.ma === k.hs), g = cot.find(x => x.bai === k.bai);
+      dlg.innerHTML = `<h2>${esc(h.ten)}</h2><p class="muted" style="margin:4px 0 12px">${esc(g.ten)}</p><p style="margin:0">${cho(k) ? 'Bài này chưa có đáp án nên web không chấm' : `Cao nhất ${k.cao}%, lần gần nhất ${k.gan}%`}${k.lan ? `, đã nộp ${k.lan} lần` : ''}.<br>Cập nhật ${new Date(k.luc).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' })}</p>${k.chitiet ? `<div class="ct">${esc(k.chitiet.split(' | ').join('\n'))}</div>` : ''}<div class="row"><button type="button" class="b p" id="dx">Đóng</button></div>`;
+      dlg.showModal(); $('#dx').onclick = () => dlg.close();
+    });
+  }
+
+  /* ---------- giáo viên và kho bài PDF ---------- */
+  function veGv(el) {
+    el.innerHTML = `<section class="card"><h2>Tài khoản giáo viên</h2><p class="muted">Mọi giáo viên đều thấy tất cả các lớp.</p><div class="scr"><table class="tb"><tbody>${D.gv.map(t => `<tr><td><b>${esc(t.ten)}</b></td><td>${esc(t.ma)}</td></tr>`).join('')}</tbody></table></div></section>
+      <section class="card"><h2>Thêm giáo viên</h2><form id="vf"><div class="g2" style="margin-top:12px"><div><label class="fl" for="vt">Họ tên</label><input class="in" id="vt" required maxlength="60"></div><div><label class="fl" for="vm">Tên đăng nhập</label><input class="in" id="vm" required maxlength="30" autocapitalize="off" spellcheck="false" autocomplete="off"></div><div><label class="fl" for="vp">Mật khẩu ban đầu</label><input class="in" id="vp" required minlength="6" autocomplete="off"></div></div><button class="b p" id="vb">Thêm giáo viên</button></form></section>
+      <section class="card"><h2>Kho bài từ PDF</h2>${D.kho.length ? `<div class="scr"><table class="tb"><tbody>${kho().map(b => `<tr><td><b>${esc(b.ten)}</b><small>${esc(b.phu)}</small></td><td><div class="acts"><a class="lnk" href="${esc(b.link)}">Làm thử</a><button type="button" class="lnk" data-xb="${esc(b.bai.slice(2))}">Xóa</button></div></td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">Chưa có bài nào. Thầy cô bấm “Tạo bài từ PDF” ở trên, rồi chọn “Lưu vào kho và giao bài”.</p>'}</section>`;
+    $('#vf').onsubmit = e => { e.preventDefault(); lam($('#vb'), 'g_themgv', { ten: $('#vt').value, ma: $('#vm').value, mk: $('#vp').value }, async r => { await taiLai(); veGv(el); nhac('Đã thêm ' + r.toi.ten); }); };
+    $$('[data-xb]').forEach(b => hoiLai(b, 'Bấm lần nữa để xóa', () => lam(b, 'g_xoabai', { id: b.dataset.xb }, async () => { await taiLai(); veGv(el); nhac('Đã xóa bài khỏi kho'); })));
+  }
+
+  /* ---------- vào trang ---------- */
+  function vao(loi) { $('#gvbtn').hidden = true; if (dlg.open) dlg.close(); Lop.dangNhap(app, mo, { giaoVien: true, loi }); }
+  async function mo() {
+    if (!Lop.bat) { app.innerHTML = '<p class="empty">Trang giáo viên chưa được kết nối với máy chủ lớp học.</p>'; return; }
+    const t = Lop.toi(); if (!t) return vao();
+    if (t.vai !== 'gv') { Lop.ra(); return vao('Tài khoản này là của học sinh. Đăng nhập bằng tài khoản giáo viên nhé.'); }
+    app.innerHTML = '<p class="muted">Đang tải dữ liệu lớp…</p>';
+    try { const [, b] = await Promise.all([taiLai(), BAI.length ? BAI : danhMuc()]); BAI = b; }
+    catch (e) { if (e.phien) return vao(e.message); app.innerHTML = `<div class="empty">${esc(e.message)}<div class="row"><button type="button" class="b p" id="tl">Tải lại</button></div></div>`; $('#tl').onclick = mo; return; }
+    const [a, id] = location.hash.slice(1).split('-'); if (TABS[a]) tab = a; if (a === 'giao' && id) chon.add('b:' + id);
+    ve();
+  }
+  $('#tk').onclick = () => Lop.taiKhoan(dlg, () => { D = null; vao(); });
+  mo();
+})();
